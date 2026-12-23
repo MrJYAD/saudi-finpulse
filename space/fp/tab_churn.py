@@ -4,7 +4,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from . import charts, data, ui
+from . import charts, data, ui, why_leave
 from . import tokens as T
 
 WINDOW = "Google Play, Arabic, Mar 2025 – Nov 2026"
@@ -158,6 +158,9 @@ def render() -> None:
     )
     _tiles()
     _scorecard()
+    why_leave.render(WINDOW)  # I1: churn drivers (C1) and early-warning alerts (C2)
+    ui.section("Quit trends, moves, needs and escalation", "اتجاهات الترك والانتقال والاحتياجات والتصعيد",
+               "How often reviews quit week by week, where they say they go, what they ask for, and when they escalate.")
     c1, c2 = st.columns([1, 1.25], gap="medium")
     with c1:
         _quit_by_app()
@@ -202,7 +205,7 @@ def _tiles() -> None:
              "d": f"name another of the 18 apps as better or as where they went; {ui.n_int(t.moves)} state a move. "
                   f"Verified precision {ui.pct(mp.verified_precision_from)} "
                   f"{ui.pct_ci(mp.verified_precision_from_ci_lo, mp.verified_precision_from_ci_hi)}.",
-             "n": "Claude-verified reviews only · a lower bound"},
+             "n": "verified by the agentic system · a lower bound"},
             {"k": "Complaints to SAMA or an authority", "k_ar": "التصعيد", "accent": T.STATUS_RED,
              "v": f"{ui.n_int(t.sama_verified)} <small>verified reviews</small>",
              "d": f"Verified precision {ui.pct(t.esc_prec)} {ui.pct_ci(t.esc_lo, t.esc_hi)}. "
@@ -375,7 +378,7 @@ def _sankey() -> None:
         ui.note(
             "Read every flow as <b>‘compared with or moving to’</b>, not as a switch: a review counts when it names another app as better, "
             "asks for parity with it, calls this app worse, or states a move. "
-            f"Counts are reviews confirmed by a Claude reading (verified precision {ui.pct(mp.verified_precision_from)} "
+            f"Counts are reviews the agentic system confirmed (verified precision {ui.pct(mp.verified_precision_from)} "
             f"{ui.pct_ci(mp.verified_precision_from_ci_lo, mp.verified_precision_from_ci_hi)}), and they are lower bounds: "
             "a review needs a model hit and a recognised app name to be read at all.")
         top = d.sort_values(["verified_count", "verified_move_count"], ascending=False).head(14).copy()
@@ -422,7 +425,7 @@ def _needs() -> None:
         ui.note(f"<b>Weakest labels in the human check.</b> Against {int(hu.n_checked)} human-verified test reviews, "
                 f"the model's unmet-need macro-F1 is {ui.num(hu.hv_macro_f1, 3)} {ui.ci(hu.hv_f1_ci_lo, hu.hv_f1_ci_hi, 3)}, "
                 f"against {ui.num(hu.silver_macro_f1, 3)} {ui.ci(hu.silver_f1_ci_lo, hu.silver_f1_ci_hi, 3)} on the "
-                "Claude-labelled test set. Treat each app's need shares as a rough ranking of what reviewers ask for, "
+                "test set labelled by the agentic system. Treat each app's need shares as a rough ranking of what reviewers ask for, "
                 "not as precise rates, and check a need against the reviews before building an offer on it.")
 
 
@@ -466,7 +469,7 @@ def _escalation() -> None:
                   alt="Grid of apps by month showing red and amber escalation flags.")
         ui.note(
             f"Escalation counts are <b>verified only</b>: {ui.n_int(t.sama_verified)} reviews say they complained to SAMA or another outside "
-            f"authority (verified precision {ui.pct(t.esc_prec)} {ui.pct_ci(t.esc_lo, t.esc_hi)}; a Claude reading, not a human check). "
+            f"authority (verified precision {ui.pct(t.esc_prec)} {ui.pct_ci(t.esc_lo, t.esc_hi)}; checked by the agentic system, not by a human). "
             "They are a lower bound. A flag is a screening signal for a monthly cluster against the market: no app-month rose above "
             "its own baseline. The law references are context for the complaint types, not a compliance finding, and SAMA circulars "
             "are not in the corpus.")

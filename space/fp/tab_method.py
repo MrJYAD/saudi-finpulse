@@ -59,8 +59,9 @@ CHECK_LABEL = {("verified", "search_laws_tool"): "verified (MCP search)", ("veri
 LANES = [
     ("Reviews", "processed locally, never published", T.TEAL,
      [("App-store reviews", "302,426 · 18 apps"), ("Clean + mask", "Arabic, usable"),
-      ("Claude Opus silver labels", "4,850 reviews · rubric v1.3"), ("MARBERTv2 fine-tune", "6 questions · temperature scaling"),
-      ("Predictions", "142,603 reviews"), ("Claude check of rare classes", "escalation and migration candidates")],
+      ("Silver labels from an agentic system", "4,850 reviews · two passes + adjudication"),
+      ("Fine-tuned Arabic language model", "6 questions · temperature scaling"),
+      ("Predictions", "142,603 reviews"), ("Agentic-system check of rare classes", "escalation and migration candidates")],
      ("Review marts", "aggregates only")),
     ("Card spending", "public SAMA tables", T.CAL_COLORS["salary_week"],
      [("SAMA POS, weekly + monthly", "ATM withdrawals stand in for cash"), ("Hijri + Gregorian calendar", "payday rules 2015–2027"),
@@ -157,9 +158,9 @@ def _quality() -> None:
         key="quality",
         sql=SQL_QUALITY,
         marts=["space_model_quality", "space_human_verification"],
-        n=f"n = {int(hl.n_test)} test reviews with Claude-silver reference labels · MARBERTv2 (marbertv2_s2026)",
-        help="Macro-F1 on test_silver, whose reference labels are Claude Opus labels. The last tile scores the same model "
-             "against human-verified labels; the human check below has the details.",
+        n=f"n = {int(hl.n_test)} test reviews with silver reference labels from the agentic system · fine-tuned Arabic language model",
+        help="Macro-F1 on test_silver, whose reference labels come from the agentic system. The last tile scores the same "
+             "model against human-verified labels; the human check below has the details.",
     ):
         ui.tiles([
             {"k": "Headline macro-F1 · 5 questions", "accent": T.TEAL,
@@ -238,15 +239,16 @@ def _human() -> None:
         sql=SQL_HUMAN,
         marts=["space_human_verification"],
         n=f"n = {n} of the {pop} held-out test_human reviews, weighted to all {pop} · VERIFY mode, AI answers pre-filled",
-        help="The author, a native Saudi Arabic speaker, read each review with the Claude Opus answers on screen and kept "
-             "or fixed each of the six answers. Weights by app stratum make the scores stand for all test_human reviews.",
+        help="The author, a native Saudi Arabic speaker, read each review with the agentic system's answers on screen and "
+             "kept or fixed each of the six answers. Weights by app stratum make the scores stand for all test_human reviews.",
     ):
         st.warning(
-            f"**Human-verified, not blind gold.** The checker saw the Claude Opus answers first and kept all six on "
+            f"**Human-verified, not blind gold.** The checker saw the agentic system's answers first and kept all six on "
             f"{n - int(a6.reviews_changed)} of {n} reviews ({int(a6.answers_changed)} of {int(a6.answers_checked):,} "
             f"answers changed). On {n_blind} reviews the checker had labelled blind beforehand, the AI answer differed "
             f"{differed} times, and the checker took the AI answer {took_txt}. Read the agreement as an upper bound. "
-            "The model learned from Claude labels, so these scores can flatter it where it shares Claude's mistakes.",
+            "The model learned from the agentic system's labels, so these scores can flatter it where it shares that "
+            "system's mistakes.",
             icon=":material/visibility:")
         c1, c2 = st.columns([1, 1.15], gap="medium")
         with c1:
@@ -255,17 +257,17 @@ def _human() -> None:
                                                "Mean of 4 heads (no sharia/fees)": "Mean of 4 (no Sharia/fees)"})
             d["t1"] = [f"human-verified {_f1_ci(v, a, b)} (n = {n}, weighted)"
                        for v, a, b in zip(d.hv_macro_f1, d.hv_f1_ci_lo, d.hv_f1_ci_hi)]
-            d["t2"] = [f"test_silver {_f1_ci(v, a, b)} (n = {n_sil}, Claude labels)"
+            d["t2"] = [f"test_silver {_f1_ci(v, a, b)} (n = {n_sil}, silver labels)"
                        for v, a, b in zip(d.silver_macro_f1, d.silver_f1_ci_lo, d.silver_f1_ci_hi)]
             d["t3"] = [f"difference {_sgn(x)} · label effect {_sgn(e)}" for x, e in zip(d.hv_minus_silver, d.label_effect)]
             spec = charts.dumbbell(d, cat="label", a="silver_macro_f1", b="hv_macro_f1",
-                                   a_label=f"test_silver, Claude labels (n = {n_sil})",
+                                   a_label=f"test_silver, silver labels (n = {n_sil})",
                                    b_label=f"Human-verified (n = {n}, 95% CI)", tips=["t1", "t2", "t3"],
                                    b_lo="hv_f1_ci_lo", b_hi="hv_f1_ci_hi", x_name="macro-F1 of the label model",
                                    x_fmt="{value}", x_min=0.0, x_max=1.0)
-            st.markdown("**Macro-F1 by question** · Claude-labelled test set → human-verified")
+            st.markdown("**Macro-F1 by question** · silver-labelled test set → human-verified")
             ui.echart(spec, height=320, key="ec_human_f1",
-                      alt="Dumbbell chart of the label model's macro-F1 per question on the Claude-labelled test set and "
+                      alt="Dumbbell chart of the label model's macro-F1 per question on the silver-labelled test set and "
                           "against human-verified labels, with 95% intervals on the human-verified scores.")
         with c2:
             ag = pd.concat([heads, hv[hv.row_kind == "all_6_answers"]]).copy()
@@ -289,7 +291,7 @@ def _human() -> None:
         tb["effect"] = [f"{_sgn(e)} [{_sgn(a)}, {_sgn(b)}]" for e, a, b in
                         zip(tb.label_effect, tb.label_effect_ci_lo, tb.label_effect_ci_hi)]
         st.markdown("**The same numbers with both intervals** · escalation has no score on either test set")
-        ui.html_table(tb, [("label", "Question", ""), ("silver", f"test_silver, Claude labels (n = {n_sil}) [95% CI]", "num"),
+        ui.html_table(tb, [("label", "Question", ""), ("silver", f"test_silver, silver labels (n = {n_sil}) [95% CI]", "num"),
                            ("human", f"Human-verified, weighted (n = {n}) [95% CI]", "num"),
                            ("diff", "Difference", "num"), ("effect", "Label effect [95% CI]", "num")])
         ui.note(f"<b>Unmet need is the weak question here:</b> {_f1_ci(um.hv_macro_f1, um.hv_f1_ci_lo, um.hv_f1_ci_hi)} "
@@ -297,9 +299,10 @@ def _human() -> None:
                 "drop comes from the different reviews, not from human corrections, and the two intervals overlap. The "
                 "unmet-needs chart in the Churn radar tab carries this caveat.")
         ui.note(f"<b>Escalation stays unmeasured on human labels:</b> none of the {n} checked reviews mentions SAMA or "
-                "another outside authority. Its only quality number is the 5-fold CV F1 on Claude silver labels.")
+                "another outside authority. Its only quality number is the 5-fold CV F1 on silver labels from the "
+                "agentic system.")
         ui.note(f"<b>Label effect</b> = the model scored against the human labels minus the model scored against the "
-                f"Opus prefill on the same reviews. For the headline it is {_sgn(hl.label_effect)}: the human "
+                f"agentic system's prefill on the same reviews. For the headline it is {_sgn(hl.label_effect)}: the human "
                 f"fixes barely moved the score, so the gap to test_silver comes from the different review sample. "
                 f"Unweighted, the headline is {ui.num(hl.hv_macro_f1_unweighted, 3)} "
                 f"{ui.ci(hl.hv_unweighted_ci_lo, hl.hv_unweighted_ci_hi, 3)}. Full report: "
@@ -332,7 +335,7 @@ def _reliability() -> None:
         key="reliability",
         sql=SQL_RELIABILITY_ECE + ";\n\n" + sql,
         marts=["space_model_reliability"],
-        n=f"n = {n_test} test reviews with Claude-silver reference labels · {n_bins} equal-mass bins of {per_bin_txt} · "
+        n=f"n = {n_test} test reviews with silver reference labels · {n_bins} equal-mass bins of {per_bin_txt} · "
           "before and after temperature scaling",
         help="Top-label reliability on test_silver. In each bin the model's mean confidence is set against the share it got "
              "right. Equal-mass bins: every dot is the same number of reviews.",
@@ -385,8 +388,8 @@ def _reliability() -> None:
             sel_note = ece[ece.head_id == hid].note.iloc[0]
             if sel_note:
                 ui.note(f"<b>{ui.esc(labels[hid])}:</b> {ui.esc(sel_note)}.")
-            ui.note("Reference labels are the Claude Opus silver labels of test_silver; the human check above did not "
-                    "re-measure calibration. Calibration by dialect is not measured (see the limits below).")
+            ui.note("Reference labels are the silver labels of test_silver, written by the agentic system; the human check "
+                    "above did not re-measure calibration. Calibration by dialect is not measured (see the limits below).")
         st.markdown("**Expected calibration error by question** · before → after temperature scaling, with bootstrap 95% CIs")
         st.html('<div class="fp-hs"><table class="fp-table"><thead>'
                 '<tr><th rowspan="2">Question · temperature T</th>'
@@ -464,8 +467,9 @@ def _limits() -> None:
             "- **Aggregates only.** This Space holds counts, shares, model metrics and citation strings. It has no review text, "
             "no user names, no review IDs and no law text. Review processing stayed local, with personal data minimised in line "
             "with the Personal Data Protection Law (PDPL).\n"
-            "- **Claude-family labels.** The training labels are Claude Opus silver labels, and the escalation and migration "
-            f"checks are also Claude readings. Same-family judging can share blind spots. The human check covered {n} "
+            "- **One agentic system labels and checks.** The training labels are silver labels from an agentic system, and "
+            "the same system checked the escalation and migration candidates, so its blind spots can repeat in both "
+            f"places. The human check covered {n} "
             "held-out reviews with the AI answers on screen, so its agreement is an upper bound (anchoring), and it did "
             "not cover the escalation and migration readings.\n"
             "- **Weak or unmeasured questions.** Unmet need is the weakest question against human-verified labels "
@@ -487,7 +491,7 @@ def _limits() -> None:
             "no sarcasm error analysis either.\n"
             "- **Not done: SAMA Care cross-check.** Review spikes are not checked against SAMA Care or other official "
             "complaint statistics, which would need published complaint aggregates. Escalation counts here are "
-            "Claude-verified reviews, not official complaint data."
+            "reviews verified by the agentic system, not official complaint data."
         )
 
 

@@ -38,7 +38,7 @@ with method:
 
 st.html(
     '<footer class="fp-foot">Saudi FinPulse · aggregates only: no review text, user names, review IDs or law text · '
-    'labels are model predictions trained on Claude labels (checked against 200 human-verified test reviews, AI answers '
-    'pre-filled) · not legal or investment advice · '
+    'labels are predictions of a fine-tuned Arabic language model trained on labels from an agentic system (checked '
+    'against 200 human-verified test reviews, AI answers pre-filled) · not legal or investment advice · '
     'data exported by scripts/export_space_data.py</footer>'
 )

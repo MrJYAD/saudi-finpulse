@@ -36,7 +36,7 @@ def render() -> None:
         '<p class="fp-lede">18 bank, digital-bank, wallet and BNPL apps; 62,559 Google Play reviews in one common window; SAMA '
         'point-of-sale data since 2016. Every number carries its n and an interval, and every chart opens its SQL.</p>'
         '<div class="fp-meta"><span>Reviews: Mar 2025 – Nov 2026</span> · <span>POS: 2016 – 2026</span> · <span>Calendars: 2015 – 2027</span> · '
-        '<span>Labels: MARBERTv2 trained on Claude labels</span> · <span>Data as of 23 Dec 2026</span></div>'
+        '<span>Labels: fine-tuned Arabic language model</span> · <span>Data as of 23 Dec 2026</span></div>'
         '</div>'
         '<div class="fp-ar" dir="rtl" lang="ar">'
         '<div class="fp-eyebrow" style="letter-spacing:0">النبض المالي السعودي · أرقام مجمّعة فقط</div>'

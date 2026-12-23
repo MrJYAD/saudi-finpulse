@@ -31,7 +31,7 @@ Caveat: on monthly data the gain did not hold on the 2026 holdout.
 
 **4/7**
 
-1.23% of reviews read as an outright quit, like "deleted it" or "closed my account" (95% CI 1.15–1.32%).
+1.23% of reviews read as an outright quit (95% CI 1.15–1.32%), in words like "I deleted it" or "I closed my account" (my paraphrase, not a quote).
 
 Caveat: it's an index from a fine-tuned Arabic classifier at a strict probability threshold, so it under-counts real exits.
 
@@ -39,7 +39,7 @@ Caveat: it's an index from a fine-tuned Arabic classifier at a strict probabilit
 
 Most reviews that name another app as better are comparisons. Of 431 verified reviews naming a destination, 76 describe an actual move.
 
-Caveat: a Claude Opus reader verified them, no human did, and reviews that never name the app are missing.
+Caveat: the agentic system verified them, no human did, and reviews that never name the app are missing.
 
 **6/7**
 
@@ -49,9 +49,9 @@ Caveat: remove one wallet from the data and the effect disappears. It describes 
 
 **7/7**
 
-Method: Claude Opus labels trained a MARBERTv2 classifier. On 200 reviews I checked by hand, it scores 0.753 macro-F1 (95% CI 0.695–0.805).
+Method: an agentic system's labels trained an Arabic model. On 200 hand-checked reviews it scores 0.753 macro-F1, a 0–1 accuracy score (95% CI 0.695–0.805).
 
-Caveat: I saw the AI's answers first and kept 1,198 of 1,200. Read it as an upper bound.
+Caveat: I saw the system's answers before judging, so it's an upper bound.
 
 Dashboard and SQL: [LINK]
 
@@ -77,7 +77,7 @@ Dashboard and SQL: [LINK]
 
 **4/7**
 
-1.23% من التقييمات فيها ترك صريح للتطبيق، مثل "حذفته" أو "قفلت حسابي" (فترة الثقة: 1.15–1.32%).
+1.23% من التقييمات فيها ترك صريح للتطبيق (فترة الثقة: 1.15–1.32%)، بعبارات مثل "حذفته" أو "قفلت حسابي" (صياغتي، مو نص من التقييمات).
 
 تنبيه: هذا مؤشر من نموذج عربي مدرّب بعتبة احتمال عالية، فهو يحسب أقل من الترك الحقيقي.
 
@@ -85,7 +85,7 @@ Dashboard and SQL: [LINK]
 
 أغلب اللي يمدحون تطبيق ثاني يقارنون وبس. من 431 تقييم مؤكد يذكر تطبيق بديل بالاسم، 76 بس قالوا إنهم انتقلوا فعلًا.
 
-تنبيه: التأكيد كان بقراءة Claude Opus وما راجعها إنسان، والتقييمات اللي ما تذكر اسم التطبيق ما دخلت.
+تنبيه: التأكيد كان بقراءة نظام ذكاء اصطناعي وكيلي وما راجعها إنسان، والتقييمات اللي ما تذكر اسم التطبيق ما دخلت.
 
 **6/7**
 
@@ -95,8 +95,8 @@ Dashboard and SQL: [LINK]
 
 **7/7**
 
-الطريقة: درّبت نموذج MARBERTv2 على تصنيفات Claude Opus. على 200 تقييم راجعتها بنفسي جاب 0.753 في macro-F1 (فترة الثقة: 0.695–0.805).
+الطريقة: درّبت نموذج عربي على تصنيفات نظام ذكاء اصطناعي وكيلي. على 200 تقييم راجعتها بنفسي جاب 0.753 في macro-F1، وهو مقياس دقة من 0 إلى 1 (فترة الثقة: 0.695–0.805).
 
-تنبيه: شفت إجابات الذكاء الاصطناعي قبل ما أحكم، وخليت 1,198 من 1,200 زي ما هي، فالرقم حد أعلى.
+تنبيه: شفت إجابات النظام قبل ما أحكم، فالرقم حد أعلى.
 
 اللوحة مع SQL كل رسم: [LINK]

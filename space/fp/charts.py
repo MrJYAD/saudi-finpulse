@@ -55,7 +55,7 @@ def rgba(hex_color: str, alpha: float) -> str:
 
 
 def legend(label: str, color: str, shape: str = "dot", icon: str = "") -> dict:
-    """One HTML legend item. shape: dot, line, dash, band, square, outline."""
+    """One HTML legend item. shape: dot, ring, tri, line, dash, band, square, outline."""
     return {"label": label, "color": color, "shape": shape, "icon": icon}
 
 
@@ -167,10 +167,13 @@ def dot_ci(
     x_min: float | None = None,
     x_max: float | None = None,
     log: bool = False,
+    log_base: int = 10,
+    hollow: tuple[str, ...] = (),
 ) -> dict:
     """Horizontal dot + CI plot. df rows are drawn top to bottom in the given order.
 
     groups: (value in `group` column, legend label, color). tips: tooltip line columns (preformatted text).
+    hollow: group values drawn as rings (a second estimate of the same quantity, e.g. another label source).
     """
     df = df.reset_index(drop=True)
     cats = [str(c) for c in df[cat].tolist()]
@@ -190,14 +193,16 @@ def dot_ci(
     series = [_ci_lines(whiskers)]
     for i, (g, label, c) in enumerate(groups):
         datasets.append({"transform": {"type": "filter", "config": {"dimension": group, "=": g}}})
+        ring = g in hollow
         s = {
             "type": "scatter",
             "name": label or None,
             "datasetIndex": i + 1,
             "encode": {"x": val, "y": cat},
-            "symbolSize": 10,
+            "symbolSize": 9 if ring else 10,
             "z": 4,
-            "itemStyle": {"color": c, "borderColor": "#FFFFFF", "borderWidth": 2, "opacity": 1},
+            "itemStyle": ({"color": "#FFFFFF", "borderColor": c, "borderWidth": 2, "opacity": 1} if ring
+                          else {"color": c, "borderColor": "#FFFFFF", "borderWidth": 2, "opacity": 1}),
             "emphasis": {"scale": 1.3},
         }
         if i == 0 and ref is not None:
@@ -205,7 +210,7 @@ def dot_ci(
         series.append(s)
     template = "<b>{@" + cat + "}</b>" + "".join("<br/>{@" + t + "}" for t in tips)
     if log:
-        x_axis = {"type": "log", "logBase": 10, "min": lo_x, "max": hi_x, "name": x_name, "nameLocation": "middle", "nameGap": 26,
+        x_axis = {"type": "log", "logBase": log_base, "min": lo_x, "max": hi_x, "name": x_name, "nameLocation": "middle", "nameGap": 26,
                   "splitLine": {"lineStyle": {"color": T.GRID}}}
     else:
         x_axis = _value_axis(lo_x, hi_x, name=x_name, fmt=x_fmt, fixed=fixed)
@@ -218,8 +223,95 @@ def dot_ci(
         "series": series,
     }
     if len(groups) > 1:
-        spec["_legend"] = [legend(lbl, c, "dot") for _, lbl, c in groups if lbl]
+        spec["_legend"] = [legend(lbl, c, "ring" if g in hollow else "dot") for g, lbl, c in groups if lbl]
     return spec
+
+
+def log2_extent(values, pad: int = 0) -> tuple[float, float]:
+    """Powers of 2 that bracket the finite positive values (for odds-ratio axes on a base-2 log scale)."""
+    vals = [float(v) for v in values if _finite(v) and float(v) > 0]
+    if not vals:
+        return 0.5, 2.0
+    return 2.0 ** (math.floor(math.log2(min(vals))) - pad), 2.0 ** (math.ceil(math.log2(max(vals))) + pad)
+
+
+def stacked_share(df: pd.DataFrame, *, cat: str, segments: list[dict], x_name: str = "") -> dict:
+    """100% stacked horizontal bars, rows top to bottom in df order (dataviz: thin bars, a 2px surface gap
+    between segments, a rounded data end, shares printed inside the segments that are wide enough).
+
+    segments: dicts with col (share 0..1), label (legend), color, text (column of in-bar labels, '' hides one),
+    text_color (ink or white, chosen for the fill) and tip (column with the tooltip line)."""
+    df = df.reset_index(drop=True)
+    cats = [str(c) for c in df[cat]]
+    last = len(segments) - 1
+    series = []
+    for i, sg in enumerate(segments):
+        series.append({
+            "type": "bar", "name": sg["label"], "stack": "share", "encode": {"x": sg["col"], "y": cat},
+            "barWidth": 14,
+            "itemStyle": {"color": sg["color"], "borderColor": "#FFFFFF", "borderWidth": 1,
+                          "borderRadius": [0, 4, 4, 0] if i == last else 0},
+            "label": {"show": True, "position": "inside", "formatter": "{@" + sg["text"] + "}",
+                      "color": sg["text_color"], "fontSize": 10, "textBorderWidth": 0},
+            "tooltip": {"formatter": "<b>{@" + cat + "}</b><br/>{@" + sg["tip"] + "}"},
+        })
+    return {
+        "dataset": {"source": df},
+        "tooltip": {"trigger": "item"},
+        "grid": _cat_grid(cats, top=6, bottom=46 if x_name else 28),
+        "xAxis": {"type": "value", "min": 0, "max": 1, "interval": 0.25, "name": x_name, "nameLocation": "middle",
+                  "nameGap": 26, "axisLabel": {"formatter": "percent"}, "splitLine": {"lineStyle": {"color": T.GRID}}},
+        "yAxis": _cat_y(cats),
+        "series": series,
+        "_legend": [legend(sg["label"], sg["color"], "square") for sg in segments],
+    }
+
+
+def alert_weeks(
+    df: pd.DataFrame,
+    *,
+    x: str,
+    y: str,
+    base: str,
+    lo: str,
+    hi: str,
+    raw: str,
+    fdr: str,
+    mark_areas: list | None = None,
+    y_name: str = "",
+) -> dict:
+    """Weekly early-warning chart: observed rate (ink), the app's own baseline (dashed), the range expected if nothing
+    changed (grey band, stacked hidden base + width), raw alerts (amber dots) and FDR alerts (red triangles), with
+    untested weeks shaded. raw / fdr: columns holding the observed rate on alert weeks and null elsewhere."""
+    src = df.copy()
+    src["band_width"] = src[hi] - src[lo]
+    band = {"type": "line", "stack": "band", "stackStrategy": "all", "showSymbol": False, "symbol": "none",
+            "lineStyle": {"width": 0}, "tooltip": {"show": False}, "silent": True, "connectNulls": False}
+    series = [
+        {**band, "encode": {"x": x, "y": lo}},
+        {**band, "encode": {"x": x, "y": "band_width"}, "areaStyle": {"color": T.INK_2, "opacity": 0.14}},
+        {"type": "line", "name": "Baseline", "encode": {"x": x, "y": base}, "showSymbol": False, "symbol": "none",
+         "connectNulls": False, "lineStyle": {"width": 1.5, "type": "dashed", "color": T.INK_2},
+         "itemStyle": {"color": T.INK_2}, "z": 2},
+        {"type": "line", "name": "Observed", "encode": {"x": x, "y": y}, "showSymbol": False, "symbol": "circle",
+         "symbolSize": 8, "connectNulls": False, "lineStyle": {"width": 2, "color": T.INK}, "itemStyle": {"color": T.INK},
+         "z": 3},
+        {"type": "scatter", "name": "Raw alert", "encode": {"x": x, "y": raw}, "symbol": "circle", "symbolSize": 10,
+         "itemStyle": {"color": T.STATUS_AMBER, "borderColor": "#FFFFFF", "borderWidth": 2}, "z": 4},
+        {"type": "scatter", "name": "FDR alert", "encode": {"x": x, "y": fdr}, "symbol": "triangle", "symbolSize": 14,
+         "itemStyle": {"color": T.STATUS_RED, "borderColor": "#FFFFFF", "borderWidth": 1.5}, "z": 5},
+    ]
+    if mark_areas:
+        series[3]["markArea"] = {"silent": True, "data": mark_areas}
+    return {
+        "dataset": {"source": src},
+        "tooltip": {"trigger": "axis", "valueFormatter": "percent"},
+        "grid": {"left": 58, "right": 24, "top": 30 if y_name else 14, "bottom": 28, "outerBoundsMode": "none"},
+        "xAxis": {"type": "time", "axisLabel": {"hideOverlap": True}},
+        "yAxis": {"type": "value", "min": 0, "name": y_name, "nameTextStyle": {"align": "left"},
+                  "axisLabel": {"formatter": "percent"}, "splitLine": {"lineStyle": {"color": T.GRID}}},
+        "series": series,
+    }
 
 
 def heatmap(

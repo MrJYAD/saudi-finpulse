@@ -11,7 +11,7 @@ Run from the project root::
         [--out space/data] [--skip-text-checks]
 
 Reads (read-only):
-  data/processed/marts/mart_*.parquet       A8a / A8b marts (copied, slimmed)
+  data/processed/marts/mart_*.parquet       A8a / A8b / C1 / C2 marts (copied, slimmed, public naming applied)
   data/processed/marts/_manifest_a8b.json   bridge leave-one-app-out check
   finpulse.duckdb                           view definitions (opened read-only)
   models/a6/<run>/out/metrics/*.json        model-quality numbers (A6)
@@ -23,6 +23,11 @@ Reads (read-only):
   data/processed/laws/articles.parquet      in memory only, privacy check
 It never reads data/processed/labeling/verified_candidates/ and never prints
 review or law text: the privacy checks report counts only.
+
+I1 public naming (Jyad, 2026-12-23): the Space names no vendors, models or compute providers. Every exported
+string cell passes through PUBLIC_TEXT, a fixed list of phrase rewrites (for example the label model becomes
+"the A6 fine-tuned Arabic language model" and its silver labels come "from the agentic system"), and the build
+fails if PUBLIC_BANNED still matches any cell or the manifest. The project marts keep their technical wording.
 """
 from __future__ import annotations
 
@@ -95,6 +100,19 @@ MARTS_TO_EXPORT: dict[str, dict[str, str]] = {
         "mcp_note": "free-text verification note that paraphrases article content",
         "relevance_terms": "lexicon keywords used for screening",
     },
+    # I1: C1 churn drivers and C2 churn alerts (audited in work-logs/I1-audit.md)
+    "mart_churn_friction_mix": {
+        "ibm_churn_type": "framing text that cites an outside source page; group_label and group_classes define the groups",
+    },
+    "mart_churn_driver_models": {},
+    "mart_churn_driver_robustness": {},
+    "mart_churn_fix_first": {},
+    "mart_churn_cx_proxies": {},
+    "mart_churn_headlines": {},
+    "mart_churn_limits": {},
+    "mart_churn_alert_weekly": {},
+    "mart_churn_alert_events": {},
+    "mart_churn_alert_validation": {},
 }
 EXCLUDED_MARTS = {
     "mart_law_calendar": "not displayed: the Space shows law events only through the changepoint co-occurrence table",
@@ -108,12 +126,12 @@ CLASS_DISPLAY: dict[tuple[str, str], tuple[str, str]] = {
     ("churn_intent", "considering_switch"): ("merged", "Never shown alone (0 of 4 right on the validation and test rows). Merged into exit intent: P(quit) + P(considering) > 0.75"),
     ("churn_intent", "frustrated_staying"): ("shown", "Churn mix (argmax share)"),
     ("churn_intent", "satisfied"): ("shown", "Churn mix (argmax share)"),
-    ("competitor", "praises_or_moving_to_competitor"): ("verified only", "Migration Sankey uses Claude-verified reviews only (442 of 493 candidates confirmed, 89.7%); read as 'compared with or moving to'"),
+    ("competitor", "praises_or_moving_to_competitor"): ("verified only", "Migration Sankey uses only reviews that the agentic system verified (442 of 493 candidates confirmed, 89.7%); read as 'compared with or moving to'"),
     ("competitor", "prefers_this_over_competitor"): ("not shown", "No test rows; not shown unless verified"),
     ("competitor", "none"): ("not shown", "Reference class"),
     ("unmet_need", "sme_merchant_tools"): ("merged", "Not modelled: merged into 'Other need' at training"),
     ("unmet_need", "none"): ("not shown", "Reference class"),
-    ("escalation", "mentions_sama_or_formal_complaint"): ("verified only", "Escalation flags use Claude-verified complaints only (87 of 127 candidates confirmed, 68.5%); model counts are never shown"),
+    ("escalation", "mentions_sama_or_formal_complaint"): ("verified only", "Escalation flags use only complaints that the agentic system verified (87 of 127 candidates confirmed, 68.5%); model counts are never shown"),
     ("escalation", "none"): ("not shown", "Reference class"),
     ("sharia_fee_transparency", "sharia_compliance_concern"): ("not shown", "Not charted in this Space (BNPL apps only; 5 of 10 right on a blind check of unlabelled reviews)"),
     ("sharia_fee_transparency", "hidden_or_unclear_fees"): ("not shown", "Never shown: too weak to chart"),
@@ -128,6 +146,65 @@ FORBIDDEN_COLUMN_TOKENS = {"text", "user", "username", "uid", "reviewer", "autho
 FORBIDDEN_COLUMN_NAMES = {"review_id", "review_uid", "short_reason", "reason_text", "snippet"}
 HEX_RUN = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{10,}(?![0-9A-Za-z])")
 LOCAL_PATH = re.compile(r"(?i)(?:[a-z]:[\\/]+users|appdata|jyad)")
+
+# ------------------------------------------------------------------------------------------ I1: public naming
+# Jyad (2026-12-23): user-visible Space text names no vendors, models or compute providers; it says "agentic system"
+# for the labelling and checking agents and "fine-tuned Arabic language model" for the classifier. The churn framing
+# names no company either (the HF article rule). Phrase rewrites, applied in order to every exported string cell.
+PUBLIC_TEXT: list[tuple[str, str]] = [
+    ("the A6 fine-tuned MARBERTv2 (run marbertv2_s2026)", "the A6 fine-tuned Arabic language model"),
+    ("Claude-silver references", "silver references from the agentic system"),
+    ("checked with the Claude Opus answers pre-filled", "checked with the agentic system's answers pre-filled"),
+    ("was read once by Claude Opus under RUBRIC", "was read once by the agentic system under RUBRIC"),
+    ("verified by Claude reading", "verified by the agentic system"),
+    ("Silver labels = Claude Opus reading under RUBRIC v1.3 (the family that labelled the A6 training data;",
+     "Silver labels = the agentic system's reading under RUBRIC v1.3 (the same system labelled the A6 training data;"),
+    ("silver labels (Claude Opus, RUBRIC v1.3)", "silver labels (agentic system, RUBRIC v1.3)"),
+    ("zero-shot jeb article scores", "zero-shot classifier article scores"),
+    ("Framing: IBM Think, 'What is customer churn?' (Keith O'Brien, Amanda Downie), "
+     "https://www.ibm.com/think/topics/customer-churn. ", "Framing: the standard split of voluntary and involuntary churn. "),
+    ("IBM Think, 'What is customer churn?' (Keith O'Brien, Amanda Downie), https://www.ibm.com/think/topics/customer-churn",
+     "standard churn-analysis framing"),
+    ("standard churn-analysis practice (not on the IBM page)", "standard churn-analysis practice"),
+    ("IBM definitions are paraphrased from the cited page (accessed 2026-12-23); the last two rows are standard "
+     "practice, not from that page.", "Definitions follow standard churn-analysis practice, paraphrased."),
+    ("One row per IBM-style churn analysis.", "One row per standard churn analysis."),
+    ("Of 12 IBM-style churn analyses", "Of 12 standard churn analyses"),
+    ("Groups apply IBM's churn types to", "Groups apply the voluntary / involuntary churn types to"),
+    ("(IBM voluntary/involuntary framing;", "(voluntary/involuntary framing;"),
+    (" (IBM's example: 300 of 75,000 = 0.4%)", ""),
+    (" (IBM cites Recurly: 4% average churn = 3% voluntary + 1% involuntary)", ""),
+]
+# what must not survive (the coordinator's list plus the other model names and the churn-framing company;
+# "IBM Plex" is a font family, so it is allowed)
+PUBLIC_BANNED = re.compile(r"(?i)claude|opus|anthropic|marbert|runpod|\bsonnet\b|\bhaiku\b|\bjeb\b|\bibm\b(?!\s+plex)")
+
+
+def public_text(s: str) -> str:
+    for old, new in PUBLIC_TEXT:
+        s = s.replace(old, new)
+    return s
+
+
+def apply_public_naming(table: pa.Table) -> tuple[pa.Table, int]:
+    """Rewrite every string cell with PUBLIC_TEXT; return the table (same schema) and the number of cells changed."""
+    arrays, changed = [], 0
+    for i, field in enumerate(table.schema):
+        col = table.column(i)
+        if pa.types.is_string(field.type) or pa.types.is_large_string(field.type):
+            vals = col.to_pylist()
+            new = [public_text(v) if isinstance(v, str) else v for v in vals]
+            n = sum(1 for a, b in zip(vals, new) if a != b)
+            if n:
+                changed += n
+                col = pa.chunked_array([pa.array(new, type=field.type)])
+        arrays.append(col)
+    return pa.Table.from_arrays(arrays, schema=table.schema), changed
+
+
+def public_path(p: Path) -> str:
+    """Repo-relative path as shown in the Space: the A6 final-run folder name (it names the model) becomes <final run>."""
+    return p.relative_to(ROOT).as_posix().replace(f"/runs/{A6_FINAL_RUN}/", "/runs/<final run>/")
 
 _AR_MARKS = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
 _AR_FOLD = str.maketrans({"\u0623": "\u0627", "\u0625": "\u0627", "\u0622": "\u0627", "\u0671": "\u0627",
@@ -327,7 +404,8 @@ def build_human_verification(mart_caveat: str) -> tuple[pa.Table, list[str]]:
                        "the gap to test_silver does not come from human corrections: the reviews differ, and the two CIs "
                        "overlap. Read per-app need shares as a rough ranking"),
         "escalation": ("No review among the checked ones mentions SAMA or another outside authority, so escalation has no "
-                       "human-verified score. Its only quality number is the 5-fold CV F1 on Claude silver labels"),
+                       "human-verified score. Its only quality number is the 5-fold CV F1 on silver labels from the "
+                       "agentic system"),
         "sharia_fee_transparency": (f"Rests on {sharia_pos} human-labelled positives, so the CI is very wide. Findings from "
                                     "this question are not shown"),
     }
@@ -387,21 +465,24 @@ def build_human_verification(mart_caveat: str) -> tuple[pa.Table, list[str]]:
         "blind_answers": int(blind["n_reviews"] * len(HEAD_ORDER)), **blind_cols(blind["patterns_total"]),
         "note": "Share of reviews on which the checker kept all six AI answers",
     })
-    defn = (f"Human check of the label model (MARBERTv2, run {A6_FINAL_RUN}). The project author, a native Saudi Arabic "
-            f"speaker, checked {n_checked} of the {n_pop} held-out test_human reviews in VERIFY mode: the Claude Opus answers "
-            "(rubric v1.3) were pre-filled, and each of the six answers was confirmed or fixed. hv_macro_f1 = macro-F1 of the "
+    defn = ("Human check of the label model (the A6 fine-tuned Arabic language model, final run). The project author, a "
+            f"native Saudi Arabic speaker, checked {n_checked} of the {n_pop} held-out test_human reviews in VERIFY mode: the "
+            "agentic system's answers (rubric v1.3) were pre-filled, and each of the six answers was confirmed or fixed. "
+            "hv_macro_f1 = macro-F1 of the "
             "model against these human-verified labels in the A6 evaluation view (the merges and thin classes of "
             f"test_silver), weighted so that each review counts N_h / m_h of its stratum (18 app strata, keyword-flagged "
             f"reviews and earlier blind-labelled reviews; weights {design['weight_min']:.2f} to {design['weight_max']:.2f}, "
             f"Kish effective n {design['n_eff_kish']:.1f}), which estimates the score on all {n_pop} test_human reviews; "
             f"hv_macro_f1_unweighted = the {n_checked} reviews as drawn. CIs: stratified bootstrap, {design['n_boot']:,} "
-            f"resamples. silver_* = the same model on test_silver (n = {n_silver}, Claude Opus labels). label_effect = "
-            "macro-F1 against the human labels minus macro-F1 against the Opus prefill on the same reviews (paired "
+            f"resamples. silver_* = the same model on test_silver (n = {n_silver}, labels from the agentic system). "
+            "label_effect = macro-F1 against the human labels minus macro-F1 against the agentic system's prefill on the "
+            "same reviews (paired "
             "resamples). kept_share = weighted share of reviews whose AI answer the checker kept; kappa = Cohen's kappa "
             f"between the AI prefill and the human answer. blind_* = answers on {blind['n_reviews']} reviews the checker "
             "had labelled earlier without seeing the AI answers. Anchoring: the AI answers were on screen, so agreement is "
-            "an upper bound and the human-verified labels are not blind gold; the model learned from Claude labels, so "
-            "these scores can flatter it where it shares Claude's mistakes. Full report: reports/human-verification.md.")
+            "an upper bound and the human-verified labels are not blind gold; the model learned from the agentic system's "
+            "labels, so these scores can flatter it where it shares that system's mistakes. Full report: "
+            "reports/human-verification.md.")
     for r in rows:
         r["n_checked"], r["n_population"], r["n_silver"] = n_checked, n_pop, n_silver
         r["definition"] = defn
@@ -544,8 +625,9 @@ def build_model_reliability() -> tuple[pa.Table, list[str]]:
                     "ece_change_equal_width_ci_lo": chg_w[0], "ece_change_equal_width_ci_hi": chg_w[1],
                     "n_test": n, "n_boot": n_boot, "note": note,
                 })
-    defn = (f"Top-label reliability of the selected label model (MARBERTv2, run {A6_FINAL_RUN}) on test_silver: "
-            f"n = {n} reviews whose reference labels are Claude Opus silver labels, not human labels. For each question "
+    defn = ("Top-label reliability of the selected label model (the A6 fine-tuned Arabic language model, final run) on "
+            f"test_silver: n = {n} reviews whose reference labels are silver labels from the agentic system, not human "
+            "labels. For each question "
             f"and calibration the {n} reviews are sorted by the model's top-label probability (stable sort) and cut "
             f"into {REL_BINS} equal-mass bins. mean_confidence = mean top-label probability in the bin; accuracy = share "
             "of the bin whose top label equals the reference label (training classes); accuracy_ci = Wilson 95% "
@@ -558,7 +640,7 @@ def build_model_reliability() -> tuple[pa.Table, list[str]]:
             "noisy, and ECE and its bootstrap CI are biased upward (a point estimate can sit below its own CI).")
     for r in rows:
         r["definition"] = defn
-    sources = [A6_PREDS.relative_to(ROOT).as_posix() + " (test_silver labels and logits only; uid arrays never loaded)",
+    sources = [public_path(A6_PREDS) + " (test_silver labels and logits only; uid arrays never loaded)",
                (A6_METRICS / "summary.json").relative_to(ROOT).as_posix() + " (temperatures; published ECE check)",
                LABEL_SCHEMA.relative_to(ROOT).as_posix() + " (names only)"]
     return pa.Table.from_pylist(rows), sources
@@ -723,6 +805,7 @@ def main() -> int:
         missing = [c for c in drops if c not in table.column_names]
         assert not missing, f"{name}: columns to drop are missing: {missing}"
         table = table.drop_columns(list(drops)) if drops else table
+        table, reworded = apply_public_naming(table)   # I1: public naming
         tables[name] = table
         inputs[src.relative_to(ROOT).as_posix()] = sha256_file(src)
         assert name in views, f"no DuckDB view for {name}"
@@ -730,6 +813,7 @@ def main() -> int:
             "kind": "mart", "source": src.relative_to(ROOT).as_posix(),
             "dropped_columns": dict(sorted(drops.items())),
             "duckdb_view_sql": views[name],
+            "reworded_cells": reworded,
         }
 
     scorecard = tables["mart_review_app_scorecard"].to_pandas()
@@ -746,15 +830,22 @@ def main() -> int:
         "space_human_verification": build_human_verification(caveat),   # A13
     }
     for name, (table, sources) in derived.items():
+        table, reworded = apply_public_naming(table)   # I1: public naming (the builders already write neutral text)
         tables[name] = table
         meta[name] = {"kind": "derived", "source": sources, "dropped_columns": {},
-                      "duckdb_view_sql": None,
+                      "duckdb_view_sql": None, "reworded_cells": reworded,
                       "derivation": "Not a view in finpulse.duckdb: built by scripts/export_space_data.py from " + "; ".join(sources)}
     for p in [MARTS / "_manifest_a8b.json", A6_METRICS / "summary.json", A6_METRICS / "posthoc_finetuned_vs_zeroshot.json",
               A6_METRICS / "cv_thin.json", LABEL_SCHEMA, A6_PREDS, HUMAN_REPORT]:
-        inputs[p.relative_to(ROOT).as_posix()] = sha256_file(p)
+        inputs[public_path(p)] = sha256_file(p)
 
+    # I1: public naming check over every exported string cell (the manifest text is checked after it is written)
+    named = sorted({f"{n}.{c}" for n, t in tables.items() for c in t.column_names
+                    if (pa.types.is_string(t.schema.field(c).type) or pa.types.is_large_string(t.schema.field(c).type))
+                    and any(isinstance(v, str) and PUBLIC_BANNED.search(v) for v in t.column(c).to_pylist())})
+    assert not named, f"string cells still name a vendor or model (extend PUBLIC_TEXT): {named}"
     checks = privacy_checks(tables, args.skip_text_checks)
+    checks["cells_naming_a_vendor_or_model"] = 0
 
     keep = set()
     total = 0
@@ -780,10 +871,14 @@ def main() -> int:
         "privacy_checks": checks,
         "total_parquet_bytes": total,
         "never_read": ["data/processed/labeling/verified_candidates/"],
+        "public_naming": ("Space text names no vendors, models or compute providers: string cells pass through "
+                          "PUBLIC_TEXT in scripts/export_space_data.py (project repo); reworded_cells per table counts "
+                          "the cells it changed. The A6 final-run folder is written as <final run>."),
     }
+    text = json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    assert not PUBLIC_BANNED.search(text), f"manifest names a vendor or model: {PUBLIC_BANNED.search(text).group(0)!r}"
     with open(out / "manifest.json", "w", encoding="utf-8", newline="\n") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=1, sort_keys=True)
-        f.write("\n")
+        f.write(text)
     print(f"wrote {len(tables)} tables to {out.relative_to(ROOT).as_posix() if out.is_relative_to(ROOT) else out}: "
           f"{total / 1e6:.2f} MB parquet; manifest sha256 {sha256_file(out / 'manifest.json')[:16]}")
     print("privacy checks:", json.dumps(checks, sort_keys=True))

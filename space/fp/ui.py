@@ -107,6 +107,7 @@ CSS = """
 .fp-table td{border-bottom:1px solid var(--fp-soft);padding:.4rem .5rem;vertical-align:top;color:var(--fp-ink)}
 .fp-table td.num,.fp-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fp-table td.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;color:var(--fp-ink2)}
+.fp-table td.date{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;color:var(--fp-ink2);white-space:nowrap}
 .fp-table td.ar,.fp-table th.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',sans-serif}
 .fp-table tr.muted td{color:var(--fp-ink2)}
 .fp-table td.link{white-space:nowrap}
@@ -125,6 +126,8 @@ CSS = """
 .fp-key i.ln{width:1.25rem;height:0;border-top:2px solid}
 .fp-key i.ln.dash{border-top-style:dashed}
 .fp-key i.band{width:1.25rem;height:.62rem;border-radius:2px}
+.fp-key i.ring{width:.62rem;height:.62rem;border-radius:50%;background:#fff}
+.fp-key i.tri{width:0;height:0;border-left:.38rem solid transparent;border-right:.38rem solid transparent;border-bottom:.66rem solid}
 .fp-pipe{display:grid;grid-template-columns:minmax(0,1fr) 10.5rem;gap:.55rem .9rem;align-items:stretch;margin:.2rem 0 .3rem}
 .fp-pipe .lane{display:grid;grid-template-columns:8.6rem minmax(0,1fr) 9.2rem;gap:.55rem;align-items:center;background:#fff;
  border:1px solid var(--fp-rule);border-left:3px solid var(--lane,var(--fp-teal));border-radius:6px;padding:.55rem .65rem}
@@ -195,7 +198,7 @@ def ltr_dates(s: str) -> str:
 
 
 def legend_html(items: Iterable[dict]) -> str:
-    """items: dicts from charts.legend(): label, color, shape (dot, line, dash, band, square), optional icon."""
+    """items: dicts from charts.legend(): label, color, shape (dot, ring, tri, line, dash, band, square, outline), optional icon."""
     spans = []
     for it in items:
         shape, color = it.get("shape", "square"), it["color"]
@@ -203,6 +206,10 @@ def legend_html(items: Iterable[dict]) -> str:
             sw = f'<i class="ln{" dash" if shape == "dash" else ""}" style="border-top-color:{color}"></i>'
         elif shape == "dot":
             sw = f'<i class="dot" style="background:{color}"></i>'
+        elif shape == "ring":
+            sw = f'<i class="ring" style="box-shadow:inset 0 0 0 2px {color}"></i>'
+        elif shape == "tri":
+            sw = f'<i class="tri" style="border-bottom-color:{color}"></i>'
         elif shape == "band":
             sw = f'<i class="band" style="background:{color}"></i>'
         elif shape == "outline":
@@ -253,8 +260,9 @@ def link(url, text: str) -> str:
 
 
 def html_table(df: pd.DataFrame, cols: list[tuple[str, str, str]], *, scroll: bool = False, muted_col: str | None = None) -> None:
-    """cols: (column, header, css class: '', 'num', 'ar', 'mono', or 'link:<url column>'). Values are escaped;
-    a 'link:' column shows its text as a link to the URL in the named column (official law pages only)."""
+    """cols: (column, header, css class: '', 'num', 'ar', 'mono', 'date', 'pill' or 'link:<url column>'). Values are escaped;
+    a 'link:' column shows its text as a link to the URL in the named column (official law pages only); a 'pill'
+    value 'ok|text', 'warn|text' or 'no|text' shows the text in a status pill."""
     head = "".join(f'<th class="{c.split(":")[0]}"{" dir=rtl" if c == "ar" else ""}>{esc(h)}</th>' for _, h, c in cols)
     rows = []
     for _, r in df.iterrows():
@@ -265,6 +273,11 @@ def html_table(df: pd.DataFrame, cols: list[tuple[str, str, str]], *, scroll: bo
             v = "" if v is None or (isinstance(v, float) and math.isnan(v)) else v
             if c.startswith("link:"):
                 tds.append(f'<td class="link">{link(r[c.split(":", 1)[1]], v)}</td>')
+                continue
+            if c == "pill":
+                kind, _, label = str(v).partition("|")
+                kind = kind if kind in ("ok", "warn", "no") else ""
+                tds.append(f'<td><span class="fp-pill {kind}">{esc(label or kind)}</span></td>' if v != "" else "<td></td>")
                 continue
             attrs = ' dir="rtl" lang="ar"' if c == "ar" else ""
             tds.append(f'<td class="{c}"{attrs}>{esc(v)}</td>')

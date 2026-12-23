@@ -5,6 +5,12 @@
 - CALENDAR (adjacent): passes; amber and lavender < 3:1, so the weave has a legend, row labels and a table.
 - DIVERGING poles (all pairs): pass. SEQUENTIAL teal ramp: one hue, monotone lightness; the light end
   recedes to the surface by design and every heatmap cell carries a printed value.
+- FRICTION_GROUP (I1, 'Why they leave'): involuntary indigo / voluntary amber pass (CVD dE 34.8, normal 39.2, on
+  #FFFFFF and #F7F8F5); amber is below 3:1 on both surfaces, so the mix bars print their shares, the forests name
+  every row and each card has a table. Unspecified problems use the CONTEXT grey (a context mark, not a series hue).
+  They are the next free slots of the theme order on this tab (slots 1-4 are the app types). The masthead weave
+  uses the same two hues for Ramadan and payday weeks in its own header chart and legend; every chart in the
+  section names the groups in its own legend and table.
 """
 
 PAPER = "#F7F8F5"
@@ -40,3 +46,7 @@ SEQ = ["#EEF6F2", "#D3EBE1", "#B0DACA", "#86C4AE", "#5BAA90", "#368F74", "#1B755
 
 STATUS_RED = "#DC3C3D"
 STATUS_AMBER = "#FBB315"
+
+# I1: friction groups of the 'Why they leave' section (validated above)
+FRICTION_GROUP_COLORS = {"involuntary": "#4A3FB0", "voluntary": "#D08B00", "other_problem": CONTEXT}
+FRICTION_GROUP_LABELS = {"involuntary": "Involuntary-type", "voluntary": "Voluntary-type", "other_problem": "Unspecified problem"}

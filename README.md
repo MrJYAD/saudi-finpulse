@@ -19,7 +19,7 @@ The calendar table carries Hijri dates, Ramadan and Eid windows, the government 
 
 | Tab | What you can check |
 |---|---|
-| **Churn radar** | An app scorecard against the market, a rage-quit index by app and week with 95% CIs, the friction mix, a "compared with or moving to" Sankey built from verified reviews, unmet needs per app, escalation flags built from verified complaints, and complaint shifts after app updates. |
+| **Churn radar** | An app scorecard against the market, a rage-quit index by app and week with 95% CIs, the friction mix, a "compared with or moving to" Sankey built from verified reviews, unmet needs per app, escalation flags built from verified complaints, complaint shifts after app updates, and a "Why they leave" section: exit drivers, a fix-first list per app and weekly early-warning alerts. |
 | **POS engine** | Forecast fan charts, a backtest scorecard against seasonal naive, Ramadan/Eid error tables, the calendar ablation, city and sector calendar effects, and Vision 2030 cashless scenarios. |
 | **Peak-load bridge** | Payment-failure complaints in payday, POS-peak and Ramadan weeks, with a leave-one-app-out check. |
 | **Methodology and laws** | The pipeline, the label rubric, model quality and calibration, the human-check results, changepoint-to-law co-occurrence with official citations, and the limits. |
@@ -28,7 +28,7 @@ Every chart shows its n and opens a SQL / CSV drawer with the query, the DuckDB 
 
 ## Findings
 
-Seven results, each with its sample size and 95% confidence interval. Every number in this file comes from an audit log or from `reports/human-verification.md`, and `work-logs/A12-numbers.csv` maps each one to its source line.
+Eight results, each with its sample size and 95% confidence interval. Every number in this file comes from an audit log or from `reports/human-verification.md`, and `work-logs/A12-numbers.csv` maps each one to its source line.
 
 1. **Hijri calendar terms cut weekly forecast error in Ramadan and Eid weeks by 68%** (95% CI 53–76%, p = 0.009; 22 distinct weeks over 3 seasons in the 2023–25 rolling-origin backtest). The 2026 holdout points the same way: on its 7 Ramadan/Eid weeks, MASE fell from 1.23 without calendar terms to 0.68 with them.
 
@@ -43,6 +43,8 @@ Seven results, each with its sample size and 95% confidence interval. Every numb
 6. **App updates do not set off a general complaint spike.** Across 383 releases of 14 apps, the complaint share moved −0.53 points between the 30 days before a release and the 14 days after (95% CI −2.48 to +0.82, cluster bootstrap over apps). Single releases still move: 45 show a significant rise and 35 a significant fall (Benjamini–Hochberg q < 0.05). Releases overlap, and only 11 are isolated.
 
 7. **Payment-failure complaints rise in the week after payday, and one wallet carries the effect.** A binomial GLM with app and month fixed effects over 1,562 app-weeks (62,242 reviews) gives an odds ratio of 1.17 (95% CI 1.04–1.31, p = 0.009). With Barq left out, p = 0.66. Until a second app shows it, read it as a Barq pattern.
+
+8. **Most complaints describe something that broke, and login failures top the fix list.** Of the 29,998 window reviews that name a problem, 65.5% (95% CI 65.0–66.0%) describe an involuntary failure such as a failed transfer, a login lock or a crash, and that group leads in 16 of the 18 apps. Voluntary complaints (fees, service, credit decisions, missing features) carry 1.38 times the rage-quit odds of involuntary ones in the same app (95% CI 1.12–1.70), but the gap is fragile: with credit decisions counted as involuntary it falls to 1.04 (95% CI 0.83–1.29), and the credit-decision odds ratio of 2.13 drops to 0.76 on the Claude silver labels, so credit is a lead, not a finding. Login and OTP problems rank first in 6 of the 10 apps with at least 20 rage-quit reviews and sit behind 24.7% of rage-quit reviews market-wide (95% CI 21.2–28.4%, population attributable fraction). Of 2,052 app-week tests on three measures, 21 weekly alerts pass a Benjamini–Hochberg check, against about 6 per run when each app's weeks are shuffled, so an alert is a prompt to read that week's reviews.
 
 ## How it was built
 

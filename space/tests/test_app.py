@@ -19,13 +19,20 @@ APP_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = APP_DIR / "data"
 TABS = ["Churn radar", "POS engine", "Peak-load bridge", "Methodology and laws"]
 # the masthead chart (Two clocks) is drawn on every tab
-MIN_CHARTS = {"Churn radar": 9, "POS engine": 6, "Peak-load bridge": 4, "Methodology and laws": 5}
+# I1: the Churn radar gained 8 charts in "Why they leave" (mix, gap, drivers, fix first x2, CX proxies x2, alerts)
+MIN_CHARTS = {"Churn radar": 17, "POS engine": 6, "Peak-load bridge": 4, "Methodology and laws": 5}
 DRAWER_BUTTON = {"Churn radar": "sql_scorecard", "POS engine": "sql_fan", "Peak-load bridge": "sql_forest",
                  "Methodology and laws": "sql_quality"}
 # the same column rules the export script enforces
 FORBIDDEN_TOKENS = {"text", "user", "username", "uid", "reviewer", "author", "verdict"}
 FORBIDDEN_NAMES = {"review_id", "review_uid", "short_reason", "reason_text", "snippet"}
 MAX_DATA_BYTES = 50 * 1024 * 1024
+# I1 / Jyad's naming rule: public text names no vendor, model or compute provider ("agentic system" instead).
+# 'IBM Plex' is the app's font family, not a vendor mention.
+PUBLIC_BANNED = re.compile(r"(?i)claude|opus|anthropic|marbert|runpod|\bjeb\b|\bsonnet\b|\bhaiku\b|\bibm\b(?![\s+]+plex)")
+CHURN_MARTS = ["mart_churn_headlines", "mart_churn_friction_mix", "mart_churn_driver_models", "mart_churn_driver_robustness",
+               "mart_churn_fix_first", "mart_churn_cx_proxies", "mart_churn_limits", "mart_churn_alert_weekly",
+               "mart_churn_alert_events", "mart_churn_alert_validation"]
 
 
 def _run(tab: str) -> AppTest:
@@ -256,7 +263,8 @@ def test_human_check_on_screen() -> None:
 
 def test_new_drawers_open() -> None:
     for tab, key in (("Methodology and laws", "sql_reliability"), ("Methodology and laws", "sql_human"),
-                     ("POS engine", "sql_pos_accuracy")):
+                     ("POS engine", "sql_pos_accuracy"), ("Churn radar", "sql_why_alerts"),
+                     ("Churn radar", "sql_why_drivers"), ("Churn radar", "sql_why_mix")):
         at = _run(tab)
         at.button(key=key).click().run()
         assert not at.exception, f"{tab}: drawer {key} raised {at.exception[0].message[:300]}"
@@ -269,6 +277,121 @@ def test_limits_name_dialect_slices_and_sama_care() -> None:
     text = " ".join(m.value for m in at.markdown)
     assert "dialect" in text and "Najdi" in text, "limits: dialect slices not stated"
     assert "SAMA Care" in text, "limits: the SAMA Care cross-check is not stated"
+
+
+def _html_text(at: AppTest) -> str:
+    return " ".join(str(getattr(e, "value", "")) for kind in ("html", "markdown", "warning", "caption")
+                    for e in at.get(kind))
+
+
+def _spec_by_alt(at: AppTest, prefix: str):
+    for c in at.get("echarts_chart"):
+        if c.alt.startswith(prefix):
+            return c, (c.spec if isinstance(c.spec, dict) else json.loads(c.spec))
+    raise AssertionError(f"no chart whose alt text starts with {prefix!r}")
+
+
+def _bool(s):
+    return s.fillna(False).astype(bool)
+
+
+def _chart_table(chart):
+    tables = [ipc.open_stream(ds.data.data).read_all() for ds in chart.proto.datasets]
+    assert tables, "chart without a dataset"
+    return tables[0].to_pandas()
+
+
+def test_why_they_leave_section() -> None:
+    """I1: the C1 / C2 section sits after the scorecard and carries its caveats on screen."""
+    at = _run("Churn radar")
+    assert not at.exception
+    html = " ".join(str(getattr(e, "value", "")) for e in at.get("html"))
+    assert html.index("mean calibrated probabilities") < html.index("<h3>Why they leave</h3>"), "section not after the scorecard"
+    warn = " ".join(w.value for w in at.warning)
+    for phrase in ("Associations, not causes", "a lead, not a finding", "fragile", "screening scores"):
+        assert phrase in warn, f"Why they leave: caveat missing from the banner: {phrase}"
+    text = _html_text(at)
+    for phrase in ("Credit decision is a lead, not a finding", "Fragile.", "q-values are screening scores, not proof",
+                   "Proxies, labelled as such", "Associational", "a look back, not live monitoring"):
+        assert phrase in text, f"Why they leave: missing on screen: {phrase}"
+    for alt in ("Dot plot of the customer-effort proxy", "Dot plot of the satisfaction proxy"):
+        _, spec = _spec_by_alt(at, alt)
+        assert spec["xAxis"]["name"].startswith("PROXY"), f"{alt}: the axis must say PROXY"
+    for key in ("why_tiles", "why_mix", "why_gap", "why_drivers", "why_fix_market", "why_fix_apps", "why_cx",
+                "why_alerts", "why_limits"):
+        at.button(key=f"sql_{key}")  # every card has its SQL / CSV drawer button (KeyError if missing)
+    hl = pq.read_table(DATA_DIR / "mart_churn_headlines.parquet").to_pandas().set_index("headline_id")
+    mix = hl.loc["CH1_friction_mix"]
+    assert f"{mix.value:.1f}%" in text, "involuntary share tile does not match CH1"
+    assert f"{hl.loc['CH4_class_drivers', 'value']:.2f}" in text, "credit odds ratio does not match CH4"
+
+
+def test_why_numbers_match_the_marts() -> None:
+    """I1: the alert markers, the alert counts and the fix-first verdicts on screen agree with the marts."""
+    wk = pq.read_table(DATA_DIR / "mart_churn_alert_weekly.parquet").to_pandas()
+    ev = pq.read_table(DATA_DIR / "mart_churn_alert_events.parquet").to_pandas()
+    va = pq.read_table(DATA_DIR / "mart_churn_alert_validation.parquet").to_pandas()
+    fdr_total = int(va[(va.section == "alerts") & (va.metric == "all") & (va.statistic == "fdr_alerts")
+                       & (va.config == "primary")]["value"].iloc[0])
+    wk["fdr"], wk["raw"] = _bool(wk.is_alert_fdr), _bool(wk.is_alert_raw)
+    assert fdr_total == int(wk.fdr.sum()) == int((ev.alert_level == "fdr").sum()), "FDR alert counts disagree"
+    assert int(wk.raw.sum()) == len(ev), "raw alerts and the event table disagree"
+    at = _run("Churn radar")
+    chart, _ = _spec_by_alt(at, "Weekly rate for one app and metric")
+    shown = _chart_table(chart)
+    counts = wk.groupby(["app_key", "metric"]).fdr.sum()
+    app_counts = wk.groupby("app_key").fdr.sum().sort_values(ascending=False)
+    top_app = app_counts.index[0]
+    top_metric = counts.loc[top_app].sort_values(ascending=False).index[0]
+    want = int(counts.loc[(top_app, top_metric)])
+    assert int(shown.fdr_pt.notna().sum()) == want > 0, "FDR triangles on the chart differ from the mart"
+    raw_only = wk[(wk.app_key == top_app) & (wk.metric == top_metric) & wk.raw & ~wk.fdr]
+    assert int(shown.raw_pt.notna().sum()) == len(raw_only), "raw-alert dots differ from the mart"
+    fx = pq.read_table(DATA_DIR / "mart_churn_fix_first.parquet").to_pandas()
+    top = fx[(fx.outcome == "quit") & (fx.scope == "app") & (fx.level == "class") & _bool(fx.ranked) & _bool(fx.is_fix_first)]
+    clear = _bool(top.fix_first_is_clear)
+    html = " ".join(str(getattr(e, "value", "")) for e in at.get("html"))
+    assert html.count('fp-pill ok">Clear<') == int(clear.sum()), "clear verdicts differ from the mart"
+    for app in top.app_name:
+        assert f"<td class=\"\">{app}</td>" in html, f"fix-first table misses {app}"
+    border = top[~clear & (top.boot_share_rank1 >= 0.94)]
+    assert html.count('fp-pill warn">Borderline<') == len(border), "borderline verdicts differ"
+
+
+def test_churn_marts_exported() -> None:
+    """I1: the ten C1 / C2 marts ship slimmed; the outside-source framing column is gone."""
+    man = json.loads((DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
+    for m in CHURN_MARTS:
+        assert m in man["tables"] and (DATA_DIR / f"{m}.parquet").exists(), f"{m} not exported"
+    cols = pq.read_schema(DATA_DIR / "mart_churn_friction_mix.parquet").names
+    assert "ibm_churn_type" not in cols and "group_label" in cols
+    assert man["tables"]["mart_churn_friction_mix"]["dropped_columns"].get("ibm_churn_type")
+    assert len(pq.read_table(DATA_DIR / "mart_churn_headlines.parquet")) == 8
+
+
+def test_public_text_names_no_vendor_or_model() -> None:
+    """Jyad's naming rule: no Claude / Opus / Anthropic / MARBERT / RunPod (or other model names) in what visitors see:
+    app code and README, every string cell of every table, the manifest, and the public article and X drafts."""
+    files = [APP_DIR / "app.py", APP_DIR / "README.md", APP_DIR / "Dockerfile", APP_DIR / "requirements.txt",
+             APP_DIR / ".streamlit" / "config.toml", DATA_DIR / "manifest.json", *sorted((APP_DIR / "fp").glob("*.py"))]
+    reports = APP_DIR.parent / "reports"
+    files += [p for p in (reports / "hf-article.md", reports / "x-drafts.md") if p.exists()]  # not shipped with the Space
+    for f in files:
+        if not f.exists():
+            continue
+        for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            m = PUBLIC_BANNED.search(line)
+            assert not m, f"{f.name}:{i}: names a vendor or model ({m.group(0)!r})"
+    for f in sorted(DATA_DIR.glob("*.parquet")):
+        t = pq.read_table(f)
+        for name in t.column_names:
+            assert not PUBLIC_BANNED.search(name), f"{f.name}: column {name}"
+            if str(t.schema.field(name).type) not in ("string", "large_string"):
+                continue
+            for v in set(t.column(name).to_pylist()):
+                if isinstance(v, str):
+                    m = PUBLIC_BANNED.search(v)
+                    assert not m, f"{f.name}.{name}: names a vendor or model ({m.group(0)!r})"
 
 
 def test_app_code_never_reads_private_files() -> None:

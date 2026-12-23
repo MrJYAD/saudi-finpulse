@@ -75,6 +75,28 @@ for k in PAT:
     tot = sum(hits[k].values())
     print(f"[pattern] {k}: {tot} in {len(hits[k])} files" + (f" e.g. {list(hits[k].items())[:6]}" if tot else ""))
 
+# ---------------------------------------------------------------- naming rule (I1, Jyad's decision 2026-12-23)
+# Public text names no vendor, model or compute provider: the Space (minus its tests, which hold this pattern),
+# every string cell and the manifest of space/data, the HF article and the X drafts. The root README, the technical
+# reports and the work logs may stay technical. IBM Plex is the app's typeface, not a source.
+PUBLIC_BANNED = re.compile(r"(?i)claude|opus|anthropic|marbert|runpod|\bsonnet\b|\bhaiku\b|\bjeb\b|\bibm\b(?![\s+]+plex)")
+
+
+def is_public(rel: str) -> bool:
+    return (rel.startswith("space/") and not rel.startswith("space/tests/")) or rel in (
+        "reports/hf-article.md", "reports/x-drafts.md")
+
+
+naming = Counter()
+for rel, vals in strings.items():
+    if is_public(rel):
+        for v in vals:
+            naming.update({rel: len(PUBLIC_BANNED.findall(v))})
+naming = +naming
+print(f"[naming] vendor / model / compute names in public text: {sum(naming.values())} in {len(naming)} files"
+      + (f" e.g. {naming.most_common(8)}" if naming else "")
+      + f" (public files scanned: {sum(1 for r in strings if is_public(r))})")
+
 # ---------------------------------------------------------------- review ids
 rv = pd.read_parquet(ROOT / "data/processed/reviews/reviews.parquet", columns=["review_uid", "text"])
 uids = set(rv.review_uid.astype(str))
@@ -154,3 +176,5 @@ for txt in arts.article_text.dropna().astype(str):
             for f in push7[s]:
                 law_files[f] += 1
 print(f"[overlap] law articles sharing a 7-word run with pushable files (titles removed): {law_n}; by file: {law_files.most_common(15)}")
+if naming:
+    sys.exit("FAIL: public text names a vendor, model or compute provider")
