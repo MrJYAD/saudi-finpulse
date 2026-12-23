@@ -26,16 +26,16 @@
 
 **What to do.** Set exit-rate and feature benchmarks against same-category peers. Treat parity requests that name a rival as a ranked feature backlog.
 
-**Confidence.** Medium. A Claude Opus reader verified the flows (precision 89.7%, 95% CI 86.7–92.0%). The human check did not cover the flows, and recall is unknown, so the counts are lower bounds.
+**Confidence.** Medium. The agentic system verified the flows (precision 89.7%, 95% CI 86.7–92.0%). The human check did not cover the flows, and recall is unknown, so the counts are lower bounds.
 
 ## Other results, with their limits
 
 - **App updates.** No general complaint spike after releases: −0.53 points (95% CI −2.48 to +0.82) across 383 releases of 14 apps. Judge each release on its own before-and-after window.
 - **Escalation to SAMA.** 87 verified complaints to SAMA or another outside body (precision 68.5%). No app-month rose above its own baseline; the flagged months show persistent levels, driven mostly by transfer failures and fees. Use it as a screening signal. The human check held no SAMA complaint, so this signal has no human-labelled score.
-- **Unmet needs (next best offer).** The weakest label question on the human check: macro-F1 0.545 (95% CI 0.399–0.699), against 0.712 on Claude-labelled test reviews. Treat the per-app need ranking as a rough guide, and test a need against your own requests before you build an offer on it.
+- **Unmet needs (next best offer).** The weakest label question on the human check: macro-F1 0.545 (95% CI 0.399–0.699), against 0.712 on agent-labelled test reviews. Treat the per-app need ranking as a rough guide, and test a need against your own requests before you build an offer on it.
 - **Why customers leave.** Of the 29,998 reviews that name a problem, 65.5% describe something that broke: a failed transfer, a login lock or a crash. Login and OTP failures come first on the fix list in 6 of the 10 apps with at least 20 outright-quit reviews, and sit behind 24.7% of outright-quit reviews market-wide (95% CI 21.2–28.4%). Complaints about fees, service or credit decisions carry higher quit odds (odds ratio 1.38, 95% CI 1.12–1.70), but the gap vanishes when credit decisions count as failures, so check credit complaints on your own data before you act on them. A weekly alert screen flagged 21 alerts in 14 app-weeks after a false-discovery check, against about 6 when each app's weeks are shuffled: read each alert as a prompt to look at that week's reviews.
 - **Not ready.** Hidden-fee and Sharia-concern signals (the model is too weak to chart them) and any breakdown by dialect.
 
 ## How the numbers were made
 
-Two Claude Opus passes and an Opus adjudication labelled 4,850 reviews. A MARBERTv2 classifier trained on those labels scored macro-F1 0.767 (95% CI 0.720–0.879) on 250 held-out reviews, then labelled the rest. Against 200 other held-out reviews that Jyad verified by hand, it scored 0.753 (95% CI 0.695–0.805). Jyad saw the AI answers before judging and left 198 of the 200 reviews unchanged, so read that score as an upper bound. The forecasts come from rolling-origin backtests with a one-period embargo and a 2026 holdout. Laws appear only as dated context. The project README and the app's Methodology tab hold the full method and caveats.
+Two agentic-system passes and a third adjudication pass labelled 4,850 reviews. An Arabic text classifier trained on those labels scored macro-F1 0.767 (95% CI 0.720–0.879) on 250 held-out reviews, then labelled the rest. Against 200 other held-out reviews that Jyad verified by hand, it scored 0.753 (95% CI 0.695–0.805). Jyad saw the AI answers before judging and left 198 of the 200 reviews unchanged, so read that score as an upper bound. The forecasts come from rolling-origin backtests with a one-period embargo and a 2026 holdout. Laws appear only as dated context. The project README and the app's Methodology tab hold the full method and caveats.

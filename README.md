@@ -184,4 +184,4 @@ Git ignores `data/raw/`, `data/processed/reviews/`, `data/processed/labeling/`, 
 - Published tables are aggregates with a minimum cell of 20 reviews, flagged per row in `meets_min_cell`.
 - Law references are titles, article numbers and links to the official pages on laws.boe.gov.sa. They give context and are not compliance findings.
 - Nothing here is legal or investment advice.
-- License: not chosen yet.
+- License: code under MIT (`LICENSE`); published data tables under CC BY 4.0. SAMA remains the source of the underlying statistics.

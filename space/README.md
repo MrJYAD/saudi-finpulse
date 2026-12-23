@@ -6,6 +6,7 @@ colorTo: indigo
 sdk: docker
 app_port: 8501
 pinned: false
+license: mit
 short_description: Saudi banking-app churn and two-calendar card spending
 ---
 

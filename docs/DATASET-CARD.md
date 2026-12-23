@@ -1,6 +1,6 @@
 ---
 pretty_name: Saudi FinPulse statistics
-license: other
+license: cc-by-4.0
 language:
 - en
 - ar
@@ -107,7 +107,7 @@ These are the tables behind the Saudi FinPulse app: churn and complaint statisti
 
 Each table is its own config. Column definitions are in `docs/SCHEMA.md` of the code repo; most rows also carry `definition`, `caveat` and n columns.
 
-**Review aggregates.** Google Play Arabic reviews of 18 apps, 2025-03-01 to 2026-11-30 (62,559 reviews), labelled by a fine-tuned MARBERTv2 classifier.
+**Review aggregates.** Google Play Arabic reviews of 18 apps, 2025-03-01 to 2026-11-30 (62,559 reviews), labelled by a fine-tuned Arabic text classifier.
 
 | Table | Rows | One row is |
 |---|---|---|
@@ -155,23 +155,23 @@ Each table is its own config. Column definitions are in `docs/SCHEMA.md` of the 
 | SAMA statistics: weekly POS reports, the monthly statistical bulletin and the open-data portal (sama.gov.sa) | Observed POS values in the fan chart; forecasts, errors, elasticities and scenarios derived from them | Public statistics. The project recorded no explicit open-data license, so cite SAMA as the source and check SAMA's terms before reuse. |
 | Saudi laws from the Bureau of Experts at the Council of Ministers (laws.boe.gov.sa), read through the gated dataset `IJyad/saudi-laws-data` | Law titles, article numbers, dates and links to the official pages | The gated dataset may not be redistributed, so no law text appears here. Titles and links point to public official pages. |
 | Calendar facts: Umm al-Qura dates via `hijridate`, announced Ramadan and Eid dates, Ministry of Finance payday rules, Ministry of Education school calendars | Calendar columns in the bridge and forecast tables | Derived by the project. The source facts sit in `data/reference/calendar/` of the code repo. |
-| Model outputs: MARBERTv2 fine-tuned on Claude Opus labels | Every review-based rate | No model, label file or prediction file ships here. |
+| Model outputs: Arabic text classifier fine-tuned on agentic-system labels | Every review-based rate | No model, label file or prediction file ships here. |
 
-**License of this dataset:** not chosen yet. Jyad decides before release.
+**License of this dataset:** CC BY 4.0 for the derived tables. SAMA remains the source of the underlying statistics; cite it.
 
 ## How the numbers were made
 
 1. Reviews were cleaned and PII-masked locally; review text never left the machine.
-2. Two independent Claude Opus passes labelled 4,850 reviews under rubric v1.3, a third Opus agent adjudicated the 262 disagreements, and an independent Opus audit re-labelled 302 reviews blind.
-3. A MARBERTv2 classifier trained on those labels reached a test macro-F1 of 0.767 (95% CI 0.720–0.879) on 250 held-out reviews, against 0.158 for the zero-shot base model, and labelled 142,603 reviews.
-   - Jyad, a native Saudi Arabic speaker, then checked 200 other held-out reviews with the Claude answers pre-filled and changed 2 of 1,200 answers. Against those human-verified labels the model scores 0.753 (95% CI 0.695–0.805), with unmet need the weakest question at 0.545.
+2. Two independent agentic-system passes labelled 4,850 reviews under rubric v1.3, a third pass adjudicated the 262 disagreements, and a separate audit pass re-labelled 302 reviews blind.
+3. An Arabic text classifier trained on those labels reached a test macro-F1 of 0.767 (95% CI 0.720–0.879) on 250 held-out reviews, against 0.158 for the zero-shot base model, and labelled 142,603 reviews.
+   - Jyad, a native Saudi Arabic speaker, then checked 200 other held-out reviews with the agentic system's answers pre-filled and changed 2 of 1,200 answers. Against those human-verified labels the model scores 0.753 (95% CI 0.695–0.805), with unmet need the weakest question at 0.545.
 4. Forecasts use Hijri, payday and school-break features, rolling-origin backtests with a one-period embargo, and a 2026 holdout of 12 months and 52 weeks.
 5. Two deterministic builds turned the predictions and forecasts into marts, and the export slimmed them into these tables.
 
 ## Reading rules
 
 - **Rage-quit** counts reviews with P(active quit) > 0.75. A blind check found precision 0.93 at that threshold, and the index under-counts exits by about 20–35%.
-- **Escalation and migration** counts come only from candidates that a Claude Opus reader confirmed (verified precision 68.5% and 89.7%). Recall is unknown, so the counts are lower bounds.
+- **Escalation and migration** counts come only from candidates that the agentic system confirmed (verified precision 68.5% and 89.7%). Recall is unknown, so the counts are lower bounds.
 - **Rare classes** are never summed as probabilities: summed probabilities overstate them 1.3× to 3.7×.
 - **Human-verified scores** (`space_human_verification`) come from a check with the AI answers on screen, so read them as an upper bound. Escalation has no human-verified score: none of the 200 checked reviews names SAMA or another outside authority.
 - **Unmet needs** are the weakest labels on the human check, so `mart_review_unmet_needs` gives a rough ranking per app, not precise rates.
@@ -187,7 +187,7 @@ Saudi Arabia's Personal Data Protection Law (PDPL) and the store terms set the l
 
 ## Limitations
 
-- Claude Opus wrote the training and test labels and Claude Opus audited them, so shared blind spots stay invisible. The human check of 200 held-out reviews ran with the Claude answers on screen, and Jyad kept 1,198 of 1,200 of them, so its scores are an upper bound and its labels are not blind gold.
+- One agentic system wrote the training and test labels and also audited them, so shared blind spots stay invisible. The human check of 200 held-out reviews ran with the agentic system's answers on screen, and Jyad kept 1,198 of 1,200 of them, so its scores are an upper bound and its labels are not blind gold.
 - Cross-app tables cover Google Play only; App Store feeds stop at 500 reviews per app. Several brands' legacy apps were not collected.
 - National review shares before 2025 mostly reflect which apps were reviewed, so the review tables stay inside the 2025-03-01 to 2026-11-30 window.
 - No breakdown by dialect, and no SAMA circulars in the law corpus.
