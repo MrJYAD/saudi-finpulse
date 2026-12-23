@@ -17,6 +17,26 @@ size_categories:
 - 10K<n<100K
 # Upload space/data/*.parquet and space/data/manifest.json into data/. One config per table.
 configs:
+- config_name: mart_churn_alert_events
+  data_files: data/mart_churn_alert_events.parquet
+- config_name: mart_churn_alert_validation
+  data_files: data/mart_churn_alert_validation.parquet
+- config_name: mart_churn_alert_weekly
+  data_files: data/mart_churn_alert_weekly.parquet
+- config_name: mart_churn_cx_proxies
+  data_files: data/mart_churn_cx_proxies.parquet
+- config_name: mart_churn_driver_models
+  data_files: data/mart_churn_driver_models.parquet
+- config_name: mart_churn_driver_robustness
+  data_files: data/mart_churn_driver_robustness.parquet
+- config_name: mart_churn_fix_first
+  data_files: data/mart_churn_fix_first.parquet
+- config_name: mart_churn_friction_mix
+  data_files: data/mart_churn_friction_mix.parquet
+- config_name: mart_churn_headlines
+  data_files: data/mart_churn_headlines.parquet
+- config_name: mart_churn_limits
+  data_files: data/mart_churn_limits.parquet
 - config_name: mart_review_headlines
   data_files: data/mart_review_headlines.parquet
 - config_name: mart_review_app_scorecard
