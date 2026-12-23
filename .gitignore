@@ -1,0 +1,32 @@
+# Never publish: raw data, review text, gated law text, salts, models, envs (see GATE1 H1)
+.venv/
+data/raw/
+data/processed/reviews/
+data/processed/labeling/
+data/processed/laws/articles.parquet
+models/
+*.duckdb
+# A10: DuckDB backups too (finpulse.duckdb.pre-*, *.before-last-*-run); their view SQL holds absolute local paths
+*.duckdb*
+# A10: audit artifacts that pair review_uid with labels are labeling data; keep them local like data/processed/labeling/
+work-logs/AUDIT-L-artifacts/blind_labels_auditor.csv
+work-logs/AUDIT-L-artifacts/design.csv
+work-logs/AUDIT-L-changes.csv
+work-logs/AUDIT-F-artifacts/spotcheck_blind_labels.csv
+work-logs/AUDIT-F-artifacts/sama_recall_probe.csv
+**/.salt
+**/.cache/
+__pycache__/
+*.pyc
+.env
+data/processed/labeling/verified_candidates/
+# A12: write-only debug dumps from before AUDIT-B; nothing reads them
+data/processed/macro/interim/*.pkl
+# A12: MCP queries quote law wording; topic_en, scope_en and note paraphrase articles.
+# The builders read the full logs locally; space/data already drops these columns; slim copies sit in public/.
+data/reference/law_attribution/mcp_verification_a8a.csv
+data/reference/law_attribution/mcp_verification_a8b.csv
+data/processed/marts/mart_changepoint_law_attribution.parquet
+data/processed/marts/mart_review_escalation_law_refs.parquet
+work-logs/*-backup/marts/mart_changepoint_law_attribution.parquet
+work-logs/*-backup/marts/mart_review_escalation_law_refs.parquet

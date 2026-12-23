@@ -1,0 +1,77 @@
+﻿check,scope,metric,value,note
+weekly_week_definition,source typo,rows whose published week span != 7 days (start reset to end-6d),29,Z2_Weekly_Point_of_Sales_Transactions.pdf: 2020-06-20..2020-06-27
+weekly_week_definition,all reports,weekday(start) counts (Mon=0..Sun=6),"{""6"": 55372}",Sunday start = 6
+weekly_week_definition,all reports,weekday(end) counts,"{""5"": 55372}",Saturday end = 5
+weekly_week_definition,all reports,week length in days (end-start),"{""6"": 55372}",6 = 7-day week
+weekly_revisions,overlapping reports,"share of (series,week) with >1 vintage",0.9783,each week appears in up to 4 consecutive reports
+weekly_revisions,overlapping reports,max |first vs last vintage value diff| %,0.2582,value_k
+weekly_revisions,overlapping reports,share of vintages differing by >0.5%,0.0,first vs last vintage
+bulletin_date_anomalies,bulletin xlsx,cells whose date label needed repair,8,12d r13 2021-01-01; 12d r14 2022-01-01; 12d r15 2023-01-01; 12d r16 2024-01-02; 12d r17 2025-01-03; 8-1 r13 2014-12-30
+weekly_sum_of_sectors_vs_total,W1 value_sar_mn,mean % diff (sum of top-level sectors vs Total),-0.0,n_weeks=237; max|diff|=0.0000%; min=-0.0000% max=0.0000%
+weekly_sum_of_sectors_vs_total,W2 value_sar_mn,mean % diff (sum of top-level sectors vs Total),0.0,n_weeks=37; max|diff|=0.0000%; min=-0.0000% max=0.0000%
+weekly_sum_of_sectors_vs_total,W3 value_sar_mn,mean % diff (sum of top-level sectors vs Total),0.0,n_weeks=77; max|diff|=0.0000%; min=-0.0000% max=0.0000%
+weekly_children_vs_parent,W3 value_sar_mn,mean % diff (sum of children vs parent),0.0,n=231; max|diff|=0.0003%
+weekly_sum_of_cities_vs_sector_total,W1 value_sar_mn,mean % diff (sum of all city rows vs sector Total),0.0,n_weeks=237; max|diff|=0.0000%
+weekly_sum_of_cities_vs_sector_total,W2 value_sar_mn,mean % diff (sum of all city rows vs sector Total),0.0,n_weeks=37; max|diff|=0.0000%
+weekly_sum_of_cities_vs_sector_total,W3 value_sar_mn,mean % diff (sum of all city rows vs sector Total),0.0,n_weeks=77; max|diff|=0.0000%
+weekly_sum_of_sectors_vs_total,W1 count_k,mean % diff (sum of top-level sectors vs Total),-0.0,n_weeks=237; max|diff|=0.0052%; min=-0.0052% max=0.0034%
+weekly_sum_of_sectors_vs_total,W2 count_k,mean % diff (sum of top-level sectors vs Total),0.0001,n_weeks=37; max|diff|=0.0020%; min=-0.0009% max=0.0020%
+weekly_sum_of_sectors_vs_total,W3 count_k,mean % diff (sum of top-level sectors vs Total),0.0,n_weeks=77; max|diff|=0.0011%; min=-0.0009% max=0.0011%
+weekly_children_vs_parent,W3 count_k,mean % diff (sum of children vs parent),-0.0006,n=231; max|diff|=0.0333%
+weekly_sum_of_cities_vs_sector_total,W1 count_k,mean % diff (sum of all city rows vs sector Total),0.0,n_weeks=237; max|diff|=0.0052%
+weekly_sum_of_cities_vs_sector_total,W2 count_k,mean % diff (sum of all city rows vs sector Total),-0.0001,n_weeks=37; max|diff|=0.0009%
+weekly_sum_of_cities_vs_sector_total,W3 count_k,mean % diff (sum of all city rows vs sector Total),0.0001,n_weeks=77; max|diff|=0.0028%
+portal_sum_of_sectors_vs_city_total,value_sar_mn,mean % diff,0.0,n=2170; max|diff|=0.0067%
+portal_children_vs_parent,value_sar_mn,mean % diff,-0.0001,n=4340; max|diff|=0.1189%
+portal_sum_of_cities_vs_national,value_sar_mn,mean % diff (sum of downloaded cities vs bulletin national total),-0.0,cities_in_sum=61; n_months=34; min=-0.000% max=0.000%
+portal_sum_of_sectors_vs_city_total,count_k,mean % diff,0.0018,n=2170; max|diff|=0.3537%
+portal_children_vs_parent,count_k,mean % diff,-0.1282,n=4340; max|diff|=13.3333%
+portal_sum_of_cities_vs_national,count_k,mean % diff (sum of downloaded cities vs bulletin national total),-0.0001,cities_in_sum=61; n_months=34; min=-0.000% max=0.000%
+hist_sum_of_sectors_vs_total,value_sar_mn,mean % diff,-0.0,n=96; max|diff|=0.0000%
+hist_total_vs_bulletin_30c,value_sar_mn,mean % diff (portal hist total vs bulletin 30c),-0.0,n=96; max|diff|=0.0000%
+hist_sum_of_sectors_vs_total,count_k,mean % diff,0.0001,n=96; max|diff|=0.0046%
+hist_total_vs_bulletin_30c,count_k,mean % diff (portal hist total vs bulletin 30c),-0.0,n=96; max|diff|=0.0011%
+weekly_vs_monthly_total,value_sar_mn,mean % diff (day-weighted weekly sum vs bulletin 30c monthly sales),-0.0683,n_months=77; mean|diff|=0.710%; max|diff|=5.537%; weekly series gets day-weighted allocation (weeks straddle months)
+bulletin_internal_consistency,table 3 Money Supply M3,mean % diff (Q4 value vs annual),0.0,n_years=33; max|diff|=0.0000%
+bulletin_internal_consistency,table 3 Money Supply M3,mean % diff (quarter-end month vs quarterly row),-0.0,n=135; max|diff|=0.0000%
+bulletin_internal_consistency,table 11 Total Deposits,mean % diff (Q4 value vs annual),0.0,n_years=33; max|diff|=0.0000%
+bulletin_internal_consistency,table 11 Total Deposits,mean % diff (quarter-end month vs quarterly row),0.0,n=135; max|diff|=0.0000%
+bulletin_internal_consistency,table 12d Total,mean % diff (Q4 value vs annual),0.0,n_years=5; max|diff|=0.0000%
+bulletin_internal_consistency,table 12d Total,mean % diff (quarter-end month vs quarterly row),0.0,n=21; max|diff|=0.0000%
+bulletin_internal_consistency,table 30c Total Points of Sale Transactions - Sales,mean % diff (sum of 4 quarters vs annual),-0.0,n_years=31; max|diff|=0.0000%
+bulletin_internal_consistency,table 30c Total Points of Sale Transactions - Sales,mean % diff (sum of 3 months vs quarterly row),0.0,n=127; max|diff|=0.0000%
+no_duplicate_periods,series.parquet,"duplicate (series_id,freq,period_start,measure) rows",0,must be 0
+sector_scheme_bridge_W1W2_to_W3,Beverage & Food,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0011,n_months=17; sd=0.0083; W3 label=Food & Beverages
+sector_scheme_bridge_W1W2_to_W3,Clothing & Footwear,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0604,"n_months=17; sd=0.0120; W3 label=Apparel, Clothing & Accessories"
+sector_scheme_bridge_W1W2_to_W3,Construction & Building Materials,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.2364,n_months=17; sd=0.0277; W3 label=Construction & Building Materials
+sector_scheme_bridge_W1W2_to_W3,Education,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0761,n_months=17; sd=0.0563; W3 label=Education
+sector_scheme_bridge_W1W2_to_W3,Electronic & Electric Devices,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.102,n_months=17; sd=0.0237; W3 label=Electronic & Electric Devices
+sector_scheme_bridge_W1W2_to_W3,Furniture,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.5016,n_months=17; sd=0.0557; W3 label=Furniture & Home Supplies
+sector_scheme_bridge_W1W2_to_W3,Gas Stations,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0029,n_months=17; sd=0.0068; W3 label=Gas Stations
+sector_scheme_bridge_W1W2_to_W3,Health,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.1764,n_months=17; sd=0.0253; W3 label=Health
+sector_scheme_bridge_W1W2_to_W3,Hotels,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.002,n_months=17; sd=0.0120; W3 label=Hotels
+sector_scheme_bridge_W1W2_to_W3,Jewelry,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0672,n_months=17; sd=0.0121; W3 label=Jewelry
+sector_scheme_bridge_W1W2_to_W3,Public Utilities,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0012,n_months=17; sd=0.0108; W3 label=Public Utilities & Services
+sector_scheme_bridge_W1W2_to_W3,Recreation & Culture,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.2707,n_months=17; sd=0.0602; W3 label=Recreation & Culture
+sector_scheme_bridge_W1W2_to_W3,Restaurants & Cafés,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",0.8622,n_months=17; sd=0.0248; W3 label=Restaurants & Cafés
+sector_scheme_bridge_W1W2_to_W3,Telecommunication,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.2659,n_months=17; sd=0.0399; W3 label=Telecommunication
+sector_scheme_bridge_W1W2_to_W3,Transportation,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.3457,n_months=17; sd=0.0333; W3 label=Transportation
+sector_scheme_bridge_W1W2_to_W3,Total,"mean ratio (bulletin 30e W3 monthly / weekly W1-W2 monthly), Jan-2024..May-2025",1.0013,n_months=17; sd=0.0071; W3 label=Total
+weekly_W1_vs_hist_monthly_by_sector,Beverage & Food,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9988,n_months=43; sd=0.011
+weekly_W1_vs_hist_monthly_by_sector,Clothing & Footwear,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0003,n_months=43; sd=0.016
+weekly_W1_vs_hist_monthly_by_sector,Construction & Building Materials,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0018,n_months=43; sd=0.032
+weekly_W1_vs_hist_monthly_by_sector,Education,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0195,n_months=43; sd=0.093
+weekly_W1_vs_hist_monthly_by_sector,Electronic & Electric Devices,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0011,n_months=43; sd=0.029
+weekly_W1_vs_hist_monthly_by_sector,Furniture,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0006,n_months=43; sd=0.027
+weekly_W1_vs_hist_monthly_by_sector,Health,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9991,n_months=43; sd=0.017
+weekly_W1_vs_hist_monthly_by_sector,Hotels,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0014,n_months=43; sd=0.013
+weekly_W1_vs_hist_monthly_by_sector,Jewelry,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",1.0034,n_months=43; sd=0.044
+weekly_W1_vs_hist_monthly_by_sector,Miscellaneous Goods & Services,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9992,n_months=43; sd=0.018
+weekly_W1_vs_hist_monthly_by_sector,Others,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.7208,n_months=43; sd=0.042
+weekly_W1_vs_hist_monthly_by_sector,Public Utilities,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9996,n_months=43; sd=0.018
+weekly_W1_vs_hist_monthly_by_sector,Recreation & Culture,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9997,n_months=43; sd=0.015
+weekly_W1_vs_hist_monthly_by_sector,Restaurants & Cafés,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9994,n_months=43; sd=0.008
+weekly_W1_vs_hist_monthly_by_sector,Telecommunication,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9999,n_months=43; sd=0.023
+weekly_W1_vs_hist_monthly_by_sector,Total,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9993,n_months=43; sd=0.014
+weekly_W1_vs_hist_monthly_by_sector,Transportation,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9997,n_months=43; sd=0.024
+weekly_W1_vs_hist_monthly_by_sector,Others + Gas Stations,"mean ratio (day-weighted weekly sum / portal monthly), full months 2020-2023",0.9992,n_months=43; sd=0.014

@@ -1,0 +1,149 @@
+# FinPulse data layer (`finpulse.duckdb`)
+
+`finpulse.duckdb` holds **only VIEWs** over Parquet files in `data/processed/**`.
+Build/refresh: `.venv\Scripts\python.exe scripts\build_duckdb.py` (re-runnable; missing/unreadable files are skipped).
+View name = Parquet file stem (`cal_daily.parquet` → `cal_daily`). Shards `part-*.parquet` are unioned into a view named after their parent folder. Folders whose name starts with `_` (archives such as `forecast/_v1`, `labeling/silver/_archive_sonnet`) are skipped. Two non-shard files with the same stem are an error: the view is not created and the script exits with code 1 (A7v2 patch for AUDIT-C D-C8). Leading underscores of *file* stems are dropped (`_bt_weekly.parquet` → `bt_weekly`). Last rebuild: AUDIT-E, 2026-12-23, 38 views, 0 skipped.
+
+## Rules
+1. **Raw review text never leaves the local machine.** `reviews` (with `text`) lives only in local, git-ignored storage. Anything published (repo, report, dashboard, Hugging Face, etc.) is **aggregates only** (counts / means / shares per app × period × label, min cell size ≥ 20 recommended).
+2. Dates are calendar dates (no time zone) in Asia/Riyadh. Weeks/months are keyed by their **start date**.
+3. Naming: `snake_case`; booleans `is_*`/`has_*`; counts `n_*` or `*_days_in_*`; keys end `_id`/`_key`/`_uid`; `period_start` = first day of period; probabilities `prob` ∈ [0,1].
+4. Every time-indexed table carries exactly one date key that joins to the calendar (see Joins).
+
+## Calendar tables (owner: A3) — `data/processed/calendar/`
+Range 2015-01-01 … 2027-12-31. Built by `scripts/build_calendar.py`; rules in `work-logs/A3-calendar.md`, `work-logs/AUDIT-C.md`, `work-logs/FIX-C.md`.
+Reference inputs (FIX-C, tracked, one row per source fact with `source_url`, `source_title`, `confidence`, `projected`, `notes`):
+`data/reference/calendar/school_calendar.csv` (MoE general-education K-12 academic calendars 2014/15–2027/28) and
+`data/reference/calendar/official_holidays.csv` (Eid al-Fitr / Eid al-Adha / National Day / Founding Day windows 2015–2027 for four sectors).
+
+### `cal_daily` (4,748 rows, 54 columns, PK `date`)
+| column | type | meaning |
+|---|---|---|
+| date | timestamp | Gregorian date |
+| year, month, day, iso_week | int | |
+| weekday | str | English name |
+| hijri_year, hijri_month, hijri_day | int | Umm al-Qura (±1 day vs. moon sighting) |
+| is_weekend_ksa | bool | Fri+Sat (Thu+Fri before 2013-06-29) |
+| is_ramadan, ramadan_day_num (Int64, null outside), last_10_nights_ramadan | | Ramadan flags; Saudi announced start used |
+| is_eid_fitr_holiday | bool | 29 Ramadan → 4 Shawwal (rule window, not per-year official; private-sector law = 4 days from the day after 29 Ramadan) |
+| is_eid_adha_holiday | bool | 9 → 13 Dhu al-Hijjah (rule window; private-sector law = 4 days from Arafat). Dhu al-Hijjah flags use the announced 1 DhH (1436/1437 are +1 day vs UQ; AUDIT-C) |
+| is_hajj_days | bool | 8 → 13 Dhu al-Hijjah |
+| is_dhul_hijjah_first10 | bool | |
+| is_national_day, is_founding_day | bool | Sep 23; Feb 22 from 2022 |
+| is_public_holiday | bool | Eid windows ∪ National Day ∪ Founding Day (generic A3 rule flags, kept unchanged for A7; for official per-sector days use the FIX-C columns below) |
+| payday_regime | str | coarse flag, kept for compatibility: `hijri_approx` (< 2016-10) / `gregorian_27th` (≥ 2016-10) |
+| payday_rule | str | rule in force (AUDIT-C): `hijri_25th_approx` (< 2016-10) / `solar_burj_5th` (2016-10…2017-12, 5th of the solar Burj month, no weekend shift; MoF 2016-10-16) / `gregorian_27th` (from 2018-01, royal order 2018-01-06) |
+| is_gov_payday | bool | actual gov salary date (from 2016-10; 1 per month). 27th rule: Fri → Thu before, Sat → Sun after. No generic Eid shift; announced exceptions only (2017-06-18 royal directive, 2026-05-24 MoF) |
+| is_gov_payday_hijri_approx | bool | Hijri day 25 before 2016-10 (unverified approximation) |
+| is_salary_window | bool | Gregorian day 25–30 |
+| payday_weekend_shift | bool | on the 27th only: it fell on Fri/Sat (literal calendar fact; it only implies a pay shift where `payday_rule = gregorian_27th`) |
+| month_payday_date | timestamp | that month's pay date (null before 2016-10) |
+| is_back_to_school_week | bool | first 7 days from the student start date (2015-08-23 and 2016-09-18 added by FIX-C) |
+| school_date_confidence | str | confidence of that start date: high / medium / low / none (outside the week). A projected start (2027-08-22, MoE plan) is one level lower than its source row |
+| covid_phase | str | none / lockdown / reopening |
+| event_id, event_label | str | on the effective date only |
+| regulatory_regime_id, regime_label | int, str | increments at each event; 0 = baseline |
+| hijri_umm_al_qura_note | str | ±1-day warning |
+| academic_year | str | K-12 academic year, e.g. `2023/24`; summer belongs to the year that just ended; dates before 2015-08-23 → `2014/15` |
+| school_structure | str | `two_semester` (to 2020/21 and from 2025/26) / `three_term` (2021/22–2024/25) |
+| is_school_day | bool | Sun–Thu inside [first day, last day] of the academic year and not in a break; COVID remote-learning days count |
+| is_school_break | bool | inside an MoE break / day off: summer, mid-year, term breaks, Eid breaks, National/Founding Day, long weekends, ad-hoc days (e.g. 2022-11-23); weekends inside a break count |
+| school_break_name | str | e.g. `summer_break`, `mid_year_break`, `term1_break`, `term2_break`, `mid_term_break`, `mid_semester_break`, `mid_semester2_break`, `eid_al_fitr_break`, `eid_al_adha_break`, `national_day`, `founding_day`, `long_weekend`, `other_break`; null when not in a break |
+| is_school_remote | bool | school day during the COVID suspension of in-person classes (2020-03-09 … 2020-05-14 and the whole of 2020/21) |
+| school_calendar_projected | bool | status comes from a projected row: all of 2027/28 (MoE calendar not yet issued; first day from the MoE plan) and the 2020 National Day break (inferred) |
+| school_calendar_confidence | str | high / medium / low of the governing reference row (the break row, else the year's first-day row) |
+| is_national_day_observed, is_founding_day_observed | bool | official day(s) off for 23 Sep / 22 Feb: Fri → Thu before, Sat → Sun after (closes AUDIT-C D-C5; e.g. 2022-09-22, 2023-09-24, 2025-02-23). Private-sector days; government bridge days only in `is_public_holiday_gov` |
+| is_eid_fitr_holiday_private, is_eid_adha_holiday_private | bool | announced private-sector Eid holidays (MHRSD; 4 days from the day after 29 Ramadan / from Arafat day) |
+| is_eid_fitr_holiday_gov, is_eid_adha_holiday_gov | bool | announced civil-service Eid holidays (≈ 25 Ramadan → 5 Shawwal, 5 → 15 Dhu al-Hijjah, royal extensions) |
+| is_public_holiday_private, is_public_holiday_gov | bool | union of that sector's official windows (both Eids, National Day, Founding Day, incl. compensation / bridge days) |
+| is_bank_holiday, is_tadawul_holiday | bool | SAMA bank holidays; Saudi Exchange closures for the same occasions |
+| official_holiday_projected | bool | some official-holiday flag on this date comes from a rule-inferred / projected row (all 2027 rows; some 2015–2018 private-sector rows with no announcement found; see `cal_official_holidays.projected`) |
+
+### `cal_weekly` (stacked; PK `week_def, week_start`) and `cal_weekly_iso|sat|sun`
+`week_def` ∈ `iso` (Mon–Sun), `sat` (Sat–Fri), `sun` (Sun–Sat). Columns: week_def, week_start, week_end, n_days_in_calendar, is_partial_week, ramadan_days_in_week, eid_fitr_days_in_week, eid_adha_days_in_week, hajj_days_in_week, has_gov_payday, salary_window_days, school_start_in_week, regulatory_regime_id (at week end), covid_phase (majority, ties → later), school_days_in_week, school_break_days_in_week, private_holiday_days_in_week, gov_holiday_days_in_week, school_calendar_projected (any day of the week). Function `build_weekly(daily, week_def)` accepts a new definition by adding to `WEEK_START_DOW`.
+
+### `cal_monthly` (PK `month_start`)
+month_start, ramadan_days_in_month, eid_fitr_in_month, eid_adha_in_month, hajj_days_in_month, payday_weekend_shift, n_weekend_days, n_business_days (excludes weekends and `is_public_holiday`), gov_payday_date, is_q4, regulatory_regime_id (at month end), covid_phase; FIX-C: n_business_days_gov / n_business_days_private / n_business_days_banks (weekdays minus that sector's official holidays), n_school_days, school_break_days (calendar days), school_calendar_projected, official_holiday_projected.
+
+### `cal_events` (PK `event_id`)
+event_id, event_date, label, regime_id_after, confidence, source, in_daily_window (E01 2013 weekend change is pre-window).
+
+### `cal_school_terms` (FIX-C; one row per reference fact)
+academic_year, hijri_year, structure, item (`first_day` / `term_start` / `break` / `last_day` / `suspension`), name, scope (`general` drives the daily flags; `kg_primary` = earlier KG/primary breaks and last days in 2015/16–2016/17, reference only), start_date, end_date (inclusive calendar days), n_days, projected, confidence, source_url, source_title, notes.
+Sources: the MoE academic-calendar pages (moe.gov.sa) for every year, cross-checked with dated press reports (Okaz, Ajel, Sabq, Al-Madina, Arab News, Saudi Gazette, Argaam) and university calendars where the MoE page is wrong (the MoE page still shows some 2007-plan dates and some one-day offsets; corrections are explained in `notes`). Regional exceptions (Makkah, Madinah, Jeddah and Taif started a week later in 2025 and 2026) and KG/primary differences are in `notes`, not in the flags.
+
+### `cal_official_holidays` (FIX-C; PK `year, holiday, sector`)
+year, holiday (`eid_al_fitr` / `eid_al_adha` / `national_day` / `founding_day`), sector (`gov` / `private` / `banks` / `tadawul`), start_date, end_date (inclusive calendar days off), n_days, announcement, projected (rule-inferred: no year-specific announcement found, or 2027), confidence, source_url, source_title, notes.
+Sources: MHRSD / HRSD and civil-service circulars, SAMA bank-holiday announcements (sama.gov.sa), Saudi Exchange notices, SPA, Okaz, Argaam, Al-Eqtisadiah, Sayidaty, Ajel. Rules used for projected rows: private Eid = 4 days from the day after 29 Ramadan / from Arafat day (Labour Law implementing regulation); civil-service Eid = 25 Ramadan → 5 Shawwal and 5 → 15 Dhu al-Hijjah, with a single working day between two holidays also off (Art. 128); National/Founding Day Fri → Thu before, Sat → Sun after, no compensation inside an Eid holiday.
+
+## Forecast outputs (owner: A7 → A7v2; audited by AUDIT-E) — `data/processed/forecast/`
+Built by `scripts/forecast/run_all.py` (deterministic; `--skip-backtests` reuses the `_bt_*` caches). Methods, definitions and caveats: `reports/forecast-methods.md` (read its §6 before quoting numbers). A7's v1 outputs are archived in `forecast/_v1/`; `build_duckdb.py` skips folders whose name starts with `_`, so they are not views. Files whose name starts with `_` are internal caches or logs.
+
+Conventions shared by the forecast tables:
+- `target_id`: `national_monthly`, `national_weekly`, `sector:<name>` (10 harmonised sectors) or `city:<name>` (10 cities). The exact series ids, splice method/ratio and masked outliers are in `targets.csv`. `changepoints.series_id` and `best_model_residuals.series_id` hold the same target ids.
+- `model`: `snaive`, `ets`, or `<learner>|<ablation>|<covid>`. Learner is `sarimax`, `ridge` or `lgbm`. Ablation is a nested calendar level: `A0_none`, `A1_gregorian`, `A2_+hijri`, `A3_+payday`, `A4_+school`, `A5_+official`. Covid is `mask` or `dummy` (monthly) and `exclude` (weekly).
+- Dates: monthly `target_date` / `period_start` = month start (join `cal_monthly.month_start`). Weekly = Sunday week start of a Sun–Sat week (join `cal_weekly` with `week_def = 'sun'`).
+- Values are in SAR million unless stated. `p50` is the median forecast and `p10`/`p90` bound the 80% interval (levels, not logs).
+- `fold` = forecast origin; `k` = lead in periods after the origin; `h` = k − 1 (1-period embargo); `scale` = MASE denominator (in-sample seasonal-naive MAE of that training window, COVID/outlier pairs excluded).
+- `is_ramadan_eid` = 1 if the target period contains any Ramadan day or Eid-holiday day.
+
+### Views (Parquet)
+| view | grain | columns | notes |
+|---|---|---|---|
+| `backtest_predictions` | target_id × model × fold_design × fold × k | target_id, model, learner, ablation, covid, fold_design, fold, h, k, target_date, y, p10, p50, p90, scale, is_ramadan_eid | one row per backtest forecast (15,850). `fold_design`: `quarterly` (model selection) or `dense_4w` (weekly ablation only) |
+| `backtest_results` | same × metric | target_id, freq, model, learner, ablation, covid, fold_design, fold, h, k, target_date, is_ramadan_eid, metric, value | long form; metric ∈ mase, smape, pinball10, pinball50, pinball90 (pinball = MASE-scaled), cover80 (0/1), abs_err (SAR mn), width80_pct |
+| `holdout_predictions` | target_id × model × mode × fold × k | model, fold, h, k, target_date, y, p10, p50, p90, scale, is_ramadan_eid, target_id, mode, learner, ablation, covid, abs_err, mase, smape, pinball10/50/90, cover80, width80_pct, is_best | holdout 2025-12..2026-11 / 2025-12-21..2026-12-13. `mode = rolling_frozen` (primary: parameters frozen at the first holdout origin, state rolled) or `static_path` (one path from the last pre-holdout period). Scored for the best model, its A0 twin, seasonal naive and, for national targets, every ablation level |
+| `forecast_next` | target_id × period_start | lead, period_start, target_id, model, origin, freq, p10, p50, p90, is_ramadan_eid, unit, interval | best model refit on all data; 6 months (monthly) / 8 weeks (weekly) ahead |
+| `elasticity` | freq × dimension_type × dimension_value × effect | freq, dimension_type, dimension_value, effect, unit, uplift_pct, uplift_ci_lo_pct, uplift_ci_hi_pct, coef, se, ci_lo, ci_hi, p_value, q_value_bh, certainty, n_obs, n_event_periods, hac_lags, period, r2, series_ids, method, spec | main specification (453 tests, BH q over all rows). `uplift_pct = 100(exp(coef) − 1)`. Weekly per-day rows: `coef` = 7 × the per-event-day coefficient, the *full-week-equivalent* reading. It overstates gains and understates drops of short events, so for large sector/city effects quote it with the caveat in `forecast-methods.md` §5. `unit = whole_week_vs_other_weeks` for payday_week / week_after_payday. `certainty`: high q<0.01, medium q<0.05, low q<0.2 |
+| `elasticity_official_windows` | same | same as `elasticity` (`spec = official_windows`) | separate specification adding government-only and bank Eid days beyond the generic window (national monthly + all weekly series) |
+| `peak_weeks` | week_start (Sun) | week_start, week_end, expected_uplift, expected_uplift_ci_lo, expected_uplift_ci_hi, is_peak, is_trough, peak_type, components, observed_uplift, pos_value_sar_mn, is_future, is_preliminary, calendar_projected, week_def | 677 weeks 2015–2027. `expected_uplift = exp(Σβx) − 1` (fraction, not %) for the whole week vs a no-event week. Peak: ≥ 0.10 with CI above 0; trough: ≤ −0.10 with CI below 0. Coefficients are estimated on 2020-08..2026-12; other rows are extrapolations. `is_preliminary` = last 3 data weeks (`may_be_revised`). `calendar_projected` = projected school/official calendar or 2027 |
+| `changepoints` | series_id × kind × period_start | kind (`impulse` / `variance_shift` / `mean_shift`), period_start, magnitude_log, magnitude_pct, score, segment_before, segment_after, tier (`confirmed` / `candidate`), paired_impulse_12m, series_id, freq, model, method, pen_sensitivity, resid_window | descriptive scan of the best model's one-step residuals, refit on all data (holdout included); not used by any model; not attributed to events |
+| `best_model_residuals` | series_id × period_start | series_id, period_start, resid_log | the residuals scanned by `changepoints` |
+| `cashless_scenarios` | basis × scenario × period_start | basis (`value_pos`, `value_pos_ecom`, `count_pos`), period_start, scenario (`observed`, `trend`, `slowdown`, `acceleration`), share, share_lo, share_hi, is_projection, logit_slope_per_year, logit_slope_se, fit_window, series_ids, assumption, note | share = card ÷ (card + ATM cash withdrawals), 12-month rolling sums; projections are scenarios, not forecasts (band = slope uncertainty only, `trend` rows) |
+| `weekly_national_stitched` | week_start × scheme | week_start, scheme (W1/W2/W3), series_id, value_sar_mn, is_canonical, may_be_revised | all national weekly rows; the modelled series = `is_canonical` rows |
+| `bt_monthly_national`, `bt_monthly_secondary`, `bt_weekly`, `splice_impact_bt` | — | backtest columns (+ `variant` in `splice_impact_bt`) | **internal caches** (`_*.parquet`; registered because only `_` folders are skipped). Not a contract: use `backtest_predictions` / `backtest_results` |
+
+### Files that are not views (CSV / JSON in `data/processed/forecast/`)
+- `targets.csv`: target_id, role, freq, series_ids, splice_method, splice_ratio, train_start, outliers_masked, splice_ratio_a7_bridge17, splice_ratio_q1_2024, splice_ratio_jan_feb_2024, splice_ratio_se_pct.
+- `best_models.json`: target_id → model chosen by backtest MASE (quarterly design; within 1% the simpler learner wins).
+- `backtest_summary.csv` / `backtest_summary_by_regime.csv`: target_id, model, [is_ramadan_eid,] n, mase, smape, pinball10/50/90, cover80, width80_pct (quarterly design).
+- `ablation.csv`: target_id, fold_design, learner, covid, ablation, ablation_label, subset (`all` / `ramadan_eid` / `normal`), n, n_targets, mase, smape, cover80, pinball_avg, mae_reduction_vs_A0_pct, mae_reduction_vs_A0_ci_lo/_ci_hi (95% moving-block bootstrap), dm_p_vs_A0 (corrected Diebold–Mariano), nw_lag, seasons_improved_vs_A0, n_seasons, wilcoxon_p_vs_A0 (indicative only), mae_reduction_vs_A1_pct, dm_p_vs_A1, prev_level, mae_reduction_vs_prev_pct, mae_reduction_vs_prev_ci_lo/_ci_hi, dm_p_vs_prev. Reductions are % change in MAE with each target period counted once (positive = calendar better).
+- `holdout_scores.csv`: target_id, model, is_best, mode, subset, n, mase, smape, cover80, pinball10/50/90, holdout (date span), params_frozen_at, mase_snaive, mase_ratio_vs_snaive.
+- `holdout_tests.csv`: target_id, model, vs (`snaive` or the A0 twin), subset, n_targets, mae_change_pct (negative = best model better), ci_lo, ci_hi, dm_p, nw_lag.
+- `sarima_order_grid.csv` (order, seasonal_order, aic on the initial window 2016-01..2021-12) and `_sarima_order.json` (chosen order).
+- Splice (AUDIT-B D2): `sector_splice_v2.csv`, `city_splice_check.csv`, `splice_impact_backtest.csv`, `splice_impact_elasticity.csv`.
+- `compare_v1_v2/`: `holdout_mase.csv`, `best_models.csv`, `ablation_headline.csv`, `elasticity_top.csv`, `peak_counts.csv`, `peak_changes.csv` (A7 v1 vs A7v2).
+
+### Reading rules for any app or copy that uses these tables
+1. The monthly calendar gain is **not confirmed on the holdout**: the no-calendar SARIMA scored MASE 0.320 against 0.365 for the selected calendar model. Show monthly calendar gains only with that caveat.
+2. The holdout is lightly used (viewed before one feature-set change; see `forecast-methods.md` §3), so do not call it a one-shot test.
+3. Weekly per-day uplifts in `elasticity` use the full-week-equivalent reading. For large sector/city effects, show the caveat or a range.
+4. Cashless shares use ATM withdrawals as a cash proxy. They are scenarios, not SAMA's official e-payment indicator.
+
+## Planned tables owned by other agents (indicative; owners may change them)
+| table | key columns (indicative) | notes |
+|---|---|---|
+| `apps` | app_key, app_name, category (bank/fintech/wallet), store ids | dimension |
+| `releases` | app_key, store, version, release_date | join to calendar on release_date |
+| `reviews` | review_uid, app_key, store, review_date, rating, text, app_version, lang, thumbs_up, reply_text, reply_date | **LOCAL ONLY** (contains text) |
+| `review_labels` | review_uid, question_id, option, prob | model outputs per review; local; publish only aggregated |
+| `review_agg` (published) | app_key, store, period_start, freq, question_id, option, n, share, mean_rating | aggregates only |
+| `macro_series` | series_id, freq, period_start, dimension_type, dimension_value, measure, value, source, unit | e.g. SAMA POS/payments; `freq` ∈ D/W/M/Q |
+| `law_decisions` | law_id, article_no, article_key, question_id, option_id, prob, method | legal-text classification (FIX-C: current amended text, repealed articles skipped; model-input truncation logged in `law_decisions_inputs`) |
+| `law_decisions_inputs` | law_id, article_no, article_key, text_status, n_words, n_state_tokens, state_budget, truncated, tokens_cut, max_len | FIX-C: per-article model-input log (articles.parquet keeps the full text; only the jeb input is truncated to `state_budget` tokens) |
+| `articles` | law_id, article_key, article_text (current), is_amended, text_status, amendment_ref, original_text, … | **LOCAL ONLY** (gated law text; `data/processed/laws/articles.parquet`, git-ignored); columns documented in `scripts/parse_laws.py` |
+| `forecasts` | series_id, model, horizon, period_start, yhat, lo, hi, run_id | superseded: built as `forecast_next` (see Forecast outputs) |
+| `backtest_metrics` | series_id, model, fold, metric, value | superseded: built as `backtest_results` (see Forecast outputs) |
+| `changepoints` | series_id, method, period_start, score | built: see `changepoints` under Forecast outputs |
+
+## Joins
+- Daily: `x.date = cal_daily.date` (e.g. `reviews.review_date`, `releases.release_date`).
+- Weekly: `x.week_start = cal_weekly.week_start AND cal_weekly.week_def = '<def>'` — SAMA weekly POS definition is being determined by another agent; pick the matching `week_def` (add one if needed). Never join weekly tables without filtering `week_def`.
+- Monthly: `date_trunc('month', x.date) = cal_monthly.month_start`; macro monthly series `period_start = month_start`.
+- Regime analysis: `regulatory_regime_id` is available at all three grains.
+- Example:
+```sql
+SELECT c.is_ramadan, avg(r.rating)
+FROM reviews r JOIN cal_daily c ON r.review_date = c.date
+GROUP BY 1;
+```

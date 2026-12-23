@@ -1,0 +1,273 @@
+== backtests (national monthly, secondary monthly, weekly)
+SARIMA order (initial window AIC): (1, 1, 1) (0, 1, 0, 12)
+  national_weekly                    sarimax|A0_none|exclude       3.2s
+  national_weekly                    sarimax|A1_gregorian|exclude   17.6s
+  national_weekly                    sarimax|A2_+hijri|exclude    33.6s
+  national_weekly                    lgbm|A3_+payday|exclude      43.8s
+  national_weekly                    sarimax|A3_+payday|exclude   55.9s
+  national_weekly                    lgbm|A4_+school|exclude      45.7s
+  national_weekly                    lgbm|A0_none|exclude         24.4s
+  national_weekly                    sarimax|A4_+school|exclude   75.9s
+  national_weekly                    lgbm|A0_none|exclude         75.9s
+  national_weekly                    sarimax|A5_+official|exclude   76.3s
+  .. 10/218 tasks done (81s)
+  national_weekly                    lgbm|A5_+official|exclude    47.5s
+  national_weekly                    sarimax|A3_+payday|exclude   17.6s
+  national_weekly                    lgbm|A1_gregorian|exclude    36.9s
+  national_weekly                    sarimax|A5_+official|exclude   23.2s
+  national_weekly                    sarimax|A4_+school|exclude   23.8s
+  national_monthly                   lgbm|A3_+payday|mask         10.0s
+  national_weekly                    lgbm|A2_+hijri|exclude       41.1s
+  national_monthly                   lgbm|A4_+school|mask          9.9s
+  national_monthly                   lgbm|A5_+official|mask       10.4s
+  national_weekly                    sarimax|A0_none|exclude       1.1s
+  .. 20/218 tasks done (116s)
+  national_monthly                   lgbm|A3_+payday|dummy        11.9s
+  national_weekly                    lgbm|A1_gregorian|exclude   115.4s
+  national_weekly                    snaive                        0.2s
+  national_weekly                    ridge|A3_+payday|exclude     39.7s
+  national_weekly                    sarimax|A1_gregorian|exclude    5.6s
+  national_monthly                   lgbm|A4_+school|dummy        12.5s
+  national_weekly                    ets                           2.2s
+  national_monthly                   lgbm|A5_+official|dummy      12.9s
+  national_weekly                    ridge|A4_+school|exclude     41.7s
+  national_monthly                   lgbm|A0_none|mask             7.1s
+  .. 30/218 tasks done (130s)
+  national_weekly                    lgbm|A2_+hijri|exclude      126.1s
+  national_weekly                    sarimax|A2_+hijri|exclude    11.6s
+  national_monthly                   lgbm|A1_gregorian|mask        8.1s
+  national_weekly                    ridge|A0_none|exclude        14.6s
+  national_monthly                   lgbm|A2_+hijri|mask           9.2s
+  national_weekly                    ridge|A5_+official|exclude   45.7s
+  national_monthly                   lgbm|A0_none|dummy           10.3s
+  national_weekly                    lgbm|A3_+payday|exclude     135.4s
+  national_monthly                   lgbm|A1_gregorian|dummy      10.8s
+  national_monthly                   lgbm|A2_+hijri|dummy         11.9s
+  .. 40/218 tasks done (143s)
+  national_weekly                    lgbm|A4_+school|exclude     142.7s
+  national_weekly                    ridge|A1_gregorian|exclude   28.1s
+  national_weekly                    lgbm|A5_+official|exclude   145.8s
+  national_monthly                   sarimax|A3_+payday|mask      18.3s
+  national_weekly                    ridge|A2_+hijri|exclude      35.1s
+  national_monthly                   sarimax|A4_+school|mask      22.3s
+  national_monthly                   sarimax|A3_+payday|dummy     24.6s
+  national_monthly                   sarimax|A4_+school|dummy     27.8s
+  national_monthly                   sarimax|A5_+official|mask    33.6s
+  national_monthly                   sarimax|A5_+official|dummy   41.6s
+  .. 50/218 tasks done (182s)
+  sector:Food & Beverages            sarimax|A3_+payday|mask      64.1s
+  sector:Restaurants, Cafes & Bakeries sarimax|A3_+payday|mask      59.6s
+  sector:Transportation              sarimax|A3_+payday|mask      57.3s
+  sector:Restaurants, Cafes & Bakeries sarimax|A4_+school|mask      68.9s
+  sector:Apparel                     sarimax|A3_+payday|mask      69.8s
+  sector:Transportation              sarimax|A4_+school|mask      65.1s
+  sector:Food & Beverages            sarimax|A4_+school|mask      80.1s
+  sector:Furniture                   sarimax|A3_+payday|mask      54.6s
+  sector:Health                      sarimax|A3_+payday|mask      60.8s
+  sector:Apparel                     sarimax|A4_+school|mask      78.3s
+  .. 60/218 tasks done (232s)
+  sector:Health                      sarimax|A4_+school|mask      76.0s
+  sector:Furniture                   sarimax|A4_+school|mask      62.3s
+  sector:Construction                sarimax|A3_+payday|mask      57.8s
+  sector:Jewelry                     sarimax|A3_+payday|mask      50.2s
+  sector:Construction                sarimax|A4_+school|mask      65.9s
+  sector:Jewelry                     sarimax|A4_+school|mask      57.4s
+  city:Riyadh                        sarimax|A3_+payday|mask      51.4s
+  sector:Hotels                      sarimax|A3_+payday|mask      55.9s
+  sector:Recreation & Culture        sarimax|A3_+payday|mask      60.6s
+  sector:Hotels                      sarimax|A4_+school|mask      58.0s
+  .. 70/218 tasks done (283s)
+  sector:Recreation & Culture        sarimax|A4_+school|mask      68.2s
+  city:Riyadh                        sarimax|A4_+school|mask      64.1s
+  city:Jeddah                        sarimax|A3_+payday|mask      66.4s
+  city:Jeddah                        sarimax|A4_+school|mask      73.0s
+  city:Dammam                        sarimax|A3_+payday|mask      55.0s
+  city:Dammam                        sarimax|A4_+school|mask      65.4s
+  city:Makkah                        sarimax|A3_+payday|mask      65.5s
+  city:Buraidah                      sarimax|A3_+payday|mask      61.1s
+  city:Al-Madinah                    sarimax|A3_+payday|mask      71.8s
+  city:Tabuk                         sarimax|A3_+payday|mask      57.0s
+  .. 80/218 tasks done (349s)
+  national_monthly                   sarimax|A0_none|mask          1.5s
+  national_monthly                   sarimax|A1_gregorian|mask     3.3s
+  national_monthly                   sarimax|A0_none|dummy         3.1s
+  city:Buraidah                      sarimax|A4_+school|mask      71.9s
+  city:Makkah                        sarimax|A4_+school|mask      81.5s
+  national_monthly                   sarimax|A2_+hijri|mask        9.1s
+  city:Al-Madinah                    sarimax|A4_+school|mask      81.3s
+  national_monthly                   sarimax|A1_gregorian|dummy    6.1s
+  sector:Food & Beverages            sarimax|A0_none|mask          4.1s
+  sector:Restaurants, Cafes & Bakeries sarimax|A0_none|mask          3.4s
+  .. 90/218 tasks done (363s)
+  sector:Transportation              sarimax|A0_none|mask          2.3s
+  sector:Apparel                     sarimax|A0_none|mask          2.6s
+  sector:Furniture                   sarimax|A0_none|mask          2.8s
+  sector:Construction                sarimax|A0_none|mask          2.9s
+  sector:Health                      sarimax|A0_none|mask          4.3s
+  sector:Jewelry                     sarimax|A0_none|mask          3.0s
+  city:Hail                          sarimax|A3_+payday|mask      56.9s
+  city:Tabuk                         sarimax|A4_+school|mask      72.5s
+  national_monthly                   sarimax|A2_+hijri|dummy      13.6s
+  sector:Recreation & Culture        sarimax|A0_none|mask          3.0s
+  .. 100/218 tasks done (369s)
+  sector:Hotels                      sarimax|A0_none|mask          2.8s
+  city:Jeddah                        sarimax|A0_none|mask          2.6s
+  city:Riyadh                        sarimax|A0_none|mask          3.3s
+  city:Dammam                        sarimax|A0_none|mask          3.0s
+  city:Makkah                        sarimax|A0_none|mask          2.7s
+  city:Al-Madinah                    sarimax|A0_none|mask          2.6s
+  city:Buraidah                      sarimax|A0_none|mask          2.8s
+  city:Hail                          sarimax|A0_none|mask          2.8s
+  national_weekly                    snaive                        0.1s
+  city:Abha                          sarimax|A3_+payday|mask      53.3s
+  .. 110/218 tasks done (373s)
+  city:Tabuk                         sarimax|A0_none|mask          3.5s
+  national_weekly                    ets                           0.7s
+  city:Jazan                         sarimax|A0_none|mask          2.7s
+  city:Abha                          sarimax|A0_none|mask          4.1s
+  national_monthly                   ridge|A3_+payday|mask         3.6s
+  national_weekly                    ridge|A0_none|exclude         4.5s
+  national_monthly                   ridge|A4_+school|mask         3.9s
+  national_monthly                   ridge|A5_+official|mask       4.1s
+  national_monthly                   ridge|A3_+payday|dummy        4.4s
+  national_weekly                    ridge|A1_gregorian|exclude    8.8s
+  .. 120/218 tasks done (382s)
+  national_monthly                   ridge|A4_+school|dummy        4.7s
+  national_weekly                    ridge|A3_+payday|exclude     13.3s
+  national_weekly                    ridge|A2_+hijri|exclude      11.5s
+  sector:Food & Beverages            ridge|A3_+payday|mask         4.0s
+  city:Hail                          sarimax|A4_+school|mask      68.2s
+  national_weekly                    ridge|A4_+school|exclude     14.1s
+  national_monthly                   ridge|A5_+official|dummy      5.2s
+  sector:Food & Beverages            ridge|A4_+school|mask         4.3s
+  national_weekly                    ridge|A5_+official|exclude   14.8s
+  sector:Restaurants, Cafes & Bakeries ridge|A3_+payday|mask         3.9s
+  .. 130/218 tasks done (387s)
+  sector:Apparel                     ridge|A3_+payday|mask         4.0s
+  sector:Restaurants, Cafes & Bakeries ridge|A4_+school|mask         4.1s
+  sector:Transportation              ridge|A3_+payday|mask         3.8s
+  sector:Apparel                     ridge|A4_+school|mask         4.0s
+  sector:Health                      ridge|A3_+payday|mask         3.7s
+  sector:Transportation              ridge|A4_+school|mask         4.2s
+  sector:Health                      ridge|A4_+school|mask         4.1s
+  sector:Furniture                   ridge|A3_+payday|mask         3.8s
+  sector:Furniture                   ridge|A4_+school|mask         4.1s
+  sector:Construction                ridge|A3_+payday|mask         3.7s
+  .. 140/218 tasks done (393s)
+  sector:Construction                ridge|A4_+school|mask         4.1s
+  sector:Jewelry                     ridge|A3_+payday|mask         3.8s
+  sector:Jewelry                     ridge|A4_+school|mask         3.9s
+  city:Jazan                         sarimax|A3_+payday|mask      54.8s
+  sector:Recreation & Culture        ridge|A3_+payday|mask         3.8s
+  sector:Hotels                      ridge|A3_+payday|mask         3.8s
+  sector:Recreation & Culture        ridge|A4_+school|mask         4.1s
+  sector:Hotels                      ridge|A4_+school|mask         4.1s
+  city:Riyadh                        ridge|A3_+payday|mask         3.9s
+  city:Riyadh                        ridge|A4_+school|mask         4.3s
+  .. 150/218 tasks done (397s)
+  city:Jeddah                        ridge|A3_+payday|mask         4.2s
+  city:Abha                          sarimax|A4_+school|mask      67.2s
+  city:Dammam                        ridge|A3_+payday|mask         4.3s
+  city:Jeddah                        ridge|A4_+school|mask         4.5s
+  city:Al-Madinah                    ridge|A3_+payday|mask         3.9s
+  city:Makkah                        ridge|A3_+payday|mask         4.4s
+  city:Makkah                        ridge|A4_+school|mask         4.2s
+  city:Dammam                        ridge|A4_+school|mask         4.6s
+  city:Buraidah                      ridge|A3_+payday|mask         4.0s
+  national_monthly                   snaive                        0.1s
+  .. 160/218 tasks done (399s)
+  city:Al-Madinah                    ridge|A4_+school|mask         4.4s
+  national_monthly                   ridge|A0_none|mask            1.7s
+  city:Tabuk                         ridge|A3_+payday|mask         3.7s
+  city:Buraidah                      ridge|A4_+school|mask         4.3s
+  city:Tabuk                         ridge|A4_+school|mask         4.0s
+  city:Hail                          ridge|A3_+payday|mask         3.7s
+  city:Abha                          ridge|A3_+payday|mask         3.8s
+  city:Hail                          ridge|A4_+school|mask         4.2s
+  city:Jazan                         ridge|A3_+payday|mask         3.8s
+  sector:Food & Beverages            snaive                        0.1s
+  .. 170/218 tasks done (402s)
+  city:Abha                          ridge|A4_+school|mask         4.1s
+  sector:Apparel                     snaive                        0.1s
+  sector:Restaurants, Cafes & Bakeries snaive                        0.1s
+  city:Jazan                         ridge|A4_+school|mask         4.1s
+  sector:Transportation              snaive                        0.1s
+  national_monthly                   ets                           3.6s
+  sector:Health                      snaive                        0.1s
+  sector:Furniture                   snaive                        0.1s
+  national_monthly                   ridge|A1_gregorian|mask       2.2s
+  sector:Construction                snaive                        0.1s
+  .. 180/218 tasks done (404s)
+  national_monthly                   ridge|A0_none|dummy           2.4s
+  sector:Jewelry                     snaive                        0.1s
+  national_monthly                   ridge|A2_+hijri|mask          2.9s
+  sector:Recreation & Culture        snaive                        0.1s
+  sector:Restaurants, Cafes & Bakeries ridge|A0_none|mask            1.9s
+  sector:Food & Beverages            ridge|A0_none|mask            2.0s
+  sector:Hotels                      snaive                        0.1s
+  sector:Apparel                     ridge|A0_none|mask            1.9s
+  city:Riyadh                        snaive                        0.1s
+  national_monthly                   ridge|A1_gregorian|dummy      3.0s
+  .. 190/218 tasks done (405s)
+  city:Jeddah                        snaive                        0.1s
+  sector:Transportation              ridge|A0_none|mask            2.0s
+  sector:Health                      ridge|A0_none|mask            2.0s
+  city:Dammam                        snaive                        0.1s
+  city:Makkah                        snaive                        0.1s
+  sector:Furniture                   ridge|A0_none|mask            1.9s
+  city:Al-Madinah                    snaive                        0.1s
+  city:Buraidah                      snaive                        0.1s
+  sector:Construction                ridge|A0_none|mask            1.9s
+  city:Tabuk                         snaive                        0.1s
+  .. 200/218 tasks done (406s)
+  national_monthly                   ridge|A2_+hijri|dummy         3.9s
+  sector:Jewelry                     ridge|A0_none|mask            2.0s
+  city:Hail                          snaive                        0.1s
+  city:Abha                          snaive                        0.1s
+  sector:Recreation & Culture        ridge|A0_none|mask            2.0s
+  sector:Hotels                      ridge|A0_none|mask            1.9s
+  city:Jazan                         snaive                        0.1s
+  city:Riyadh                        ridge|A0_none|mask            2.0s
+  city:Jeddah                        ridge|A0_none|mask            2.0s
+  city:Makkah                        ridge|A0_none|mask            1.9s
+  .. 210/218 tasks done (407s)
+  city:Dammam                        ridge|A0_none|mask            2.0s
+  city:Al-Madinah                    ridge|A0_none|mask            1.9s
+  city:Buraidah                      ridge|A0_none|mask            1.9s
+  city:Tabuk                         ridge|A0_none|mask            1.8s
+  city:Hail                          ridge|A0_none|mask            1.7s
+  city:Abha                          ridge|A0_none|mask            1.8s
+  city:Jazan                         ridge|A0_none|mask            1.5s
+  city:Jazan                         sarimax|A4_+school|mask      71.4s
+  .. 218/218 tasks done (414s)
+   218 tasks, 15850 scored forecasts
+   done in 421s
+== elasticity
+   done in 4s
+== peak weeks
+   done in 0s
+== cashless scenarios
+   done in 0s
+== final: ablation, best model, holdout, forecast
+best: {'city:Abha': 'sarimax|A4_+school|mask', 'city:Al-Madinah': 'sarimax|A3_+payday|mask', 'city:Buraidah': 'sarimax|A3_+payday|mask', 'city:Dammam': 'sarimax|A3_+payday|mask', 'city:Hail': 'sarimax|A3_+payday|mask', 'city:Jazan': 'sarimax|A3_+payday|mask', 'city:Jeddah': 'sarimax|A3_+payday|mask', 'city:Makkah': 'sarimax|A3_+payday|mask', 'city:Riyadh': 'sarimax|A0_none|mask', 'city:Tabuk': 'sarimax|A0_none|mask', 'national_monthly': 'sarimax|A3_+payday|mask', 'national_weekly': 'ridge|A4_+school|exclude', 'sector:Apparel': 'sarimax|A4_+school|mask', 'sector:Construction': 'snaive', 'sector:Food & Beverages': 'sarimax|A0_none|mask', 'sector:Furniture': 'sarimax|A0_none|mask', 'sector:Health': 'sarimax|A0_none|mask', 'sector:Hotels': 'ridge|A0_none|mask', 'sector:Jewelry': 'sarimax|A3_+payday|mask', 'sector:Recreation & Culture': 'snaive', 'sector:Restaurants, Cafes & Bakeries': 'sarimax|A3_+payday|mask', 'sector:Transportation': 'sarimax|A0_none|mask'}
+   done in 128s
+== changepoints
+   done in 9s
+== splice impact (AUDIT-B D2)
+   done in 146s
+== v1 vs v2 comparison
+   done in 1s
+== figures
+ok fig_history
+ok fig_ablation
+ok fig_fan
+ok fig_regime_box
+ok fig_elasticity
+ok fig_peaks
+ok fig_changepoints
+ok fig_cashless
+ok fig_leaderboard
+ok fig_splice
+ok fig_v1_v2
+   done in 5s
+EXIT=0

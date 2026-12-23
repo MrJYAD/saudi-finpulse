@@ -1,0 +1,16 @@
+law_id,article_key,text_status
+L334,33,amended_text_missing
+L303,24,amended_full_text
+L493,6,amended_text_missing
+L474,21,amended_full_text
+L334,55,amended_partial_applied
+L430,18,amended_partial_applied
+L042,4,original
+L409,2,original
+L367,15,original
+L328,11,original
+L480,38,original
+L158,5,amended_partial_unapplied
+L369,222,amended_partial_applied
+L297,31,original
+L428,28,original

@@ -1,0 +1,35 @@
+law_id,article_key,filename,mcp_tool,check_level,served_heading,rel_sama_escalation,rel_fees,rel_transfer_failure,checked_on
+L380,8,نظام المعلومات الائتمانية.txt,read_law_tool,verified,المادة الثامنة,partial,not_relevant,not_relevant,2026-12-23
+L296,22,نظام التجارة الإلكترونية.txt,read_law_tool,verified,المادة الثانية والعشرون,partial,not_relevant,partial,2026-12-23
+L367,13,نظام المدفوعات وخدماتها.txt,read_law_tool,verified,المادة الثالثة عشرة,relevant,not_relevant,relevant,2026-12-23
+L296,20,نظام التجارة الإلكترونية.txt,read_law_tool,mis_resolved,(a preamble line of another instrument),not_relevant,not_relevant,not_relevant,2026-12-23
+L307,13,نظام التمويل العقاري.txt,read_law_tool,heading_only,المادة الثالثة عشرة,not_relevant,not_relevant,not_relevant,2026-12-23
+L475,30,نظام مراقبة شركات التمويل.txt,read_law_tool,verified,المادة الثلاثون,not_relevant,not_relevant,not_relevant,2026-12-23
+L265,116,نظام الأوراق التجارية.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L484,10,نظام مكافحة الاحتيال المالي وخيانة الأمانة.txt,read_law_tool,verified,المادة العاشرة,partial,not_relevant,not_relevant,2026-12-23
+L157,22,تنظيم جمعية حماية المستهلك.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L475,33,نظام مراقبة شركات التمويل.txt,search_laws_tool,verified,المادة الثالثة والثلاثون,not_relevant,relevant,not_relevant,2026-12-23
+L296,5,نظام التجارة الإلكترونية.txt,read_law_tool,verified,المادة الخامسة,not_relevant,not_relevant,not_relevant,2026-12-23
+L395,13,نظام النقد العربى السعودى.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L395,6,نظام النقد العربى السعودى.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L395,11,نظام النقد العربى السعودى.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L380,2,نظام المعلومات الائتمانية.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L395,10,نظام النقد العربى السعودى.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L289,3,نظام البنك المركزي السعودي.txt,read_law_tool,verified,المادة الثالثة,not_relevant,not_relevant,not_relevant,2026-12-23
+L296,9,نظام التجارة الإلكترونية.txt,read_law_tool,verified,المادة التاسعة,not_relevant,not_relevant,not_relevant,2026-12-23
+L367,8,نظام المدفوعات وخدماتها.txt,read_law_tool,verified,المادة الثامنة,not_relevant,partial,relevant,2026-12-23
+L303,27,نظام التعاملات الإلكترونية.txt,search_laws_tool,verified,المادة السابعة والعشرون,not_relevant,not_relevant,partial,2026-12-23
+L265,105,نظام الأوراق التجارية.txt,none,not_checked,,not_relevant,not_relevant,not_relevant,2026-12-23
+L367,3,نظام المدفوعات وخدماتها.txt,read_law_tool,verified,المادة الثالثة,not_relevant,not_relevant,not_relevant,2026-12-23
+L367,15,نظام المدفوعات وخدماتها.txt,read_law_tool,verified,المادة الخامسة عشرة,relevant,not_relevant,not_relevant,2026-12-23
+L367,14,نظام المدفوعات وخدماتها.txt,search_laws_tool,verified,(no heading served; exact-phrase match),relevant,not_relevant,relevant,2026-12-23
+L367,7,نظام المدفوعات وخدماتها.txt,read_law_tool,verified,المادة السابعة,relevant,partial,relevant,2026-12-23
+L367,2,نظام المدفوعات وخدماتها.txt,search_laws_tool,verified,المادة الثانية,partial,not_relevant,relevant,2026-12-23
+L367,6,نظام المدفوعات وخدماتها.txt,read_law_tool,verified,المادة السادسة,not_relevant,not_relevant,partial,2026-12-23
+L157,5,تنظيم جمعية حماية المستهلك.txt,read_law_tool,verified,المادة الخامسة,relevant,relevant,not_relevant,2026-12-23
+L157,17,تنظيم جمعية حماية المستهلك.txt,read_law_tool,verified,المادة السابعة عشرة,relevant,not_relevant,not_relevant,2026-12-23
+L296,7,نظام التجارة الإلكترونية.txt,read_law_tool,verified,المادة السابعة,not_relevant,relevant,not_relevant,2026-12-23
+L296,8,نظام التجارة الإلكترونية.txt,read_law_tool,verified,المادة الثامنة,not_relevant,relevant,not_relevant,2026-12-23
+L296,14,نظام التجارة الإلكترونية.txt,read_law_tool,verified,المادة الرابعة عشرة,not_relevant,not_relevant,partial,2026-12-23
+L380,14,نظام المعلومات الائتمانية.txt,read_law_tool,verified,المادة الرابعة عشرة,partial,not_relevant,not_relevant,2026-12-23
+L475,31,نظام مراقبة شركات التمويل.txt,search_laws_tool,verified,المادة الحادية والثلاثون,relevant,not_relevant,not_relevant,2026-12-23

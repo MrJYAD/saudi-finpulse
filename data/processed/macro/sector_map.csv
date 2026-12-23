@@ -1,0 +1,173 @@
+﻿scheme,raw_label,std_sector,role,parent,first_week,last_week,n_reports,arabic,source,harmonized_group,overlap_ratio_next_scheme,ratio_bulletin30e_W3_to_weekly_W1W2_2024_01_to_2025_05,ratio_n_months,comparability_note
+W1,Beverage and Food,Beverage & Food,flat,,2020-05-10,2024-11-17,221,المشروبات والأطعمة,weekly PDF,Food & Beverages,1.0,1.0010609159166748,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Beverage & Food,Beverage & Food,flat,,2016-01-01,2023-12-01,,المشروبات والأطعمة,portal_pos_hist_sector,,,1.0010609159166748,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Clothing and Footwear,Clothing & Footwear,flat,,2020-05-10,2024-11-17,221,الملابس والأحذية,weekly PDF,Apparel,1.0,1.0603983975536906,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Clothing & Footwear,Clothing & Footwear,flat,,2016-01-01,2023-12-01,,الملابس والأحذية,portal_pos_hist_sector,,,1.0603983975536906,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Construction & Building Materials,Construction & Building Materials,flat,,2020-05-10,2024-11-17,221,مواد البناء و التعمير,weekly PDF,Construction & Building Materials,1.0,1.236360002705149,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Construction & Building Materials,Construction & Building Materials,flat,,2016-01-01,2023-12-01,,مواد البناء و التعمير,portal_pos_hist_sector,,,1.236360002705149,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Education,Education,flat,,2020-05-10,2024-11-17,221,التعليم,weekly PDF,Education,1.0,1.076072837797639,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Education,Education,flat,,2016-01-01,2023-12-01,,التعليم,portal_pos_hist_sector,,,1.076072837797639,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2020-05-10,2024-11-17,221,الأجهزه الإلكترونية والكهربائية,weekly PDF,Electronic & Electric Devices,1.0,1.1020292185525928,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2016-01-01,2023-12-01,,الأجهزه الإلكترونية والكهربائية,portal_pos_hist_sector,,,1.1020292185525928,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Furniture,Furniture,flat,,2020-05-10,2024-11-17,221,الأثاث,weekly PDF,Furniture,1.0,1.5016405507144392,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Furniture,Furniture,flat,,2016-01-01,2023-12-01,,الأثاث,portal_pos_hist_sector,,,1.5016405507144392,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Gas Stations,Gas Stations,flat,,2020-05-10,2024-11-17,221,محطات الوقود,weekly PDF,Gas Stations,1.0,1.00288830147175,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Health,Health,flat,,2020-05-10,2024-11-17,221,الصحة,weekly PDF,Health,1.0,1.1764243180735448,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Health,Health,flat,,2016-01-01,2023-12-01,,الصحة,portal_pos_hist_sector,,,1.1764243180735448,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Hotels,Hotels,flat,,2020-05-10,2024-11-17,222,الفنادق,weekly PDF,Hotels,1.0,1.0019943374802676,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Hotels,Hotels,flat,,2016-01-01,2023-12-01,,الفنادق,portal_pos_hist_sector,,,1.0019943374802676,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Jewelry,Jewelry,flat,,2020-05-10,2024-11-17,221,المجوهرات,weekly PDF,Jewelry,1.0,1.0672125277622087,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Jewelry,Jewelry,flat,,2016-01-01,2023-12-01,,المجوهرات,portal_pos_hist_sector,,,1.0672125277622087,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Miscellaneous Goods and Services,Miscellaneous Goods & Services,flat,,2020-05-10,2024-11-17,221,خدمات وسلع متنوعة,weekly PDF,,1.0,,,W1->W2 rename only (ratio=1.0000)
+W1,Miscellaneous Goods & Services,Miscellaneous Goods & Services,flat,,2016-01-01,2023-12-01,,خدمات وسلع متنوعة,portal_pos_hist_sector,,,,,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Other,Others,flat,,2020-05-10,2024-11-17,221,أخرى,weekly PDF,,1.0,,,W1->W2 rename only (ratio=1.0000)
+W1,Others,Others,flat,,2016-01-01,2023-12-01,,أخرى,portal_pos_hist_sector,,,,,"2016-2023 portal grid = scheme W1 sectors, but there is no separate 'Gas Stations' column: its 'Others' = W1 'Others' + 'Gas Stations' (verified, see checks.csv)"
+W1,Public Utilities,Public Utilities,flat,,2020-05-10,2024-11-17,221,المنافع العامة,weekly PDF,Public Utilities,1.0,1.0011562093424582,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Public Utilities,Public Utilities,flat,,2016-01-01,2023-12-01,,المنافع العامة,portal_pos_hist_sector,,,1.0011562093424582,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Recreation and Culture,Recreation & Culture,flat,,2020-05-10,2024-11-17,221,الترفيه والثقافة,weekly PDF,Recreation & Culture,1.0,1.2706878282266931,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Recreation & Culture,Recreation & Culture,flat,,2016-01-01,2023-12-01,,الترفيه والثقافة,portal_pos_hist_sector,,,1.2706878282266931,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Restaurants & Café,Restaurants & Cafés,flat,,2020-05-10,2024-11-17,221,المطاعم والمقاهي,weekly PDF,Restaurants & Cafés,1.0,0.8621539213750967,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Restaurants & Cafés,Restaurants & Cafés,flat,,2016-01-01,2023-12-01,,المطاعم والمقاهي,portal_pos_hist_sector,,,0.8621539213750967,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Telecommunication,Telecommunication,flat,,2020-05-10,2024-11-17,221,الاتصالات,weekly PDF,Telecommunication,1.0,1.26588776182132,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Telecommunication,Telecommunication,flat,,2016-01-01,2023-12-01,,الاتصالات,portal_pos_hist_sector,,,1.26588776182132,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Transportation,Transportation,flat,,2020-05-10,2024-11-17,221,المواصلات,weekly PDF,Transportation,1.0,1.345708669338694,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Transportation,Transportation,flat,,2016-01-01,2023-12-01,,المواصلات,portal_pos_hist_sector,,,1.345708669338694,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W1,Total,Total,total,,2020-05-10,2024-11-17,221,المجموع,weekly PDF,Total,1.0,1.0013211636972126,17.0,W1->W2 rename only (ratio=1.0000)
+W1,Total,Total,total,,2016-01-01,2023-12-01,,المجموع,portal_pos_hist_sector,,,1.0013211636972126,17.0,same definition as scheme W1 (weekly W1 matches this grid within ~0.1% on monthly totals)
+W2,Beverage & Food,Beverage & Food,flat,,2024-11-03,2025-07-13,31,المشروبات والأطعمة,weekly PDF,Food & Beverages,0.9999998197023827,1.0010609159166748,17.0,W2->W3 identical (ratio=1.0000)
+W2,Clothing & Footwear,Clothing & Footwear,flat,,2024-11-03,2025-07-13,31,الملابس والأحذية,weekly PDF,Apparel,1.0613249326707825,1.0603983975536906,17.0,W2->W3 REDEFINED (W3/W2 = 1.061 over 3 overlap weeks)
+W2,Construction & Building Materials,Construction & Building Materials,flat,,2024-11-03,2025-07-13,31,مواد البناء و التعمير,weekly PDF,Construction & Building Materials,1.2215567617089869,1.236360002705149,17.0,W2->W3 REDEFINED (W3/W2 = 1.222 over 3 overlap weeks)
+W2,Education,Education,flat,,2024-11-03,2025-07-13,31,التعليم,weekly PDF,Education,1.102835452563687,1.076072837797639,17.0,W2->W3 REDEFINED (W3/W2 = 1.103 over 3 overlap weeks)
+W2,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2024-11-03,2025-07-13,31,الأجهزه الإلكترونية والكهربائية,weekly PDF,Electronic & Electric Devices,1.0795812815769341,1.1020292185525928,17.0,W2->W3 REDEFINED (W3/W2 = 1.080 over 3 overlap weeks)
+W2,Furniture,Furniture,flat,,2024-11-03,2025-07-13,31,الأثاث,weekly PDF,Furniture,1.7702327374137186,1.5016405507144392,17.0,W2->W3 REDEFINED (W3/W2 = 1.770 over 3 overlap weeks)
+W2,Gas Stations,Gas Stations,flat,,2024-11-03,2025-07-13,31,محطات الوقود,weekly PDF,Gas Stations,1.0008788603477041,1.00288830147175,17.0,W2->W3 identical (ratio=1.0009)
+W2,Health,Health,flat,,2024-11-03,2025-07-13,31,الصحة,weekly PDF,Health,1.1919677232256858,1.1764243180735448,17.0,W2->W3 REDEFINED (W3/W2 = 1.192 over 3 overlap weeks)
+W2,Hotels,Hotels,flat,,2024-11-03,2025-07-13,31,الفنادق,weekly PDF,Hotels,1.0,1.0019943374802676,17.0,W2->W3 identical (ratio=1.0000)
+W2,Jewelry,Jewelry,flat,,2024-11-03,2025-07-13,31,المجوهرات,weekly PDF,Jewelry,1.0827488275607582,1.0672125277622087,17.0,W2->W3 REDEFINED (W3/W2 = 1.083 over 3 overlap weeks)
+W2,Miscellaneous Goods & Services,Miscellaneous Goods & Services,flat,,2024-11-03,2025-07-13,31,خدمات وسلع متنوعة,weekly PDF,,,,,"no W3 equivalent: merchant categories re-cut in W3 (Misc/Others split into Professional & Business, Laundry, Bakeries, Personal Care ...)"
+W2,Others,Others,flat,,2024-11-03,2025-07-13,31,أخرى,weekly PDF,,,,,"no W3 equivalent: merchant categories re-cut in W3 (Misc/Others split into Professional & Business, Laundry, Bakeries, Personal Care ...)"
+W2,Public Utilities,Public Utilities,flat,,2024-11-03,2025-07-13,31,المنافع العامة,weekly PDF,Public Utilities,1.0,1.0011562093424582,17.0,W2->W3 identical (ratio=1.0000)
+W2,Recreation & Culture,Recreation & Culture,flat,,2024-11-03,2025-07-13,31,الترفيه والثقافة,weekly PDF,Recreation & Culture,1.3020208377573124,1.2706878282266931,17.0,W2->W3 REDEFINED (W3/W2 = 1.302 over 3 overlap weeks)
+W2,Restaurants & Café,Restaurants & Cafés,flat,,2024-11-03,2025-07-13,31,المطاعم والمقاهي,weekly PDF,Restaurants & Cafés,0.8822795373445729,0.8621539213750967,17.0,W2->W3 REDEFINED (W3/W2 = 0.882 over 3 overlap weeks)
+W2,Telecommunication,Telecommunication,flat,,2024-11-03,2025-07-13,31,الاتصالات,weekly PDF,Telecommunication,1.3020672820371708,1.26588776182132,17.0,W2->W3 REDEFINED (W3/W2 = 1.302 over 3 overlap weeks)
+W2,Transportation,Transportation,flat,,2024-11-03,2025-07-13,31,المواصلات,weekly PDF,Transportation,1.3660605105700838,1.345708669338694,17.0,W2->W3 REDEFINED (W3/W2 = 1.366 over 3 overlap weeks)
+W2,Total,Total,total,,2024-11-03,2025-07-13,31,المجموع,weekly PDF,Total,0.9999998985705906,1.0013211636972126,17.0,W2->W3 identical (ratio=1.0000)
+W3,Airlines,Airlines,child,Transportation,2025-06-29,2026-12-13,71,الطيران,weekly PDF,,,,,
+W3,Airlines,Airlines,child,Transportation,2024-01-01,2026-10-01,,الطيران,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Airlines,Airlines,child,Transportation,2024-01-01,2026-10-01,,الطيران,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Airlines,Airlines,child,Transportation,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Auto & Equipment Rentals,Auto & Equipment Rentals,child,Transportation,2025-06-29,2026-12-13,71,تأجير السيارات والمعدات,weekly PDF,,,,,
+W3,Auto & Equipment Rentals,Auto & Equipment Rentals,child,Transportation,2024-01-01,2026-10-01,,تأجير السيارات والمعدات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Auto & Equipment Rentals,Auto & Equipment Rentals,child,Transportation,2024-01-01,2026-10-01,,تأجير السيارات والمعدات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Auto & Equipment Rentals,Auto & Equipment Rentals,child,Transportation,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Books & Stationery,Books & Stationery,child,Recreation & Culture,2025-06-29,2026-12-13,71,الكتب واألدوات المكتبية,weekly PDF,,,,,
+W3,Books & Stationery,Books & Stationery,child,Recreation & Culture,2024-01-01,2026-10-01,,الكتب والأدوات المكتبية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Books & Stationery,Books & Stationery,child,Recreation & Culture,2024-01-01,2026-10-01,,الكتب والأدوات المكتبية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Books & Stationery,Books & Stationery,child,Recreation and Culture,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Freight Transport & Postal & Courier Services,Freight Transport & Postal & Courier Services,child,Transportation,2025-06-29,2026-12-13,71,خدمات الشحن والتوصيل ونقل الطرود,weekly PDF,,,,,
+W3,Freight Transport & Postal & Courier Services,Freight Transport & Postal & Courier Services,child,Transportation,2024-01-01,2026-10-01,,خدمات الشحن والتوصيل ونقل الطرود,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Freight Transport & Postal & Courier Services,Freight Transport & Postal & Courier Services,child,Transportation,2024-01-01,2026-10-01,,خدمات الشحن والتوصيل ونقل الطرود,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Freight Transport & Postal & Courier Services,Freight Transport & Postal & Courier Services,child,Transportation,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Maintenance & Repair of Vehicles,Maintenance & Repair of Vehicles,child,Transportation,2025-06-29,2026-12-13,71,صيانة وإصالح المركبات,weekly PDF,,,,,
+W3,Maintenance & Repair of Vehicles,Maintenance & Repair of Vehicles,child,Transportation,2024-01-01,2026-10-01,,صيانة وإصلاح المركبات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Maintenance & Repair of Vehicles,Maintenance & Repair of Vehicles,child,Transportation,2024-01-01,2026-10-01,,صيانة وإصلاح المركبات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Maintenance & Repair of Vehicles,Maintenance & Repair of Vehicles,child,Transportation,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Medical Services,Medical Services,child,Health,2025-06-29,2026-12-13,71,الخدمات الطبية,weekly PDF,,,,,
+W3,Medical Services,Medical Services,child,Health,2024-01-01,2026-10-01,,الخدمات الطبية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Medical Services,Medical Services,child,Health,2024-01-01,2026-10-01,,الخدمات الطبية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Medical Services,Medical Services,child,Health,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Others,Others,child,Transportation,2025-06-29,2026-12-13,71,أخرى,weekly PDF,,,,,
+W3,Others,Others,child,Transportation,2024-01-01,2026-10-01,,أخرى,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Others,Others,child,Transportation,2024-01-01,2026-10-01,,أخرى,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Others,Others,child,Transportation,2024-01-01,2026-11-01,,أخرى,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Personal Care,Personal Care,child,Health,2025-06-29,2026-12-13,71,العناية الشخصية,weekly PDF,,,,,
+W3,Personal Care,Personal Care,child,Health,2024-01-01,2026-10-01,,العناية الشخصية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Personal Care,Personal Care,child,Health,2024-01-01,2026-10-01,,العناية الشخصية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Personal Care,Personal Care,child,Health,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Pharmacies & Medical Supplies,Pharmacies & Medical Supplies,child,Health,2025-06-29,2026-12-13,71,الصيدليات والمستلزمات الطبية,weekly PDF,,,,,
+W3,Pharmacies & Medical Supplies,Pharmacies & Medical Supplies,child,Health,2024-01-01,2026-10-01,,الصيدليات والمستلزمات الطبية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Pharmacies & Medical Supplies,Pharmacies & Medical Supplies,child,Health,2024-01-01,2026-10-01,,الصيدليات والمستلزمات الطبية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Pharmacies & Medical Supplies,Pharmacies & Medical Supplies,child,Health,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Recreation,Recreation,child,Recreation & Culture,2025-06-29,2026-12-13,71,الترفيه,weekly PDF,,,,,
+W3,Recreation,Recreation,child,Recreation & Culture,2024-01-01,2026-10-01,,الترفيه,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Recreation,Recreation,child,Recreation & Culture,2024-01-01,2026-10-01,,الترفيه,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Recreation,Recreation,child,Recreation and Culture,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Trade of Vehicles & Spare Parts,Trade of Vehicles & Spare Parts,child,Transportation,2025-06-29,2026-12-13,71,تجارة المركبات وقطع الغيار,weekly PDF,,,,,
+W3,Trade of Vehicles & Spare Parts,Trade of Vehicles & Spare Parts,child,Transportation,2024-01-01,2026-10-01,,تجارة المركبات وقطع الغيار,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Trade of Vehicles & Spare Parts,Trade of Vehicles & Spare Parts,child,Transportation,2024-01-01,2026-10-01,,تجارة المركبات وقطع الغيار,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Trade of Vehicles & Spare Parts,Trade of Vehicles & Spare Parts,child,Transportation,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,"Apparel, Clothing & Accessories","Apparel, Clothing & Accessories",flat,,2025-06-29,2026-12-13,71,الملبوسات واإلكسسوارات,weekly PDF,Apparel,,,,
+W3,"Apparel, Clothing & Accessories","Apparel, Clothing & Accessories",flat,,2024-01-01,2026-10-01,,الملبوسات والإكسسوارات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,"Apparel, Clothing & Accessories","Apparel, Clothing & Accessories",flat,,2024-01-01,2026-10-01,,الملبوسات والإكسسوارات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,"Apparel, Clothing & Accessories","Apparel, Clothing & Accessories",flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Bakeries & Pastries,Bakeries & Pastries,flat,,2025-06-29,2026-12-13,71,المخبوزات والحلويات,weekly PDF,,,,,
+W3,Bakeries & Pastries,Bakeries & Pastries,flat,,2024-01-01,2026-10-01,,المخبوزات والحلويات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Bakeries & Pastries,Bakeries & Pastries,flat,,2024-01-01,2026-10-01,,المخبوزات والحلويات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Bakeries & Pastries,Bakeries & Pastries,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Beverage & Food,Beverage & Food,flat,,2024-01-01,2026-11-01,,المشروبات والأطعمة,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Construction & Building Materials,Construction & Building Materials,flat,,2025-06-29,2026-12-13,71,مواد البناء و التعمير,weekly PDF,Construction & Building Materials,,,,
+W3,Construction & Building Materials,Construction & Building Materials,flat,,2024-01-01,2026-10-01,,مواد البناء والتعمير,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Construction & Building Materials,Construction & Building Materials,flat,,2024-01-01,2026-10-01,,مواد البناء والتعمير,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Construction & Building Materials,Construction & Building Materials,flat,,2024-01-01,2026-11-01,,مواد البناء و التعمير,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Education,Education,flat,,2025-06-29,2026-12-13,71,التعليم,weekly PDF,Education,,,,
+W3,Education,Education,flat,,2024-01-01,2026-10-01,,التعليم,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Education,Education,flat,,2024-01-01,2026-10-01,,التعليم,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Education,Education,flat,,2024-01-01,2026-11-01,,التعليم,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2025-06-29,2026-12-13,71,الأجهزه الإلكترونية والكهربائية,weekly PDF,Electronic & Electric Devices,,,,
+W3,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2024-01-01,2026-10-01,,الأجهزة الإلكترونية والكهربائية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2024-01-01,2026-10-01,,الأجهزة الإلكترونية والكهربائية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Electronic & Electric Devices,Electronic & Electric Devices,flat,,2024-01-01,2026-11-01,,الأجهزه الإلكترونية والكهربائية,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Food & Beverages,Food & Beverages,flat,,2025-06-29,2026-12-13,71,األطعمة والمشروبات,weekly PDF,Food & Beverages,,,,
+W3,Food & Beverages,Food & Beverages,flat,,2024-01-01,2026-10-01,,الأطعمة والمشروبات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Food & Beverages,Food & Beverages,flat,,2024-01-01,2026-10-01,,الأطعمة والمشروبات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Food & Beverages,Food & Beverages,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Furniture & Home Supplies,Furniture & Home Supplies,flat,,2025-06-29,2026-12-13,71,األثاث والمستلزمات المنزلية,weekly PDF,Furniture,,,,
+W3,Furniture & Home Supplies,Furniture & Home Supplies,flat,,2024-01-01,2026-10-01,,الأثاث والمستلزمات المنزلية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Furniture & Home Supplies,Furniture & Home Supplies,flat,,2024-01-01,2026-10-01,,الأثاث والمستلزمات المنزلية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Furniture & Home Supplies,Furniture & Home Supplies,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Gas Stations,Gas Stations,flat,,2025-06-29,2026-12-13,71,محطات الوقود,weekly PDF,Gas Stations,,,,
+W3,Gas Stations,Gas Stations,flat,,2024-01-01,2026-10-01,,محطات الوقود,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Gas Stations,Gas Stations,flat,,2024-01-01,2026-10-01,,محطات الوقود,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Gas Stations,Gas Stations,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Hotels,Hotels,flat,,2025-06-29,2026-12-13,71,الفنادق,weekly PDF,Hotels,,,,
+W3,Hotels,Hotels,flat,,2024-01-01,2026-10-01,,الفنادق,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Hotels,Hotels,flat,,2024-01-01,2026-10-01,,الفنادق,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Hotels,Hotels,flat,,2024-01-01,2026-11-01,,الفنادق,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Jewelry,Jewelry,flat,,2025-06-29,2026-12-13,71,المجوهرات,weekly PDF,Jewelry,,,,
+W3,Jewelry,Jewelry,flat,,2024-01-01,2026-10-01,,المجوهرات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Jewelry,Jewelry,flat,,2024-01-01,2026-10-01,,المجوهرات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Jewelry,Jewelry,flat,,2024-01-01,2026-11-01,,المجوهرات,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Laundry Services,Laundry Services,flat,,2025-06-29,2026-12-13,71,خدمات غسيل المالبس,weekly PDF,,,,,
+W3,Laundry Services,Laundry Services,flat,,2024-01-01,2026-10-01,,خدمات غسيل الملابس,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Laundry Services,Laundry Services,flat,,2024-01-01,2026-10-01,,خدمات غسيل الملابس,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Laundry Services,Laundry Services,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Others,Others,flat,,2025-06-29,2026-12-13,71,أخرى,weekly PDF,,,,,
+W3,Professional & Business Services,Professional & Business Services,flat,,2025-06-29,2026-12-13,71,الخدمات المهنية والتجارية,weekly PDF,,,,,
+W3,Professional & Business Services,Professional & Business Services,flat,,2024-01-01,2026-10-01,,الخدمات المهنية والتجارية,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Professional & Business Services,Professional & Business Services,flat,,2024-01-01,2026-10-01,,الخدمات المهنية والتجارية,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Professional & Business Services,Professional & Business Services,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Public Utilities & Services,Public Utilities & Services,flat,,2025-06-29,2026-12-13,71,المنافع والخدمات العامة,weekly PDF,Public Utilities,,,,
+W3,Public Utilities & Services,Public Utilities & Services,flat,,2024-01-01,2026-10-01,,المنافع والخدمات العامة,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Public Utilities & Services,Public Utilities & Services,flat,,2024-01-01,2026-10-01,,المنافع والخدمات العامة,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Public Utilities & Services,Public Utilities & Services,flat,,2024-01-01,2026-11-01,,,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Restaurants & Cafés,Restaurants & Cafés,flat,,2025-06-29,2026-12-13,71,المطاعم والمقاهي,weekly PDF,Restaurants & Cafés,,,,
+W3,Restaurants & Cafés,Restaurants & Cafés,flat,,2024-01-01,2026-10-01,,المطاعم والمقاهي,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Restaurants & Cafés,Restaurants & Cafés,flat,,2024-01-01,2026-10-01,,المطاعم والمقاهي,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Restaurants & Cafés,Restaurants & Cafés,flat,,2024-01-01,2026-11-01,,المطاعم والمقاهي,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Telecommunication,Telecommunication,flat,,2025-06-29,2026-12-13,71,الاتصالات,weekly PDF,Telecommunication,,,,
+W3,Telecommunication,Telecommunication,flat,,2024-01-01,2026-10-01,,الاتصالات,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Telecommunication,Telecommunication,flat,,2024-01-01,2026-10-01,,الاتصالات,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Telecommunication,Telecommunication,flat,,2024-01-01,2026-11-01,,الاتصالات,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Health,Health,parent,,2025-06-29,2026-12-13,71,الصحة,weekly PDF,Health,,,,
+W3,Health,Health,parent,,2024-01-01,2026-10-01,,الصحة,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Health,Health,parent,,2024-01-01,2026-10-01,,الصحة,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Health,Health,parent,,2024-01-01,2026-11-01,,الصحة,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Recreation & Culture,Recreation & Culture,parent,,2025-06-29,2026-12-13,71,الترفيه والثقافة,weekly PDF,Recreation & Culture,,,,
+W3,Recreation & Culture,Recreation & Culture,parent,,2024-01-01,2026-10-01,,الثقافة والترفيه,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Recreation & Culture,Recreation & Culture,parent,,2024-01-01,2026-10-01,,الثقافة والترفيه,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Recreation & Culture,Recreation & Culture,parent,,2024-01-01,2026-11-01,,الترفيه والثقافة,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Transportation,Transportation,parent,,2025-06-29,2026-12-13,71,المواصلات,weekly PDF,Transportation,,,,
+W3,Transportation,Transportation,parent,,2024-01-01,2026-10-01,,النقل,30d,,,,,scheme W3 (Jan-2024 onward)
+W3,Transportation,Transportation,parent,,2024-01-01,2026-10-01,,النقل,30e,,,,,scheme W3 (Jan-2024 onward)
+W3,Transportation,Transportation,parent,,2024-01-01,2026-11-01,,المواصلات,portal_pos_city_sector,,,,,scheme W3 (Jan-2024 onward)
+W3,Total,Total,total,,2025-06-29,2026-12-13,71,المجموع,weekly PDF,Total,,,,

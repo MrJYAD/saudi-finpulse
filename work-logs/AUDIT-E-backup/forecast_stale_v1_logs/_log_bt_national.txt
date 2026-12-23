@@ -1,0 +1,57 @@
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+SARIMA order (initial window AIC): (1, 1, 1) (0, 1, 0, 12)
+  national_monthly             snaive                       0.1s
+  national_monthly             ets                          2.8s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A0_none|mask         1.3s
+  national_monthly             ridge|A0_none|mask           1.3s
+  national_monthly             lgbm|A0_none|mask           13.1s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A1_gregorian|mask    2.6s
+  national_monthly             ridge|A1_gregorian|mask      1.6s
+  national_monthly             lgbm|A1_gregorian|mask       9.7s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A2_+hijri|mask       5.7s
+  national_monthly             ridge|A2_+hijri|mask         2.4s
+  national_monthly             lgbm|A2_+hijri|mask         13.8s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A3_+payday|mask     14.0s
+  national_monthly             ridge|A3_+payday|mask        2.8s
+  national_monthly             lgbm|A3_+payday|mask        10.3s
+  national_monthly             sarimax|A0_none|dummy        2.0s
+  national_monthly             ridge|A0_none|dummy          1.5s
+  national_monthly             lgbm|A0_none|dummy           7.5s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A1_gregorian|dummy   4.8s
+  national_monthly             ridge|A1_gregorian|dummy     2.3s
+  national_monthly             lgbm|A1_gregorian|dummy     15.8s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A2_+hijri|dummy     11.0s
+  national_monthly             ridge|A2_+hijri|dummy        3.1s
+  national_monthly             lgbm|A2_+hijri|dummy        11.5s
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+<venv>/site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  national_monthly             sarimax|A3_+payday|dummy    15.3s
+  national_monthly             ridge|A3_+payday|dummy       3.3s
+  national_monthly             lgbm|A3_+payday|dummy       16.6s

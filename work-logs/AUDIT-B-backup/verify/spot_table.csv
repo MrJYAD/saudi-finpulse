@@ -1,0 +1,36 @@
+﻿src,file_or_cell,raw_locator,raw_text,series_id,period,parquet,raw_scaled,ok
+weekly,Weekly_Point_of_Sales_Transactions.pdf,Total wk1,"6,002,585 (thousand)",sama_pos_w__W1__total__val,2020-05-10,6002.585,6002.585,True
+weekly,Weekly_Point_of_Sales_Transactions.pdf,Total wk1,"38,132 (thousand)",sama_pos_w__W1__total__cnt,2020-05-10,38132.0,38132.0,True
+weekly,Weekly_Point_of_Sales_Transactions_Report 3Apr20,Riyadh wk1,"24,598 (thousand)",sama_pos_w__W1__city_riyadh__cnt,2021-03-07,24598.0,24598.0,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_10th-S,Restaurants & Café wk1,"1,497,832 (thousand)",sama_pos_w__W1__restaurants_caf_s__val,2022-08-14,1497.832,1497.832,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_9th_No,Furniture wk2,"245,620 (thousand)",sama_pos_w__W1__furniture__val,2024-10-20,245.62,245.62,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_27th_J,OTHER wk1,"3,892,630 (thousand)",sama_pos_w__W1__city_other_cities__val,2023-12-31,3892.63,3892.63,True
+weekly,POS_Report_22_Mar_2025.pdf,Clothing & Footwear wk2,"1,227,495 (thousand)",sama_pos_w__W2__clothing_footwear__val,2025-03-02,1227.495,1227.495,True
+weekly,POS_Report_31_May_2025.pdf,Jeddah wk1,"26,586 (thousand)",sama_pos_w__W2__city_jeddah__cnt,2025-05-04,26586.0,26586.0,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_6th-Se,Al-Majma'a wk1,"32,261 (thousand)",sama_pos_w__W3__city_al_majma_a__val,2025-08-10,32.261,32.261,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_31-Jan,Health wk1,"863,454 (thousand)",sama_pos_w__W3__health__val,2026-01-04,863.454,863.454,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_11th-J,Riyadh wk1,"74,063 (thousand)",sama_pos_w__W3__city_riyadh__cnt,2026-06-14,74063.0,74063.0,True
+weekly,Weekly_Points_of_Sale_Transactions_Report_19th-D,Total wk4,"12,878,586 (thousand)",sama_pos_w__W3__total__val,2026-12-13,12878.586,12878.586,True
+weekly,POS_Report_04_Oct_2025.pdf,Airlines wk1,"40,357 (thousand)",sama_pos_w__W3__transportation_airlines__val,2025-09-07,40.357,40.357,True
+portal,city_Riyadh.grid.html,Transportation | 2024-Jan | Value of Tra,"1,552,233",sama_pos_m__city_x_sector__riyadh__transportation__val,2024-01-01,1552.233,1552.233,True
+portal,city_Riyadh.grid.html,Airlines | 2024-May | Value of Tra,"110,787",sama_pos_m__city_x_sector__riyadh__transportation_airlines__val,2024-05-01,110.787,110.787,True
+portal,city_Jeddah.grid.html,Hotels | 2025-Jun | Number of Tr,370,sama_pos_m__city_x_sector__jeddah__hotels__cnt,2025-06-01,370.0,370.0,True
+portal,city_Total.grid.html,Total | 2026-Nov | Value of Tra,"62,720,498",sama_pos_m__city_x_sector__total__total__val,2026-11-01,62720.498,62720.498,True
+portal,hist_Points_of_Sale_Transactions_by_Sectors.grid,Transportation | Jan 2016 | Sales,"1,407,472",sama_pos_m__hist_sector__transportation__val,2016-01-01,1407.472,1407.472,True
+portal,hist_Points_of_Sale_Transactions_by_Sectors.grid,Hotels | Dec 2023 | Number of Tr,"3,019",sama_pos_m__hist_sector__hotels__cnt,2023-12-01,3019.0,3019.0,True
+portal,hist_Points_of_Sale_Transactions_by_Main_Cities.,Riyadh | Jan 2016 | Number of Te,"78,177",sama_pos_m__hist_city__riyadh__term,2016-01-01,78177.0,78177.0,True
+portal,hist_Points_of_Sale_Transactions_by_Main_Cities.,Jeddah | Jun 2021 | Sales,"6,215,592",sama_pos_m__hist_city__jeddah__val,2021-06-01,6215.592,6215.592,True
+bulletin,30c!C555,2026-10-31 00:00:00,60377128.21016001,sama_bull_30c__total_points_of_sale_transactions_sales__value_sar_mn__m,2026-10-01,60377.12821016001,60377.12821016001,True
+bulletin,30c!D555,2026-10-31 00:00:00,1114812875,sama_bull_30c__total_points_of_sale_transactions_number_of_transactions__count_k__m,2026-10-01,1114812.875,1114812.875,True
+bulletin,30c!C174,1995-01-31 00:00:00,91030.964,sama_bull_30c__total_points_of_sale_transactions_sales__value_sar_mn__m,1995-01-01,91.03096400000001,91.03096400000001,True
+bulletin,30a!N529,2026-10-31 00:00:00,42016.052984210095,sama_bull_30a__cash_withdrawals_total__value_sar_mn__m,2026-10-01,42016.052984210095,42016.052984210095,True
+bulletin,30a!K529,2026-10-31 00:00:00,128326204,sama_bull_30a__no_of_transactions_total__count_k__m,2026-10-01,128326.204,128326.204,True
+bulletin,30a!C529,2026-10-31 00:00:00,14308,sama_bull_30a__no_of_atms__count__m,2026-10-01,14308.0,14308.0,True
+bulletin,3!I586,2026-10-31 00:00:00,3343903.9870894146,sama_bull_3__money_supply_m3__value_sar_mn__m,2026-10-01,3343903.9870894146,3343903.9870894146,True
+bulletin,3!I45,Q1 1993,233401.2255,sama_bull_3__money_supply_m3__value_sar_mn__q,1993-01-01,233401.2255,233401.2255,True
+bulletin,5-6!E111,2007-01-31 00:00:00,4.96813,sama_bull_5-6__3m_saibor_monthly_average__rate_pct__m,2007-01-01,4.96813,4.96813,True
+bulletin,5-6!E348,2026-10-31 00:00:00,5.45971741935484,sama_bull_5-6__3m_saibor_monthly_average__rate_pct__m,2026-10-01,5.45971741935484,5.45971741935484,True
+bulletin,8-1!C82,2013-01-31 00:00:00,84.6344182942838,sama_bull_8-1__general_index__index__m,2013-01-01,84.6344182942838,84.6344182942838,True
+bulletin,8-1!C247,2026-10-31 00:00:00,105.89295399017,sama_bull_8-1__general_index__index__m,2026-10-01,105.89295399017,105.89295399017,True
+bulletin,11!P586,2026-10-31 00:00:00,3095739.506796964,sama_bull_11__total_deposits__value_sar_mn__m,2026-10-01,3095739.506796964,3095739.506796964,True
+bulletin,12d!X13,2021-01-01 00:00:00,2059219.988,sama_bull_12d__total__value_sar_mn__a,2021-01-01,2059219.988,2059219.988,True

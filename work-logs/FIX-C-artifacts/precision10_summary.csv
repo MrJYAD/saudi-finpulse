@@ -1,0 +1,9 @@
+question_id,old_p10,new_p10,overlap,old_strict,new_strict
+q_compensation,2,2,9,2,2
+q_consumer_protection,4,3,8,4,3
+q_dispute_timeline,7,9,8,7,9
+q_fee_transparency,1,1,9,1,1
+q_licensing,10,10,10,7,7
+q_penalty,10,10,10,10,10
+q_privacy_secrecy,4,4,9,4,4
+q_service_availability,1,1,10,1,1

@@ -1,0 +1,10 @@
+# Installed ON the RunPod pod by run_pod.sh with -c "torch==<image version>" (the image's torch is never replaced).
+# Same versions as the local .venv that ran the CPU smoke test.
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.8.0
+scikit-learn==1.9.1
+scipy==1.17.1
+pandas==3.1.2
+pyarrow==26.0.1

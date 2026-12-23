@@ -1,0 +1,25 @@
+{
+ "label_set_heur_competitor_rows": 343,
+ "recomputed_old_keys_match_splits": 1.0,
+ "rows_selected_only_via_bad_aliases": 8,
+ "rows_with_changed_competitor_keys": 10,
+ "rows_with_generic_competitor_phrase": 126,
+ "rows_with_no_alias_hit_before": 117,
+ "lost_competitor_keys": {
+  "sab": 6,
+  "alinma": 1,
+  "barq": 2,
+  "stc_bank": 1
+ },
+ "only_bad_by_old_key": {
+  "sab": 6,
+  "barq": 2
+ },
+ "only_bad_by_own_app": {
+  "al_rajhi": 2,
+  "snb": 3,
+  "stc_bank": 1,
+  "urpay": 1,
+  "tabby": 1
+ }
+}

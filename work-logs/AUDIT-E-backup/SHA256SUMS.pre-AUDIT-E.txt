@@ -1,0 +1,3 @@
+25fdeb7ffabd62869b494e9a3715d10a626cba1a3655418abecea491d7711af4 *SCHEMA.md.pre-AUDIT-E
+c525a70655fb4de1170088d23e5bef695214b7e4865c567690e236945dfdf902 *finpulse.duckdb.pre-AUDIT-E
+b648481ebdb0501fe03afd4747753c77366a83c1bf5375accc54ea1adee500e6 *forecast-methods.md.pre-AUDIT-E

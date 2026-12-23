@@ -1,0 +1,20 @@
+law_id,event_type,instrument_no,article_checked,mcp_tool,verified,check_level,verified_title,verified_date_hijri,checked_on
+L046,effective_est,228,26,read_law_tool,true,verified,اللائحة التنفيذية لنظام مكافحة جرائم الإرهاب وتمويله,,2026-12-23
+L046,issue,228,,search_laws_tool,false,partial,اللائحة التنفيذية لنظام مكافحة جرائم الإرهاب وتمويله,,2026-12-23
+L089,effective_est,406,16,read_law_tool,true,verified,تنظيم المؤسسة العامة للمحافظة على الشعب المرجانية والسلاحف في البحر الأحمر,,2026-12-23
+L101,effective_est,662,16,read_law_tool,true,verified,تنظيم المركز السعودي للتنافسية والأعمال,,2026-12-23
+L101,issue,662,,search_laws_tool,false,partial,تنظيم المركز السعودي للتنافسية والأعمال,,2026-12-23
+L155,effective_est,423,14,read_law_tool,true,verified,تنظيم بنك التصدير والاستيراد السعودي,,2026-12-23
+L155,issue,423,,search_laws_tool,false,partial,تنظيم بنك التصدير والاستيراد السعودي,1441/06/24,2026-12-23
+L172,amendment,666,5,search_laws_tool,true,verified,تنظيم مجمع الملك عبدالعزيز للمكتبات الوقفية,1447/09/07,2026-12-23
+L194,amendment,382,5,search_laws_tool,true,verified,تنظيم هيئة النقل العام ( الهيئة العامة للنقل ),1446/05/17,2026-12-23
+L274,amendment,م/84,1,search_laws_tool,true,verified,نظام الإقامة المميزة,1445/06/11,2026-12-23
+L294,effective_est,م/273,63,search_laws_tool,true,verified,نظام التأمينات الاجتماعية,,2026-12-23
+L294,issue,م/273,,search_laws_tool,false,partial,نظام التأمينات الاجتماعية,1445/12/26,2026-12-23
+L304,amendment,م/80,28,search_laws_tool,true,verified,نظام التقاعد العسكري,1443/08/20,2026-12-23
+L305,amendment,م/80,38,search_laws_tool,true,verified,نظام التقاعد المدني,1443/08/20,2026-12-23
+L411,amendment,م/208,6,search_laws_tool,true,verified,نظام تبادل المنافع بين نظامي التقاعد المدني والعسكري ونظام التأمينات الإجتماعية,1447/09/20,2026-12-23
+L491,effective_est,م/21,96,search_laws_tool,true,verified,نظام مكافحة جرائم الإرهاب وتمويله,,2026-12-23
+L491,issue,م/21,,search_laws_tool,false,partial,نظام مكافحة جرائم الإرهاب وتمويله,,2026-12-23
+L495,effective_est,م/20,51,search_laws_tool,true,verified,نظام مكافحة غسل الأموال,1439/02/04,2026-12-23
+L512,amendment,م/106,2,search_laws_tool,true,verified,نظام وظائف مباشرة الأموال العامة,1444/07/03,2026-12-23

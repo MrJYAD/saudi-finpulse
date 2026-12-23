@@ -1,0 +1,127 @@
+sha256 matches sidecar: True
+friction: prob-sum range [1.00000, 1.00000] | label==argmax 1.000000 | conf==max True | NaN 0
+churn_intent: prob-sum range [1.00000, 1.00000] | label==argmax 1.000000 | conf==max True | NaN 0
+competitor: prob-sum range [1.00000, 1.00000] | label==argmax 1.000000 | conf==max True | NaN 0
+unmet_need: prob-sum range [1.00000, 1.00000] | label==argmax 1.000000 | conf==max True | NaN 0
+escalation: prob-sum range [1.00000, 1.00000] | label==argmax 1.000000 | conf==max True | NaN 0
+sharia_fee_transparency: prob-sum range [1.00000, 1.00000] | label==argmax 1.000000 | conf==max True | NaN 0
+train_pool rows 137715 | date range 2020-01-01 00:00:00 2026-12-21 00:00:00
+
+== train_pool: argmax share vs mean calibrated probability ==
+                            class  argmax_n  argmax_%        sum_p   meanp_%  n_p>0.75  n_p>0.9
+       transfer_payment_card_fail      6260     4.546  5930.961914  4.307000      3027      880
+               app_crash_slow_bug     22870    16.607 23031.572266 16.724001     18522    15353
+            login_otp_nafath_lock     10094     7.330 10077.507812  7.318000      6422     3760
+              fees_charges_refund      3682     2.674  4282.958984  3.110000      1733      925
+            credit_decision_limit       965     0.701  1665.369019  1.209000        93        2
+      customer_service_unresolved      1556     1.130  2051.940918  1.490000       744      191
+                       no_problem     75635    54.921 74468.109375 54.074001     74038    72972
+                      active_quit      1914     1.390  2576.269043  1.871000      1291      824
+               considering_switch       606     0.440  1374.724976  0.998000       251       80
+  praises_or_moving_to_competitor      3690     2.679  4281.208008  3.109000      2980     2377
+     prefers_this_over_competitor      1003     0.728  1319.998047  0.959000       810      642
+             instant_finance_bnpl      3138     2.279  3405.725098  2.473000      2301     1785
+cheaper_fx_international_transfer      1458     1.059  1939.041992  1.408000       960      659
+mentions_sama_or_formal_complaint       143     0.104   364.113007  0.264000       107       74
+        sharia_compliance_concern       529     0.384   937.531982  0.681000       431      368
+           hidden_or_unclear_fees       613     0.445   992.075989  0.720000       231       67
+
+== per-app argmax share (%), train_pool ==
+                 n  stars  transfer_p  app_crash_  login_otp_  fees_charg  credit_dec  customer_s  no_problem  active_qui  considerin  praises_or  prefers_th  instant_fi  cheaper_fx  mentions_s  sharia_com  hidden_or_
+app_key                                                                                                                                                                                                                  
+al_rajhi     28730    3.6         3.4        23.5         8.4         0.8         0.1         0.7        55.1         0.7         0.5         1.9         0.6         0.3         0.3         0.0         0.1         0.1
+albilad       1923    3.2         2.9        21.3        12.6         0.2         0.3         0.6        47.9         1.1         0.9         4.8         0.8         0.3         0.2         0.1         0.0         0.0
+alinma        8678    3.2         2.6        23.4        11.6         0.8         0.1         0.8        46.7         1.5         1.0         3.6         0.8         0.1         0.2         0.1         0.0         0.2
+aljazira      1366    3.8         2.6        10.0         6.2         2.1         0.1         0.8        62.3         0.8         0.6         2.3         1.5         0.5         0.1         0.1         0.0         0.4
+anb           2309    3.8         1.5        19.5         6.5         0.6         0.0         0.4        60.2         0.5         0.4         3.2         1.2         0.3         0.2         0.0         0.0         0.1
+barq         10134    3.1        20.4         7.3         7.9         4.4         0.1         4.8        40.2         2.5         0.3         2.4         0.5         0.2         7.2         0.3         0.1         0.5
+bsf           1303    2.5         4.1        25.8        19.1         0.8         0.2         1.3        29.1         1.5         1.8         4.8         0.1         0.2         0.0         0.1         0.0         0.0
+d360          2673    3.0         8.8        11.9        11.7         3.4         0.3         1.8        38.6         4.5         0.3         4.0         1.3         0.3         8.9         0.4         0.1         0.6
+riyad         4318    3.2         1.9        21.5        12.7         0.6         0.1         0.5        48.7         1.7         1.0         3.6         0.6         0.2         0.0         0.0         0.0         0.0
+sab           3057    2.5         1.7        32.5        15.7         0.5         0.1         1.2        29.7         2.0         1.1         6.6         0.6         0.2         0.1         0.1         0.1         0.1
+saib           573    3.8         1.2        14.7         7.3         0.7         0.0         0.2        62.3         1.2         1.0         5.2         1.6         0.3         0.0         0.0         0.2         0.0
+snb          18787    3.0         2.3        31.7         6.9         0.5         0.0         0.3        42.3         0.9         0.7         3.1         0.4         0.2         0.1         0.0         0.0         0.0
+stc_bank      7443    3.5         4.4         7.7        10.3         5.5         0.2         2.3        55.6         2.0         0.4         4.3         1.1         0.5         1.0         0.1         0.0         0.7
+tabby        22588    4.4         0.8         5.8         1.9         3.9         2.6         0.6        76.3         1.2         0.1         1.4         0.8         6.6         0.1         0.1         1.2         0.6
+tamara       15724    4.5         1.4         1.3         1.5         4.3         1.9         0.8        78.9         0.9         0.0         1.7         1.1         8.7         0.1         0.1         1.3         0.8
+tiqmo          996    2.1        10.2        21.0        10.6        12.0         0.3         1.4        16.7         6.1         0.1         3.9         0.2         0.6         9.7         0.4         0.2         2.3
+urpay         6677    2.4        17.6        21.3        13.6         8.5         0.1         2.6        22.4         3.1         0.3         4.4         0.5         0.3         1.9         0.4         0.2         2.1
+vision_bank    436    4.4         1.4         1.4         4.6         1.1         0.0         0.5        77.1         1.1         0.7         2.1         2.1         0.7         4.8         0.0         0.2         0.0
+
+== app x class cells with share > 50% (excluding none/no_problem/satisfied/frustrated) ==
+(none if blank)
+
+== monthly spikes (share > 3x the class median over months with n>=300) ==
+app_crash_slow_bug: median 11.84% | spikes {'2022-10': 50.45, '2022-11': 42.4} | n {'2022-10': 5360, '2022-11': 2705}
+fees_charges_refund: median 2.81% | spikes {'2022-07': 8.81} | n {'2022-07': 590}
+customer_service_unresolved: median 0.68% | spikes {'2025-08': 2.31, '2025-09': 2.47, '2025-12': 2.11, '2026-03': 2.27, '2026-04': 2.03, '2026-07': 2.7, '2026-12': 2.41} | n {'2025-08': 3121, '2025-09': 3644, '2025-12': 5443, '2026-03': 2382, '2026-04': 2165, '2026-07': 2557, '2026-12': 2899}
+considering_switch: median 0.34% | spikes {'2023-09': 1.52, '2023-10': 1.29} | n {'2023-09': 1848, '2023-10': 1550}
+instant_finance_bnpl: median 1.92% | spikes {'2021-10': 8.5, '2021-11': 11.84, '2021-12': 8.24, '2022-01': 8.49, '2022-02': 7.2, '2022-03': 7.2, '2022-04': 7.18, '2022-05': 8.32, '2022-06': 8.91, '2022-07': 9.49, '2022-08': 7.15, '2022-09': 8.42, '2022-12': 5.91, '2023-01': 7.0} | n {'2021-10': 341, '2021-11': 321, '2021-12': 376, '2022-01': 365, '2022-02': 486, '2022-03': 583, '2022-04': 738, '2022-05': 529, '2022-06': 550, '2022-07': 590, '2022-08': 671, '2022-09': 689, '2022-12': 1558, '2023-01': 957}
+cheaper_fx_international_transfer: median 0.62% | spikes {'2025-08': 4.36, '2025-09': 8.84, '2026-11': 2.46, '2026-12': 2.14} | n {'2025-08': 3121, '2025-09': 3644, '2026-11': 3421, '2026-12': 2899}
+mentions_sama_or_formal_complaint: median 0.10% | spikes {'2022-02': 0.41, '2025-04': 0.33, '2026-03': 0.38} | n {'2022-02': 486, '2025-04': 2428, '2026-03': 2382}
+sharia_compliance_concern: median 0.28% | spikes {'2021-10': 2.35, '2021-11': 1.87, '2021-12': 2.13, '2022-01': 2.74, '2022-02': 1.44, '2022-04': 2.03, '2022-05': 1.89, '2022-06': 1.82, '2022-08': 1.19, '2022-09': 1.16, '2022-12': 1.54, '2023-01': 0.94, '2023-02': 1.08, '2023-08': 1.02, '2023-10': 1.23, '2023-11': 1.82} | n {'2021-10': 341, '2021-11': 321, '2021-12': 376, '2022-01': 365, '2022-02': 486, '2022-04': 738, '2022-05': 529, '2022-06': 550, '2022-08': 671, '2022-09': 689, '2022-12': 1558, '2023-01': 957, '2023-02': 1017, '2023-08': 880, '2023-10': 1550, '2023-11': 2368}
+hidden_or_unclear_fees: median 0.41% | spikes {'2021-11': 1.25, '2022-07': 3.39, '2023-08': 1.36} | n {'2021-11': 321, '2022-07': 590, '2023-08': 880}
+months with n>=300: 63 2021-10 2026-12
+
+== app x month cells (n>=100) with share > 5x the app's own median, mart classes ==
+transfer_payment_card_fail 6 [{'app_key': 'snb', 'month': '2026-03', 'n': 116, 'share': 0.147, 'app_med': 0.029}, {'app_key': 'albilad', 'month': '2026-02', 'n': 123, 'share': 0.106, 'app_med': 0.017}, {'app_key': 'tamara', 'month': '2026-06', 'n': 135, 'share': 0.104, 'app_med': 0.009}, {'app_key': 'tamara', 'month': '2026-03', 'n': 135, 'share': 0.089, 'app_med': 0.009}, {'app_key': 'tamara', 'month': '2026-02', 'n': 178, 'share': 0.079, 'app_med': 0.009}, {'app_key': 'anb', 'month': '2024-07', 'n': 116, 'share': 0.034, 'app_med': 0.0}]
+active_quit 5 [{'app_key': 'tamara', 'month': '2026-10', 'n': 104, 'share': 0.077, 'app_med': 0.007}, {'app_key': 'riyad', 'month': '2026-09', 'n': 131, 'share': 0.061, 'app_med': 0.011}, {'app_key': 'tabby', 'month': '2023-11', 'n': 304, 'share': 0.056, 'app_med': 0.01}, {'app_key': 'tamara', 'month': '2026-06', 'n': 135, 'share': 0.052, 'app_med': 0.007}, {'app_key': 'bsf', 'month': '2024-12', 'n': 138, 'share': 0.036, 'app_med': 0.007}]
+praises_or_moving_to_competitor 1 [{'app_key': 'tamara', 'month': '2026-10', 'n': 104, 'share': 0.106, 'app_med': 0.016}]
+mentions_sama_or_formal_complaint 1 [{'app_key': 'urpay', 'month': '2025-12', 'n': 104, 'share': 0.029, 'app_med': 0.0}]
+
+== template concentration (train_pool argmax rows) ==
+transfer_payment_card_fail: n=6260 | unique keys 6259 | top-1 key share 0.000 (n=2, 16 chars) | top-5 share 0.001 | median chars 101
+app_crash_slow_bug: n=22870 | unique keys 22091 | top-1 key share 0.009 (n=211, 15 chars) | top-5 share 0.012 | median chars 53
+login_otp_nafath_lock: n=10094 | unique keys 10072 | top-1 key share 0.000 (n=5, 21 chars) | top-5 share 0.002 | median chars 87
+fees_charges_refund: n=3682 | unique keys 3676 | top-1 key share 0.001 (n=3, 19 chars) | top-5 share 0.003 | median chars 85
+credit_decision_limit: n=965 | unique keys 962 | top-1 key share 0.002 (n=2, 136 chars) | top-5 share 0.008 | median chars 111
+customer_service_unresolved: n=1556 | unique keys 1523 | top-1 key share 0.005 (n=8, 15 chars) | top-5 share 0.021 | median chars 83
+no_problem: n=75635 | unique keys 58169 | top-1 key share 0.028 (n=2081, 9 chars) | top-5 share 0.051 | median chars 25
+active_quit: n=1914 | unique keys 1914 | top-1 key share 0.001 (n=1, 359 chars) | top-5 share 0.003 | median chars 142
+considering_switch: n=606 | unique keys 606 | top-1 key share 0.002 (n=1, 101 chars) | top-5 share 0.008 | median chars 148
+praises_or_moving_to_competitor: n=3690 | unique keys 3686 | top-1 key share 0.001 (n=3, 335 chars) | top-5 share 0.002 | median chars 136
+prefers_this_over_competitor: n=1003 | unique keys 979 | top-1 key share 0.012 (n=12, 12 chars) | top-5 share 0.027 | median chars 59
+instant_finance_bnpl: n=3138 | unique keys 3128 | top-1 key share 0.001 (n=2, 16 chars) | top-5 share 0.003 | median chars 60
+cheaper_fx_international_transfer: n=1458 | unique keys 1442 | top-1 key share 0.003 (n=5, 19 chars) | top-5 share 0.010 | median chars 65
+mentions_sama_or_formal_complaint: n=143 | unique keys 143 | top-1 key share 0.007 (n=1, 368 chars) | top-5 share 0.035 | median chars 212
+sharia_compliance_concern: n=529 | unique keys 524 | top-1 key share 0.004 (n=2, 104 chars) | top-5 share 0.019 | median chars 91
+hidden_or_unclear_fees: n=613 | unique keys 613 | top-1 key share 0.002 (n=1, 263 chars) | top-5 share 0.008 | median chars 157
+
+key x app x rating groups with >1 predicted class (should be ~0: same input -> same output): {'friction': 6, 'churn_intent': 0, 'competitor': 0, 'unmet_need': 0, 'escalation': 0, 'sharia_fee_transparency': 0} of 125105 groups
+
+== eval splits (val+test_silver, n=850): silver count vs argmax count vs sum of p ==
+                            class       split  silver_n  argmax_n  sum_p  tp
+       transfer_payment_card_fail         val        28        35   32.4  20
+       transfer_payment_card_fail test_silver        18        16   15.8  13
+               app_crash_slow_bug         val       148       141  143.7 123
+               app_crash_slow_bug test_silver        71        64   66.5  55
+            login_otp_nafath_lock         val        77        81   80.7  63
+            login_otp_nafath_lock test_silver        33        37   35.2  26
+              fees_charges_refund         val        32        45   46.5  25
+              fees_charges_refund test_silver         9         7   12.0   6
+            credit_decision_limit         val        10        12   16.0   6
+            credit_decision_limit test_silver         6         7    7.4   5
+      customer_service_unresolved         val         9         4    9.1   4
+      customer_service_unresolved test_silver         7         6    6.4   5
+                       no_problem         val       138       147  145.3 136
+                       no_problem test_silver        57        66   63.6  56
+                      active_quit         val        20        22   27.3  16
+                      active_quit test_silver         8         8   10.3   7
+               considering_switch         val         3         3    9.8   0
+               considering_switch test_silver         1         1    4.1   0
+  praises_or_moving_to_competitor         val        30        34   37.5  24
+  praises_or_moving_to_competitor test_silver        18        14   16.5  13
+     prefers_this_over_competitor         val         5         4    5.9   3
+     prefers_this_over_competitor test_silver         0         2    2.5   0
+             instant_finance_bnpl         val        24        23   25.0  17
+             instant_finance_bnpl test_silver         7         5    6.3   4
+cheaper_fx_international_transfer         val        18        16   18.8  14
+cheaper_fx_international_transfer test_silver         7         7    8.2   6
+mentions_sama_or_formal_complaint         val         1         1    2.9   1
+mentions_sama_or_formal_complaint test_silver         0         0    0.8   0
+        sharia_compliance_concern         val         3         8   10.5   3
+        sharia_compliance_concern test_silver         2         2    2.9   2
+           hidden_or_unclear_fees         val        12        11   14.8   6
+           hidden_or_unclear_fees test_silver         1         1    2.7   0
+               frustrated_staying         val       387       370  354.2 359
+               frustrated_staying test_silver       163       154  149.9 151

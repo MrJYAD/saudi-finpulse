@@ -1,0 +1,23 @@
+target_id,role,freq,series_ids,splice_ratio,train_start
+national_monthly,primary,M,sama_bull_30c__total_points_of_sale_transactions_sales__value_sar_mn__m (2016-01..2026-10) + sama_pos_m__city_x_sector__total__total__val (2026-11 only),1.0,2016-01-01
+national_weekly,secondary,W,"sama_pos_w__W1__total__val + sama_pos_w__W2__total__val + sama_pos_w__W3__total__val (deduplicated, latest scheme canonical)",1.0,2020-08-02
+sector:Food & Beverages,secondary,M,sama_pos_m__hist_sector__beverage_food__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__food_beverages__val (2024-01..),1.0010609159166748,2016-01-01
+sector:Restaurants & Cafes,secondary,M,sama_pos_m__hist_sector__restaurants_caf_s__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__restaurants_caf_s__val (2024-01..),0.8621539213750967,2016-01-01
+sector:Apparel,secondary,M,sama_pos_m__hist_sector__clothing_footwear__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__apparel_clothing_accessories__val (2024-01..),1.0603983975536906,2016-01-01
+sector:Transportation,secondary,M,sama_pos_m__hist_sector__transportation__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__transportation__val (2024-01..),1.345708669338694,2016-01-01
+sector:Health,secondary,M,sama_pos_m__hist_sector__health__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__health__val (2024-01..),1.1764243180735448,2016-01-01
+sector:Furniture,secondary,M,sama_pos_m__hist_sector__furniture__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__furniture_home_supplies__val (2024-01..),1.5016405507144392,2016-01-01
+sector:Construction,secondary,M,sama_pos_m__hist_sector__construction_building_materials__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__construction_building_materials__val (2024-01..),1.236360002705149,2016-01-01
+sector:Jewelry,secondary,M,sama_pos_m__hist_sector__jewelry__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__jewelry__val (2024-01..),1.0672125277622087,2016-01-01
+sector:Recreation & Culture,secondary,M,sama_pos_m__hist_sector__recreation_culture__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__recreation_culture__val (2024-01..),1.2706878282266931,2016-01-01
+sector:Hotels,secondary,M,sama_pos_m__hist_sector__hotels__val x ratio (2016-01..2023-12) + sama_pos_m__city_x_sector__total__hotels__val (2024-01..),1.0019943374802676,2016-01-01
+city:Riyadh,secondary,M,sama_pos_m__hist_city__riyadh__val (2016-01..2023-12) + sama_pos_m__city_x_sector__riyadh__total__val (2024-01..),1.0,2016-01-01
+city:Jeddah,secondary,M,sama_pos_m__hist_city__jeddah__val (2016-01..2023-12) + sama_pos_m__city_x_sector__jeddah__total__val (2024-01..),1.0,2016-01-01
+city:Dammam,secondary,M,sama_pos_m__hist_city__dammam__val (2016-01..2023-12) + sama_pos_m__city_x_sector__dammam__total__val (2024-01..),1.0,2016-01-01
+city:Makkah,secondary,M,sama_pos_m__hist_city__makkah__val (2016-01..2023-12) + sama_pos_m__city_x_sector__makkah__total__val (2024-01..),1.0,2016-01-01
+city:Al-Madinah,secondary,M,sama_pos_m__hist_city__al_madinah__val (2016-01..2023-12) + sama_pos_m__city_x_sector__al_madinah__total__val (2024-01..),1.0,2016-01-01
+city:Buraidah,secondary,M,sama_pos_m__hist_city__buraidah__val (2016-01..2023-12) + sama_pos_m__city_x_sector__buraidah__total__val (2024-01..),1.0,2016-01-01
+city:Tabuk,secondary,M,sama_pos_m__hist_city__tabuk__val (2016-01..2023-12) + sama_pos_m__city_x_sector__tabuk__total__val (2024-01..),1.0,2016-01-01
+city:Hail,secondary,M,sama_pos_m__hist_city__hail__val (2016-01..2023-12) + sama_pos_m__city_x_sector__hail__total__val (2024-01..),1.0,2016-01-01
+city:Abha,secondary,M,sama_pos_m__hist_city__abha__val (2016-01..2023-12) + sama_pos_m__city_x_sector__abha__total__val (2024-01..),1.0,2016-01-01
+city:Jazan,secondary,M,sama_pos_m__hist_city__jazan__val (2016-01..2023-12) + sama_pos_m__city_x_sector__jazan__total__val (2024-01..),1.0,2016-01-01

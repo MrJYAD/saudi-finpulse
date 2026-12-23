@@ -1,0 +1,100 @@
+target_id,model,vs,subset,n_targets,mae_change_pct,ci_lo,ci_hi,dm_p,nw_lag
+city:Abha,sarimax|A4_+school|mask,snaive,all,12,18.480710420313805,1.2450325639320354,60.17387875368747,0.29771479305268267,2
+city:Abha,sarimax|A4_+school|mask,snaive,ramadan_eid,3,7.732851466521162,,,,1
+city:Abha,sarimax|A4_+school|mask,snaive,normal,9,22.458886287234847,1.2804641362947455,93.48227652666934,0.3775865582484289,2
+city:Abha,sarimax|A4_+school|mask,sarimax|A0_none|mask,all,12,14.796599213340333,-19.242649006190828,79.25801635915901,0.5991101049354687,2
+city:Abha,sarimax|A4_+school|mask,sarimax|A0_none|mask,ramadan_eid,3,59.96188405707863,,,,1
+city:Abha,sarimax|A4_+school|mask,sarimax|A0_none|mask,normal,9,5.130793636053377,-21.22630387707316,30.71923559973864,0.7869981471535169,2
+city:Al-Madinah,sarimax|A3_+payday|mask,snaive,all,12,-40.56931363892324,-64.35317444895401,3.121722347686595,0.10666742996854034,2
+city:Al-Madinah,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-46.04608253123176,,,,1
+city:Al-Madinah,sarimax|A3_+payday|mask,snaive,normal,9,-38.28066830769925,-58.69831808503629,-6.949801771839848,0.14145672009997262,2
+city:Al-Madinah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,11.237298568097165,-19.547493767262644,50.16553148736742,0.5939518663547884,2
+city:Al-Madinah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-23.64205790750272,,,,1
+city:Al-Madinah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,33.51683353025645,-11.051852554590946,120.13645115901714,0.35213396112586653,2
+city:Buraidah,sarimax|A3_+payday|mask,snaive,all,12,-61.10757966873279,-75.30301618964448,-42.172040981637736,0.00029158214931527957,2
+city:Buraidah,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-63.56582310269051,,,,1
+city:Buraidah,sarimax|A3_+payday|mask,snaive,normal,9,-60.35212499884952,-80.83621551847311,-35.67117838437587,0.005263168946145292,2
+city:Buraidah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,63.12747850907488,23.042223288597242,149.15571983799035,0.07458321566438691,2
+city:Buraidah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,41.13494279336602,,,,1
+city:Buraidah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,70.63653456394354,31.847190699752346,166.71874208144183,0.16614604746255446,2
+city:Dammam,sarimax|A3_+payday|mask,snaive,all,12,-47.156232548788644,-62.64228728054736,-28.25999047996519,0.0371870349232599,2
+city:Dammam,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-55.378774909368424,,,,1
+city:Dammam,sarimax|A3_+payday|mask,snaive,normal,9,-45.81774114756046,-63.51393352182464,-26.376203898260297,0.11718153195730016,2
+city:Dammam,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,-26.65001700957298,-55.59133894762119,34.1182427487606,0.42306307509128965,2
+city:Dammam,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-76.07076741098903,,,,1
+city:Dammam,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,1.433887150945612,-10.639292449017457,50.24795522783876,0.9248145274899364,2
+city:Hail,sarimax|A3_+payday|mask,snaive,all,12,-41.96772803312513,-51.1907301641672,-26.219043899480276,0.0010209942977836117,2
+city:Hail,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-54.41501689252484,,,,1
+city:Hail,sarimax|A3_+payday|mask,snaive,normal,9,-37.8173095634258,-51.39614982965652,-10.40541883025008,0.05248415352528751,2
+city:Hail,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,34.37182876619123,-0.34440319894210314,127.97454208392556,0.23508224512634687,2
+city:Hail,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,75.50299566268714,,,,1
+city:Hail,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,27.091160385235224,-0.8341774891401088,76.02477473462157,0.24670411044686463,2
+city:Jazan,sarimax|A3_+payday|mask,snaive,all,12,29.231554409407924,-6.873705941009112,106.08963868867085,0.33206904666794623,2
+city:Jazan,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,31.773676923924654,,,,1
+city:Jazan,sarimax|A3_+payday|mask,snaive,normal,9,28.52127788997112,-17.588420754556154,138.2789412611524,0.5152891530362885,2
+city:Jazan,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,3.1311448669886666,-20.86593791111471,32.882203504159875,0.8496675830866915,2
+city:Jazan,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-33.859073804735786,,,,1
+city:Jazan,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,22.806500579318055,-0.4747097229218511,54.04908092851208,0.14842671911977223,2
+city:Jeddah,sarimax|A3_+payday|mask,snaive,all,12,55.60822271593191,13.424948254528793,145.48715614788426,0.13988030366656679,2
+city:Jeddah,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,667.5849456218825,,,,1
+city:Jeddah,sarimax|A3_+payday|mask,snaive,normal,9,21.79912157448902,-6.22279445109426,45.79630938215662,0.34720658562685913,2
+city:Jeddah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,36.18975937343458,7.111090172774337,91.47668783374682,0.06638144544461475,2
+city:Jeddah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-30.56164816082665,,,,1
+city:Jeddah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,104.70104015081657,11.70108054357315,458.62822030782525,0.16336344789098733,2
+city:Makkah,sarimax|A3_+payday|mask,snaive,all,12,-40.34827909532929,-74.1736977443064,48.64638252781845,0.41346653800237587,2
+city:Makkah,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-79.08092120088257,,,,1
+city:Makkah,sarimax|A3_+payday|mask,snaive,normal,9,-7.112373477752509,-49.6467657259862,74.14912341246271,0.8875005761645984,2
+city:Makkah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,-45.61800864796082,-78.2003797019508,26.390546298119986,0.39257963634603604,2
+city:Makkah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-82.55840513593328,,,,1
+city:Makkah,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,-7.93802146976379,-37.30941997524773,42.786490398657875,0.7755147760313007,2
+city:Riyadh,sarimax|A0_none|mask,snaive,all,12,-7.691098291335052,-48.76120369937927,42.470238531483865,0.8038852635114835,2
+city:Riyadh,sarimax|A0_none|mask,snaive,ramadan_eid,3,300.0417312105136,,,,1
+city:Riyadh,sarimax|A0_none|mask,snaive,normal,9,-44.55476615581719,-67.1708272716226,-28.580343463963096,0.17144604054653137,2
+city:Tabuk,sarimax|A0_none|mask,snaive,all,12,29.281392450918766,9.842076483758744,71.92203685808757,0.028237923787474053,2
+city:Tabuk,sarimax|A0_none|mask,snaive,ramadan_eid,3,75.29342720181462,,,,1
+city:Tabuk,sarimax|A0_none|mask,snaive,normal,9,15.42080912605468,-5.422436151032317,53.61142735018829,0.36639008058799066,2
+national_monthly,sarimax|A3_+payday|mask,snaive,all,12,-44.93620959972651,-62.57527976707867,-21.342872069027795,0.028597747499617573,2
+national_monthly,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-10.319138499969416,,,,1
+national_monthly,sarimax|A3_+payday|mask,snaive,normal,9,-51.7265387801007,-66.3016914676578,-30.70435113740978,0.07052093628347018,2
+national_monthly,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,14.132903560759779,-12.72404902716543,88.41289878424598,0.4877428651891885,2
+national_monthly,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-2.1098935706565736,,,,1
+national_monthly,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,21.478251861908593,4.073334858404287,74.41509696071395,0.11478307746827031,2
+national_weekly,ridge|A4_+school|exclude,snaive,all,52,-54.30413572051531,-62.98794383413418,-41.574378373074516,0.001842695378442916,7
+national_weekly,ridge|A4_+school|exclude,snaive,ramadan_eid,7,-60.50075402803018,-71.53442539018346,-49.23284556276071,0.04240135620927842,2
+national_weekly,ridge|A4_+school|exclude,snaive,normal,45,-51.985403152444334,-65.9789564732086,-38.21547177915032,0.0004875889915484421,7
+national_weekly,ridge|A4_+school|exclude,ridge|A0_none|exclude,all,52,-32.362659820069574,-45.567821943201054,-13.023505778244159,0.02395600595419007,7
+national_weekly,ridge|A4_+school|exclude,ridge|A0_none|exclude,ramadan_eid,7,-44.30815677158553,-58.22211498733174,-10.074346980593363,0.18577462508421722,2
+national_weekly,ridge|A4_+school|exclude,ridge|A0_none|exclude,normal,45,-27.581024613267335,-47.74959511193251,-3.055534530867128,0.05410676353844484,7
+sector:Apparel,sarimax|A4_+school|mask,snaive,all,12,-39.377891473858185,-64.71713340052986,-17.234181230811686,0.1006364049221808,2
+sector:Apparel,sarimax|A4_+school|mask,snaive,ramadan_eid,3,-22.331330262073003,,,,1
+sector:Apparel,sarimax|A4_+school|mask,snaive,normal,9,-48.84390720242189,-78.36943774111617,-10.74018463940587,0.21837255661430618,2
+sector:Apparel,sarimax|A4_+school|mask,sarimax|A0_none|mask,all,12,-20.181687928163093,-50.749295641972104,8.361977489505637,0.4055234079951747,2
+sector:Apparel,sarimax|A4_+school|mask,sarimax|A0_none|mask,ramadan_eid,3,-2.5680692828619067,,,,1
+sector:Apparel,sarimax|A4_+school|mask,sarimax|A0_none|mask,normal,9,-30.73819041560515,-67.76165664648076,23.749633030045892,0.49041299710594055,2
+sector:Food & Beverages,sarimax|A0_none|mask,snaive,all,12,-74.57026709809888,-87.30483162831518,-57.46826776119358,0.00015410712312783576,2
+sector:Food & Beverages,sarimax|A0_none|mask,snaive,ramadan_eid,3,-61.95327807658606,,,,1
+sector:Food & Beverages,sarimax|A0_none|mask,snaive,normal,9,-78.1585159985269,-90.5383222393917,-61.49989743656381,0.0008128823057396821,2
+sector:Furniture,sarimax|A0_none|mask,snaive,all,12,29.11027770976169,-22.845264623815392,126.9762097391053,0.5056706656605072,2
+sector:Furniture,sarimax|A0_none|mask,snaive,ramadan_eid,3,-1.4276008099050719,,,,1
+sector:Furniture,sarimax|A0_none|mask,snaive,normal,9,36.73229368069026,-29.54854868849236,169.82998939174888,0.5405397255715859,2
+sector:Health,sarimax|A0_none|mask,snaive,all,12,-4.519442785509531,-48.038670086579835,113.72469641685976,0.9139066223490265,2
+sector:Health,sarimax|A0_none|mask,snaive,ramadan_eid,3,-57.125069779193026,,,,1
+sector:Health,sarimax|A0_none|mask,snaive,normal,9,41.37308475937604,-8.712148178815088,227.24020011283937,0.4737091710842245,2
+sector:Hotels,ridge|A0_none|mask,snaive,all,12,36.98402872722977,-28.11617629350035,176.81575486412683,0.37669927029347994,2
+sector:Hotels,ridge|A0_none|mask,snaive,ramadan_eid,3,234.07788640538604,,,,1
+sector:Hotels,ridge|A0_none|mask,snaive,normal,9,7.915480279149367,-46.91764035583723,33.23703826608357,0.8165820491219377,2
+sector:Jewelry,sarimax|A3_+payday|mask,snaive,all,12,-42.95973179301191,-67.09317486354482,-0.6786690664161932,0.09085439590646602,2
+sector:Jewelry,sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-75.42729840742054,,,,1
+sector:Jewelry,sarimax|A3_+payday|mask,snaive,normal,9,-27.601080278204748,-45.89270511201604,37.27191283885902,0.2825121198573537,2
+sector:Jewelry,sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,-5.051969069354412,-30.021387530510502,31.078640018677063,0.7385341759825976,2
+sector:Jewelry,sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-30.888203830988104,,,,1
+sector:Jewelry,sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,1.0107701962364546,-17.56817661035839,33.71639546847926,0.9431099868430993,2
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,snaive,all,12,-58.890985422225754,-74.91380337842276,-39.00062663184537,0.012484599203958828,2
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,snaive,ramadan_eid,3,-70.49625546131064,,,,1
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,snaive,normal,9,-50.894954340832754,-59.05564457225464,-33.57418116826214,0.00940075307897524,2
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,sarimax|A0_none|mask,all,12,-37.37648928816313,-70.48558121896949,52.629721870196654,0.4109711819210438,2
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,sarimax|A0_none|mask,ramadan_eid,3,-68.77844613365274,,,,1
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,sarimax|A0_none|mask,normal,9,7.2987882546683425,-32.138460531116486,83.97256802022217,0.8521940768164339,2
+sector:Transportation,sarimax|A0_none|mask,snaive,all,12,-5.583267199403064,-22.80585316734719,4.504027176844616,0.5669796662841031,2
+sector:Transportation,sarimax|A0_none|mask,snaive,ramadan_eid,3,-0.9384280265608114,,,,1
+sector:Transportation,sarimax|A0_none|mask,snaive,normal,9,-7.759132251132339,-32.333368912045955,3.366902602575106,0.5939718845355323,2

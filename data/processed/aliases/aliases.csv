@@ -1,0 +1,484 @@
+﻿app_key,alias,lang,kind,ambiguous,safer_pattern,match_policy
+snb,الاهلي,ar,colloquial,true,البنك الأهلي السعودي|بنك الاهلي|تطبيق الاهلي|snb  (الأهلي وحده يشمل نادي الأهلي),needs_context
+snb,الأهلي,ar,colloquial,true,البنك الأهلي السعودي|بنك الأهلي|تطبيق الأهلي|snb,needs_context
+riyad,الرياض,ar,colloquial,true,بنك الرياض|تطبيق بنك الرياض|riyad bank,needs_context
+sab,الأول,ar,colloquial,true,البنك السعودي الأول|السعودي الأول|ساب الأول|الأول ساب,needs_context
+sab,الاول,ar,colloquial,true,البنك السعودي الاول|السعودي الاول|ساب الاول|الاول ساب,needs_context
+sab,ساب,ar,colloquial,true,تطبيق ساب|بنك ساب|SAB  (ساب قد تأتي كفعل/كلمة عامة: 'ساب' = ترك),needs_context
+bsf,الفرنسي,ar,colloquial,true,البنك السعودي الفرنسي|بنك الفرنسي|BSF  (الفرنسي وحده = جنسية/لغة),needs_context
+bsf,فرنسي,ar,colloquial,true,البنك السعودي الفرنسي|بنك فرنسي|BSF,needs_context
+stc_bank,اس تي سي,ar,colloquial,true,stc pay|اس تي سي باي|stc bank  (STC وحدها قد تعني شركة الاتصالات),needs_context
+stc_bank,إس تي سي,ar,colloquial,true,stc pay|إس تي سي باي|stc bank,needs_context
+stc_bank,ستك,ar,colloquial,true,stc pay|ستك باي,needs_context
+stc_bank,stc,ar,colloquial,true,stc pay|stc bank (stc وحدها = شركة الاتصالات stc),needs_context
+tabby,تبي,ar,colloquial,true,تطبيق تبي|تابي  (تبي = 'تريد' بالعامية السعودية! تجنبها تماماً),never_auto
+tamara,تمرا,ar,colloquial,true,تطبيق تمارا|تمارا (تمرا قد تعني 'تمر'),needs_context
+tamara,تمارة,ar,colloquial,true,تطبيق تمارا|تمارا (تمارة = اسم مدينة مغربية),needs_context
+barq,برق,ar,colloquial,true,تطبيق برق|برق باي|محفظة برق  (برق = lightning/برقية),needs_context
+barq,برك,ar,colloquial,true,تطبيق برق|برق باي,needs_context
+anb,العربي,ar,colloquial,true,البنك العربي الوطني|بنك العربي الوطني|ANB  (العربي وحده = لغة/جنسية),needs_context
+anb,البنك العربي,ar,colloquial,true,البنك العربي الوطني|ANB  (قد يشير لبنك آخر أو للأردن 'Arab Bank'),needs_context
+anb,بنك العربي,ar,colloquial,true,البنك العربي الوطني|ANB,needs_context
+anb,arab bank,ar,colloquial,true,arab national bank|ANB (قد يعني Arab Bank الأردني),needs_context
+albilad,البلاد,ar,colloquial,true,بنك البلاد|تطبيق بنك البلاد|albilad bank (البلاد = البلد/الوطن/جريدة),needs_context
+albilad,البلد,ar,colloquial,true,بنك البلاد (البلد = country),needs_context
+albilad,بلاد,ar,colloquial,true,بنك البلاد (بلاد = countries),needs_context
+aljazira,الجزيرة,ar,colloquial,true,بنك الجزيرة|تطبيق بنك الجزيرة|aljazira bank  (الجزيرة = قناة الجزيرة/جزيرة),needs_context
+aljazira,الجزيره,ar,colloquial,true,بنك الجزيرة|تطبيق بنك الجزيرة,needs_context
+aljazira,aljazeera,ar,colloquial,true,aljazira bank (aljazeera = قناة),needs_context
+aljazira,al jazeera bank,ar,colloquial,true,aljazira bank,needs_context
+saib,الاستثمار,ar,colloquial,true,البنك السعودي للاستثمار|سايب|saib  (الاستثمار = investment عامة),needs_context
+saib,الإستثمار,ar,colloquial,true,البنك السعودي للاستثمار|سايب|saib,needs_context
+saib,بنك الاستثمار,ar,colloquial,true,البنك السعودي للاستثمار|سايب|saib  (اسم عام),needs_context
+saib,سائب,ar,colloquial,true,سايب (سائب = اسم/صفة),needs_context
+saib,sayeb,ar,colloquial,true,saib (قد تعني اسم شخص),needs_context
+vision_bank,فيجن,ar,colloquial,true,بنك فيجن|تطبيق فيجن|vision bank  (فيجن قد تكون شركة أخرى),needs_context
+vision_bank,vision,ar,colloquial,true,vision bank|بنك فيجن (vision كلمة إنجليزية عامة),needs_context
+vision_bank,فيشن,ar,colloquial,true,بنك فيجن|vision bank (fashion/vision),needs_context
+vision_bank,فيزن,ar,colloquial,true,بنك فيجن|vision bank,needs_context
+sab,البنك الأول,ar,colloquial,true,البنك السعودي الأول|السعودي الأول,never_auto
+sab,البنك الاول,ar,colloquial,true,البنك السعودي الاول|السعودي الاول,never_auto
+sab,بنك الأول,ar,colloquial,true,البنك السعودي الأول|السعودي الأول,never_auto
+sab,بنك الاول,ar,colloquial,true,البنك السعودي الاول|السعودي الاول,never_auto
+sab,الأول بنك,ar,colloquial,true,السعودي الأول|ساب الأول,never_auto
+sab,الاول بنك,ar,colloquial,true,السعودي الاول|ساب الاول,never_auto
+sab,تطبيق الأول,ar,colloquial,true,تطبيق ساب|السعودي الأول,never_auto
+sab,تطبيق الاول,ar,colloquial,true,تطبيق ساب|السعودي الاول,never_auto
+sab,الاوّل,ar,colloquial,true,ساب الاول|الاول ساب,never_auto
+saib,سايب,ar,colloquial,true,بنك سايب|تطبيق سايب|سايب بنك|سايب موبايل|سايب بانك|البنك السعودي للاستثمار  (سايب = مهمل/متروك بالعامية، وبداية «سايبر»),needs_context
+barq,بارق,ar,colloquial,true,تطبيق بارق|تطبيق برق  (بارق = اسم/مدينة، ويطابق «بارقام»),needs_context
+barq,برق.,ar,colloquial,true,تطبيق برق|برق باي,never_auto
+barq,برق ي,ar,colloquial,true,تطبيق برق|برق باي,never_auto
+barq,تحويل برق,ar,colloquial,true,تطبيق برق|برق باي|محفظة برق  (تحويل برق = تحويل سريع),needs_context
+stc_bank,تطبيق stc,ar,colloquial,true,stc pay|stc bank|اس تي سي باي|اس تي سي بنك  (قد يعني تطبيق شركة الاتصالات),needs_context
+stc_bank,تطبيق اس تي سي,ar,colloquial,true,stc pay|stc bank|اس تي سي باي|اس تي سي بنك,needs_context
+stc_bank,ستي سي,ar,colloquial,true,ستي سي باي|stc pay|stc bank  (قد تعني شركة الاتصالات),needs_context
+anb,تطبيق العربي,ar,colloquial,true,تطبيق العربي الوطني|البنك العربي الوطني|ANB,needs_context
+anb,al arabi,en,english,true,arab national bank|alarabi alwatani|ANB,needs_context
+vision_bank,vision app,en,english,true,vision bank|بنك فيجن,needs_context
+alinma,الإنمى,ar,colloquial,true,مصرف الانماء|بنك الانماء  (انمى = انمي/anime),never_auto
+alinma,الانمى,ar,colloquial,true,مصرف الانماء|بنك الانماء,never_auto
+alinma,انمى,ar,colloquial,true,مصرف الانماء|بنك الانماء,never_auto
+al_rajhi,مصرف الراجحي,ar,official,false,,safe
+al_rajhi,بنك الراجحي,ar,official,false,,safe
+al_rajhi,Al Rajhi Bank,en,official,false,,safe
+al_rajhi,Alrajhi Bank,en,official,false,,safe
+al_rajhi,الراجحي,ar,colloquial,false,,safe
+al_rajhi,راجحي,ar,colloquial,false,,safe
+al_rajhi,الراجحى,ar,colloquial,false,,safe
+al_rajhi,تطبيق الراجحي,ar,colloquial,false,,safe
+al_rajhi,الراجحي موبايل,ar,colloquial,false,,safe
+al_rajhi,الرجحي,ar,misspelling,false,,safe
+al_rajhi,الراجحى بنك,ar,misspelling,false,,safe
+al_rajhi,الراجحي بنك,ar,misspelling,false,,safe
+al_rajhi,alrajhi,en,english,false,,safe
+al_rajhi,al rajhi,en,english,false,,safe
+al_rajhi,rajhi,en,english,false,,safe
+al_rajhi,al-rajhi,en,english,false,,safe
+al_rajhi,alrajhy,en,arabizi,false,,safe
+al_rajhi,rajhy,en,arabizi,false,,safe
+al_rajhi,al rajhy,en,arabizi,false,,safe
+snb,البنك الأهلي السعودي,ar,official,false,,safe
+snb,سامبا المالية,ar,official,false,,safe
+snb,البنك الاهلي السعودي,ar,official,false,,safe
+snb,Saudi National Bank,en,official,false,,safe
+snb,SNB,en,official,false,,safe
+snb,الأهلي السعودي,ar,colloquial,false,,safe
+snb,الاهلي السعودي,ar,colloquial,false,,safe
+snb,بنك الأهلي,ar,colloquial,false,,safe
+snb,بنك الاهلي,ar,colloquial,false,,safe
+snb,الاهلي الان,ar,colloquial,false,,safe
+snb,الأهلي نت,ar,colloquial,false,,safe
+snb,سامبا,ar,colloquial,false,,safe
+snb,الأهلي كابيتال,ar,colloquial,false,,safe
+snb,تطبيق الاهلي,ar,colloquial,false,,safe
+snb,تطبيق الأهلي,ar,colloquial,false,,safe
+snb,الاهلي التجاري,ar,colloquial,false,,safe
+snb,الأهلي التجاري,ar,colloquial,false,,safe
+snb,NCB,ar,colloquial,false,,safe
+snb,الاهلى,ar,misspelling,false,,safe
+snb,الأهلى,ar,misspelling,false,,safe
+snb,الاهلى السعودي,ar,misspelling,false,,safe
+snb,الاهلي سعودي,ar,misspelling,false,,safe
+snb,alahli,en,english,false,,safe
+snb,al ahli,en,english,false,,safe
+snb,alahli bank,en,english,false,,safe
+snb,alahly,en,arabizi,false,,safe
+snb,al ahly,en,arabizi,false,,safe
+snb,alahli snb,en,arabizi,false,,safe
+snb,snb alahli,en,arabizi,false,,safe
+snb,اس ان بي,en,arabizi,false,,safe
+snb,إس إن بي,en,arabizi,false,,safe
+snb,اسنب,en,arabizi,false,,safe
+riyad,بنك الرياض,ar,official,false,,safe
+riyad,Riyad Bank,en,official,false,,safe
+riyad,الرياض بنك,ar,colloquial,false,,safe
+riyad,تطبيق بنك الرياض,ar,colloquial,false,,safe
+riyad,رياض بنك,ar,colloquial,false,,safe
+riyad,تطبيق الرياض,ar,colloquial,false,,safe
+riyad,بنك رياض,ar,misspelling,false,,safe
+riyad,بنك الريّاض,ar,misspelling,false,,safe
+riyad,بنك الرياظ,ar,misspelling,false,,safe
+riyad,riyadbank,en,english,false,,safe
+riyad,riyad bank app,en,english,false,,safe
+riyad,riyadh bank,en,english,false,,safe
+riyad,riyadh bnk,en,arabizi,false,,safe
+riyad,bank alriyad,en,arabizi,false,,safe
+riyad,bank al riyad,en,arabizi,false,,safe
+riyad,riyad bnk,en,arabizi,false,,safe
+alinma,مصرف الإنماء,ar,official,false,,safe
+alinma,مصرف الانماء,ar,official,false,,safe
+alinma,بنك الإنماء,ar,official,false,,safe
+alinma,Alinma Bank,en,official,false,,safe
+alinma,الإنماء,ar,colloquial,false,,safe
+alinma,الانماء,ar,colloquial,false,,safe
+alinma,انماء,ar,colloquial,false,,safe
+alinma,إنماء,ar,colloquial,false,,safe
+alinma,الانماء بنك,ar,colloquial,false,,safe
+alinma,تطبيق الانماء,ar,colloquial,false,,safe
+alinma,تطبيق الإنماء,ar,colloquial,false,,safe
+alinma,الانماء باي,ar,colloquial,false,,safe
+alinma,إنماء باي,ar,colloquial,false,,safe
+alinma,الانمآء,ar,misspelling,false,,safe
+alinma,الانماا,ar,misspelling,false,,safe
+alinma,alinma,en,english,false,,safe
+alinma,al inma,en,english,false,,safe
+alinma,inma,en,english,false,,safe
+alinma,alinma pay,en,english,false,,safe
+alinma,alenma,en,arabizi,false,,safe
+alinma,alenmaa,en,arabizi,false,,safe
+alinma,al enma,en,arabizi,false,,safe
+alinma,alinmaa,en,arabizi,false,,safe
+alinma,alinma bnk,en,arabizi,false,,safe
+sab,البنك السعودي البريطاني,ar,official,false,,safe
+sab,البنك السعودي الأول,ar,official,false,,safe
+sab,Saudi British Bank,en,official,false,,safe
+sab,SABB,en,official,false,,safe
+sab,SAB,en,official,false,,safe
+sab,Alawwal Bank,en,official,false,,safe
+sab,Saudi Awwal Bank,en,official,false,,safe
+sab,ساب بنك,ar,colloquial,false,,safe
+sab,بنك ساب,ar,colloquial,false,,safe
+sab,تطبيق ساب,ar,colloquial,false,,safe
+sab,ساب موبايل,ar,colloquial,false,,safe
+sab,الاول ساب,ar,colloquial,false,,safe
+sab,ساب الاول,ar,colloquial,false,,safe
+sab,ساب (SAB),ar,colloquial,false,,safe
+sab,ساپ,ar,misspelling,false,,safe
+sab,سآب,ar,misspelling,false,,safe
+sab,sab bank,en,english,false,,safe
+sab,alawwal,en,english,false,,safe
+sab,al awwal,en,english,false,,safe
+sab,saudi awwal,en,english,false,,safe
+sab,sab bnk,en,arabizi,false,,safe
+sab,saab,en,arabizi,false,,safe
+sab,alawal,en,arabizi,false,,safe
+sab,al awal,en,arabizi,false,,safe
+sab,sabb bank,en,arabizi,false,,safe
+bsf,البنك السعودي الفرنسي,ar,official,false,,safe
+bsf,بنك السعودي الفرنسي,ar,official,false,,safe
+bsf,Banque Saudi Fransi,en,official,false,,safe
+bsf,BSF,en,official,false,,safe
+bsf,Saudi Fransi Bank,en,official,false,,safe
+bsf,بنك الفرنسي,ar,colloquial,false,,safe
+bsf,السعودي الفرنسي,ar,colloquial,false,,safe
+bsf,الفرنسي بنك,ar,colloquial,false,,safe
+bsf,تطبيق الفرنسي,ar,colloquial,false,,safe
+bsf,البنك الفرنسي,ar,colloquial,false,,safe
+bsf,الفرنسى,ar,colloquial,false,,safe
+bsf,بنك فرنسي,ar,colloquial,false,,safe
+bsf,السعودي الفرنسى,ar,misspelling,false,,safe
+bsf,الفرنسي السعودي,ar,misspelling,false,,safe
+bsf,الفرنسيي,ar,misspelling,false,,safe
+bsf,بنك الفرنسى,ar,misspelling,false,,safe
+bsf,saudi fransi,en,english,false,,safe
+bsf,bsf bank,en,english,false,,safe
+bsf,fransi,en,english,false,,safe
+bsf,fransi bank,en,arabizi,false,,safe
+bsf,alfransi,en,arabizi,false,,safe
+bsf,al fransi,en,arabizi,false,,safe
+bsf,alfransy,en,arabizi,false,,safe
+bsf,fransy,en,arabizi,false,,safe
+bsf,bsf app,en,arabizi,false,,safe
+stc_bank,بنك إس تي سي,ar,official,false,,safe
+stc_bank,اس تي سي بنك,ar,official,false,,safe
+stc_bank,إس تي سي بنك,ar,official,false,,safe
+stc_bank,stc bank,ar,official,false,,safe
+stc_bank,stc pay,en,official,false,,safe
+stc_bank,اس تي سي باي,ar,colloquial,false,,safe
+stc_bank,إس تي سي باي,ar,colloquial,false,,safe
+stc_bank,ستك باي,ar,colloquial,false,,safe
+stc_bank,ستي سي باي,ar,colloquial,false,,safe
+stc_bank,ستك بنك,ar,colloquial,false,,safe
+stc_bank,ستسي باي,ar,colloquial,false,,safe
+stc_bank,اس تي سي بي,ar,colloquial,false,,safe
+stc_bank,stc بنك,ar,colloquial,false,,safe
+stc_bank,ستيسي باي,ar,misspelling,false,,safe
+stc_bank,ستسي,ar,misspelling,false,,safe
+stc_bank,استي سي باي,ar,misspelling,false,,safe
+stc_bank,اس تى سى باى,ar,misspelling,false,,safe
+stc_bank,ستك بي,ar,misspelling,false,,safe
+stc_bank,stcpay,ar,misspelling,false,,safe
+stc_bank,stc-pay,ar,misspelling,false,,safe
+stc_bank,stc pay app,en,arabizi,false,,safe
+stc_bank,stc bnk,en,arabizi,false,,safe
+stc_bank,sitc pay,en,arabizi,false,,safe
+stc_bank,stcbank,en,arabizi,false,,safe
+stc_bank,stc paay,en,arabizi,false,,safe
+stc_bank,setc pay,en,arabizi,false,,safe
+urpay,يورباي,ar,official,false,,safe
+urpay,يور باي,ar,official,false,,safe
+urpay,UrPay,en,official,false,,safe
+urpay,Ur Pay,en,official,false,,safe
+urpay,اور باي,ar,colloquial,false,,safe
+urpay,أور باي,ar,colloquial,false,,safe
+urpay,يو ار باي,ar,colloquial,false,,safe
+urpay,يو آر باي,ar,colloquial,false,,safe
+urpay,تطبيق يورباي,ar,colloquial,false,,safe
+urpay,يورباى,ar,colloquial,false,,safe
+urpay,يوربي,ar,misspelling,false,,safe
+urpay,يورپاي,ar,misspelling,false,,safe
+urpay,يور بي,ar,misspelling,false,,safe
+urpay,اورباي,ar,misspelling,false,,safe
+urpay,يورباي كاش,ar,misspelling,false,,safe
+urpay,u r pay,en,english,false,,safe
+urpay,urpay app,en,english,false,,safe
+urpay,yourpay,en,arabizi,false,,safe
+urpay,your pay,en,arabizi,false,,safe
+urpay,ur-pay,en,arabizi,false,,safe
+urpay,urpai,en,arabizi,false,,safe
+urpay,urbay,en,arabizi,false,,safe
+urpay,yoorpay,en,arabizi,false,,safe
+d360,دي ٣٦٠,ar,official,false,,safe
+d360,بنك دي 360,ar,official,false,,safe
+d360,d360 bank,ar,official,false,,safe
+d360,D360,en,official,false,,safe
+d360,دي 360,ar,colloquial,false,,safe
+d360,دي٣٦٠,ar,colloquial,false,,safe
+d360,دي ثلاثمية وستين,ar,colloquial,false,,safe
+d360,دي360,ar,colloquial,false,,safe
+d360,بنك d360,ar,colloquial,false,,safe
+d360,تطبيق دي 360,ar,colloquial,false,,safe
+d360,دي ثري سيكستي,ar,colloquial,false,,safe
+d360,بنك دي ٣٦٠,ar,colloquial,false,,safe
+d360,دي 306,ar,misspelling,false,,safe
+d360,دى 360,ar,misspelling,false,,safe
+d360,دي ثلثمية وستين,ar,misspelling,false,,safe
+d360,d 360,ar,misspelling,false,,safe
+d360,d-360,ar,misspelling,false,,safe
+d360,d360 app,en,english,false,,safe
+d360,dee 360,en,arabizi,false,,safe
+d360,d three sixty,en,arabizi,false,,safe
+d360,dthreesixty,en,arabizi,false,,safe
+d360,d360bank,en,arabizi,false,,safe
+d360,d36o,en,arabizi,false,,safe
+d360,d three 60,en,arabizi,false,,safe
+tabby,تابي,ar,official,false,,safe
+tabby,Tabby,en,official,false,,safe
+tabby,تابى,ar,colloquial,false,,safe
+tabby,تطبيق تابي,ar,colloquial,false,,safe
+tabby,تابي اشتري الان وادفع لاحقا,ar,colloquial,false,,safe
+tabby,تابي تقسيط,ar,colloquial,false,,safe
+tabby,تابي باي لاتر,ar,colloquial,false,,safe
+tabby,تابي للتقسيط,ar,colloquial,false,,safe
+tabby,تابي كارد,ar,colloquial,false,,safe
+tabby,تابّي,ar,misspelling,false,,safe
+tabby,تابيي,ar,misspelling,false,,safe
+tabby,تابي.,ar,misspelling,false,,safe
+tabby,تاابي,ar,misspelling,false,,safe
+tabby,تابي كاش,ar,misspelling,false,,safe
+tabby,tabby app,en,english,false,,safe
+tabby,tabby card,en,english,false,,safe
+tabby,tabby.ai,en,english,false,,safe
+tabby,tabi,en,arabizi,false,,safe
+tabby,tabbi,en,arabizi,false,,safe
+tabby,tabby pay,en,arabizi,false,,safe
+tabby,tabbi app,en,arabizi,false,,safe
+tabby,tapi,en,arabizi,false,,safe
+tabby,tabby saudi,en,arabizi,false,,safe
+tamara,تمارا,ar,official,false,,safe
+tamara,Tamara,en,official,false,,safe
+tamara,تطبيق تمارا,ar,colloquial,false,,safe
+tamara,تمارا تقسيط,ar,colloquial,false,,safe
+tamara,تمارا كارد,ar,colloquial,false,,safe
+tamara,تمارا للتقسيط,ar,colloquial,false,,safe
+tamara,تمارا اشتري الان وادفع لاحقا,ar,colloquial,false,,safe
+tamara,تمارا ادفع لاحقا,ar,colloquial,false,,safe
+tamara,تمارا باي,ar,colloquial,false,,safe
+tamara,تمراا,ar,misspelling,false,,safe
+tamara,تماارا,ar,misspelling,false,,safe
+tamara,طمارا,ar,misspelling,false,,safe
+tamara,تامارا,ar,misspelling,false,,safe
+tamara,tamara app,en,english,false,,safe
+tamara,tamara pay,en,english,false,,safe
+tamara,tamara.co,en,english,false,,safe
+tamara,tamarah,en,arabizi,false,,safe
+tamara,tamera,en,arabizi,false,,safe
+tamara,tamaraa,en,arabizi,false,,safe
+tamara,tamra,en,arabizi,false,,safe
+tamara,tamara bnpl,en,arabizi,false,,safe
+tamara,tammara,en,arabizi,false,,safe
+barq,Barq,en,official,false,,safe
+barq,تطبيق برق,ar,colloquial,false,,safe
+barq,برق باي,ar,colloquial,false,,safe
+barq,برق كاش,ar,colloquial,false,,safe
+barq,برق المحفظة,ar,colloquial,false,,safe
+barq,محفظة برق,ar,colloquial,false,,safe
+barq,برق للدفع,ar,colloquial,false,,safe
+barq,بنك برق,ar,colloquial,false,,safe
+barq,بررق,ar,misspelling,false,,safe
+barq,تطبيق بارق,ar,misspelling,false,,safe
+barq,barq app,en,english,false,,safe
+barq,barq pay,en,english,false,,safe
+barq,barq wallet,en,english,false,,safe
+barq,bark app,en,arabizi,false,,safe
+barq,barg,en,arabizi,false,,safe
+barq,barq cash,en,arabizi,false,,safe
+barq,baraq,en,arabizi,false,,safe
+barq,barq paay,en,arabizi,false,,safe
+barq,barek,en,arabizi,false,,safe
+tiqmo,تيقمو,ar,official,false,,safe
+tiqmo,Tiqmo,en,official,false,,safe
+tiqmo,تطبيق تيقمو,ar,colloquial,false,,safe
+tiqmo,تيكمو,ar,colloquial,false,,safe
+tiqmo,تكمو,ar,colloquial,false,,safe
+tiqmo,تيقمو باي,ar,colloquial,false,,safe
+tiqmo,تيقمو كاش,ar,colloquial,false,,safe
+tiqmo,تيقمو للتحويل,ar,colloquial,false,,safe
+tiqmo,محفظة تيقمو,ar,colloquial,false,,safe
+tiqmo,تيقمة,ar,misspelling,false,,safe
+tiqmo,تيقمو.,ar,misspelling,false,,safe
+tiqmo,تيقمي,ar,misspelling,false,,safe
+tiqmo,تقمو,ar,misspelling,false,,safe
+tiqmo,تيمقو,ar,misspelling,false,,safe
+tiqmo,tiqmo app,en,english,false,,safe
+tiqmo,tiqmo wallet,en,english,false,,safe
+tiqmo,tiqmo pay,en,english,false,,safe
+tiqmo,tikmo,en,arabizi,false,,safe
+tiqmo,tiqmu,en,arabizi,false,,safe
+tiqmo,tiqmoo,en,arabizi,false,,safe
+tiqmo,teekmo,en,arabizi,false,,safe
+tiqmo,tikmoo,en,arabizi,false,,safe
+tiqmo,tekmo,en,arabizi,false,,safe
+tiqmo,tiqmu app,en,arabizi,false,,safe
+anb,البنك العربي الوطني,ar,official,false,,safe
+anb,بنك العربي الوطني,ar,official,false,,safe
+anb,Arab National Bank,en,official,false,,safe
+anb,ANB,en,official,false,,safe
+anb,العربي الوطني,ar,colloquial,false,,safe
+anb,العربى الوطني,ar,colloquial,false,,safe
+anb,تطبيق ANB,ar,colloquial,false,,safe
+anb,تطبيق العربي الوطني,ar,colloquial,false,,safe
+anb,العربي بنك,ar,colloquial,false,,safe
+anb,العربى الوطنى,ar,misspelling,false,,safe
+anb,العربي الوطني بنك,ar,misspelling,false,,safe
+anb,الوطني العربي,ar,misspelling,false,,safe
+anb,العربي الوطنى,ar,misspelling,false,,safe
+anb,البنك العربى الوطنى,ar,misspelling,false,,safe
+anb,arab national,en,english,false,,safe
+anb,ANB bank,en,english,false,,safe
+anb,anb bnk,en,arabizi,false,,safe
+anb,alarabi alwatani,en,arabizi,false,,safe
+anb,alarabi bank,en,arabizi,false,,safe
+anb,arabi national,en,arabizi,false,,safe
+anb,arabi bank,en,arabizi,false,,safe
+albilad,بنك البلاد,ar,official,false,,safe
+albilad,Bank Albilad,en,official,false,,safe
+albilad,Albilad,en,official,false,,safe
+albilad,تطبيق البلاد,ar,colloquial,false,,safe
+albilad,تطبيق بنك البلاد,ar,colloquial,false,,safe
+albilad,البلاد بنك,ar,colloquial,false,,safe
+albilad,البلاد المصرفي,ar,colloquial,false,,safe
+albilad,البلاد كاش,ar,colloquial,false,,safe
+albilad,البلاد موبايل,ar,colloquial,false,,safe
+albilad,بلاد بنك,ar,colloquial,false,,safe
+albilad,البلاد مصرف,ar,colloquial,false,,safe
+albilad,بنك بلاد,ar,misspelling,false,,safe
+albilad,بنك البلادد,ar,misspelling,false,,safe
+albilad,بنك الباد,ar,misspelling,false,,safe
+albilad,بنك البلاط,ar,misspelling,false,,safe
+albilad,بنك البلاد.,ar,misspelling,false,,safe
+albilad,al bilad,en,english,false,,safe
+albilad,albilad bank,en,english,false,,safe
+albilad,bilad,en,english,false,,safe
+albilad,albelad,en,arabizi,false,,safe
+albilad,al belad,en,arabizi,false,,safe
+albilad,albilad bnk,en,arabizi,false,,safe
+albilad,albeled,en,arabizi,false,,safe
+albilad,bank al bilad,en,arabizi,false,,safe
+albilad,bank albelad,en,arabizi,false,,safe
+albilad,albilad app,en,arabizi,false,,safe
+aljazira,بنك الجزيرة,ar,official,false,,safe
+aljazira,Bank AlJazira,en,official,false,,safe
+aljazira,AlJazira,en,official,false,,safe
+aljazira,تطبيق الجزيرة,ar,colloquial,false,,safe
+aljazira,تطبيق بنك الجزيرة,ar,colloquial,false,,safe
+aljazira,الجزيرة بنك,ar,colloquial,false,,safe
+aljazira,مصرف الجزيرة,ar,colloquial,false,,safe
+aljazira,الجزيرة موبايل,ar,colloquial,false,,safe
+aljazira,الجزيرة كابيتال,ar,colloquial,false,,safe
+aljazira,الجزيرة تكافل,ar,colloquial,false,,safe
+aljazira,بنك الجزيره,ar,colloquial,false,,safe
+aljazira,بنك الجزيرا,ar,misspelling,false,,safe
+aljazira,بنك جزيرة,ar,misspelling,false,,safe
+aljazira,الجزيرةة,ar,misspelling,false,,safe
+aljazira,بنك الجزرة,ar,misspelling,false,,safe
+aljazira,al jazira,en,english,false,,safe
+aljazira,aljazira bank,en,english,false,,safe
+aljazira,jazira,en,english,false,,safe
+aljazira,aljazeera bank,en,arabizi,false,,safe
+aljazira,aljazera,en,arabizi,false,,safe
+aljazira,jazira bank,en,arabizi,false,,safe
+aljazira,bank al jazira,en,arabizi,false,,safe
+aljazira,bank aljazeera,en,arabizi,false,,safe
+saib,البنك السعودي للاستثمار,ar,official,false,,safe
+saib,Saudi Investment Bank,en,official,false,,safe
+saib,SAIB,en,official,false,,safe
+saib,السعودي للاستثمار,ar,colloquial,false,,safe
+saib,بنك الإستثمار,ar,colloquial,false,,safe
+saib,بنك سايب,ar,colloquial,false,,safe
+saib,تطبيق سايب,ar,colloquial,false,,safe
+saib,الاستثمار بنك,ar,colloquial,false,,safe
+saib,سايب بنك,ar,colloquial,false,,safe
+saib,تطبيق السعودي للاستثمار,ar,colloquial,false,,safe
+saib,البنك السعودي للإستثمار,ar,colloquial,false,,safe
+saib,سايب موبايل,ar,colloquial,false,,safe
+saib,السعودي للاستتمار,ar,misspelling,false,,safe
+saib,السعودي للإستثمار,ar,misspelling,false,,safe
+saib,بنك الاستثمر,ar,misspelling,false,,safe
+saib,سايب بانك,ar,misspelling,false,,safe
+saib,بنك الاستثمار السعودي,ar,misspelling,false,,safe
+saib,saib bank,en,english,false,,safe
+saib,saib app,en,english,false,,safe
+saib,saudi investment,en,english,false,,safe
+saib,saeb,en,arabizi,false,,safe
+saib,saib bnk,en,arabizi,false,,safe
+saib,saaib,en,arabizi,false,,safe
+saib,sayb,en,arabizi,false,,safe
+saib,sa-ib,en,arabizi,false,,safe
+vision_bank,بنك فيجن,ar,official,false,,safe
+vision_bank,فيجن بنك,ar,official,false,,safe
+vision_bank,Vision Bank,en,official,false,,safe
+vision_bank,فجن,ar,colloquial,false,,safe
+vision_bank,تطبيق فيجن,ar,colloquial,false,,safe
+vision_bank,تطبيق فيشن,ar,colloquial,false,,safe
+vision_bank,فيجن كاش,ar,colloquial,false,,safe
+vision_bank,بنك فيشن,ar,colloquial,false,,safe
+vision_bank,بنك الفيجن,ar,colloquial,false,,safe
+vision_bank,فيجين,ar,misspelling,false,,safe
+vision_bank,فيجنن,ar,misspelling,false,,safe
+vision_bank,فيجن.,ar,misspelling,false,,safe
+vision_bank,فيجان,ar,misspelling,false,,safe
+vision_bank,فيجون,ar,misspelling,false,,safe
+vision_bank,فيجنـ,ar,misspelling,false,,safe
+vision_bank,فيجن بانك,ar,misspelling,false,,safe
+vision_bank,بنك فيجنن,ar,misspelling,false,,safe
+vision_bank,visionbank,en,english,false,,safe
+vision_bank,vision bank app,en,english,false,,safe
+vision_bank,vishn,en,arabizi,false,,safe
+vision_bank,vision bnk,en,arabizi,false,,safe
+vision_bank,vishon,en,arabizi,false,,safe
+vision_bank,vishen,en,arabizi,false,,safe
+vision_bank,vijn,en,arabizi,false,,safe
+vision_bank,fijn,en,arabizi,false,,safe
+vision_bank,veeshn,en,arabizi,false,,safe

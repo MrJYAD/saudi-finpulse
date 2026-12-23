@@ -1,0 +1,13 @@
+peak_type,v1,v2
+none,358,360
+salary_week,146,148
+post_salary_week,127,131
+ramadan_last10,15,14
+pre_eid_adha,12,13
+trough_post_eid_fitr,10,4
+trough_eid_adha_holiday,8,6
+trough_eid_fitr_holiday,1,1
+TOTAL is_peak,300,306
+TOTAL is_trough,19,11
+is_peak (observed span),146,147
+is_peak (future),24,24

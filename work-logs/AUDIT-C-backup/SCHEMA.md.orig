@@ -1,0 +1,77 @@
+# FinPulse data layer (`finpulse.duckdb`)
+
+`finpulse.duckdb` holds **only VIEWs** over Parquet files in `data/processed/**`.
+Build/refresh: `.venv\Scripts\python.exe scripts\build_duckdb.py` (re-runnable; missing/unreadable files are skipped).
+View name = Parquet file stem (`cal_daily.parquet` → `cal_daily`). Shards `part-*.parquet` are unioned into a view named after their parent folder.
+
+## Rules
+1. **Raw review text never leaves the local machine.** `reviews` (with `text`) lives only in local, git-ignored storage. Anything published (repo, report, dashboard, Hugging Face, etc.) is **aggregates only** (counts / means / shares per app × period × label, min cell size ≥ 20 recommended).
+2. Dates are calendar dates (no time zone) in Asia/Riyadh. Weeks/months are keyed by their **start date**.
+3. Naming: `snake_case`; booleans `is_*`/`has_*`; counts `n_*` or `*_days_in_*`; keys end `_id`/`_key`/`_uid`; `period_start` = first day of period; probabilities `prob` ∈ [0,1].
+4. Every time-indexed table carries exactly one date key that joins to the calendar (see Joins).
+
+## Calendar tables (owner: A3) — `data/processed/calendar/`
+Range 2015-01-01 … 2027-12-31. Built by `scripts/build_calendar.py`; rules in `work-logs/A3-calendar.md`.
+
+### `cal_daily` (4,748 rows, PK `date`)
+| column | type | meaning |
+|---|---|---|
+| date | timestamp | Gregorian date |
+| year, month, day, iso_week | int | |
+| weekday | str | English name |
+| hijri_year, hijri_month, hijri_day | int | Umm al-Qura (±1 day vs. moon sighting) |
+| is_weekend_ksa | bool | Fri+Sat (Thu+Fri before 2013-06-29) |
+| is_ramadan, ramadan_day_num (Int64, null outside), last_10_nights_ramadan | | Ramadan flags; Saudi announced start used |
+| is_eid_fitr_holiday | bool | 29 Ramadan → 4 Shawwal (rule window, not per-year official) |
+| is_eid_adha_holiday | bool | 9 → 13 Dhu al-Hijjah (rule window) |
+| is_hajj_days | bool | 8 → 13 Dhu al-Hijjah |
+| is_dhul_hijjah_first10 | bool | |
+| is_national_day, is_founding_day | bool | Sep 23; Feb 22 from 2022 |
+| is_public_holiday | bool | Eid windows ∪ National Day ∪ Founding Day |
+| payday_regime | str | `hijri_approx` (< 2016-10) / `gregorian_27th` |
+| is_gov_payday | bool | actual gov salary date (from 2016-10; 1 per month) |
+| is_gov_payday_hijri_approx | bool | Hijri day 25 before 2016-10 (unverified approximation) |
+| is_salary_window | bool | Gregorian day 25–30 |
+| payday_weekend_shift | bool | on the 27th only: it fell on Fri/Sat |
+| month_payday_date | timestamp | that month's pay date (null before 2016-10) |
+| is_back_to_school_week | bool | first 7 days from the student start date |
+| school_date_confidence | str | high / medium / low / unknown (2015–16) / none |
+| covid_phase | str | none / lockdown / reopening |
+| event_id, event_label | str | on the effective date only |
+| regulatory_regime_id, regime_label | int, str | increments at each event; 0 = baseline |
+| hijri_umm_al_qura_note | str | ±1-day warning |
+
+### `cal_weekly` (stacked; PK `week_def, week_start`) and `cal_weekly_iso|sat|sun`
+`week_def` ∈ `iso` (Mon–Sun), `sat` (Sat–Fri), `sun` (Sun–Sat). Columns: week_def, week_start, week_end, n_days_in_calendar, is_partial_week, ramadan_days_in_week, eid_fitr_days_in_week, eid_adha_days_in_week, hajj_days_in_week, has_gov_payday, salary_window_days, school_start_in_week, regulatory_regime_id (at week end), covid_phase (majority, ties → later). Function `build_weekly(daily, week_def)` accepts a new definition by adding to `WEEK_START_DOW`.
+
+### `cal_monthly` (PK `month_start`)
+month_start, ramadan_days_in_month, eid_fitr_in_month, eid_adha_in_month, hajj_days_in_month, payday_weekend_shift, n_weekend_days, n_business_days (excludes weekends and `is_public_holiday`), gov_payday_date, is_q4, regulatory_regime_id (at month end), covid_phase.
+
+### `cal_events` (PK `event_id`)
+event_id, event_date, label, regime_id_after, confidence, source, in_daily_window (E01 2013 weekend change is pre-window).
+
+## Planned tables owned by other agents (indicative; owners may change them)
+| table | key columns (indicative) | notes |
+|---|---|---|
+| `apps` | app_key, app_name, category (bank/fintech/wallet), store ids | dimension |
+| `releases` | app_key, store, version, release_date | join to calendar on release_date |
+| `reviews` | review_uid, app_key, store, review_date, rating, text, app_version, lang, thumbs_up, reply_text, reply_date | **LOCAL ONLY** (contains text) |
+| `review_labels` | review_uid, question_id, option, prob | model outputs per review; local; publish only aggregated |
+| `review_agg` (published) | app_key, store, period_start, freq, question_id, option, n, share, mean_rating | aggregates only |
+| `macro_series` | series_id, freq, period_start, dimension_type, dimension_value, measure, value, source, unit | e.g. SAMA POS/payments; `freq` ∈ D/W/M/Q |
+| `law_decisions` | law_id, article_no, question_id, option, prob | legal-text classification |
+| `forecasts` | series_id, model, horizon, period_start, yhat, lo, hi, run_id | |
+| `backtest_metrics` | series_id, model, fold, metric, value | |
+| `changepoints` | series_id, method, period_start, score | |
+
+## Joins
+- Daily: `x.date = cal_daily.date` (e.g. `reviews.review_date`, `releases.release_date`).
+- Weekly: `x.week_start = cal_weekly.week_start AND cal_weekly.week_def = '<def>'` — SAMA weekly POS definition is being determined by another agent; pick the matching `week_def` (add one if needed). Never join weekly tables without filtering `week_def`.
+- Monthly: `date_trunc('month', x.date) = cal_monthly.month_start`; macro monthly series `period_start = month_start`.
+- Regime analysis: `regulatory_regime_id` is available at all three grains.
+- Example:
+```sql
+SELECT c.is_ramadan, avg(r.rating)
+FROM reviews r JOIN cal_daily c ON r.review_date = c.date
+GROUP BY 1;
+```

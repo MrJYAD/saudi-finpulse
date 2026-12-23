@@ -1,0 +1,23 @@
+target_id,v1,v2,changed
+city:Abha,snaive,sarimax|A4_+school|mask,True
+city:Al-Madinah,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Buraidah,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Dammam,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Hail,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Jazan,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Jeddah,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Makkah,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+city:Riyadh,sarimax|A0_none|mask,sarimax|A0_none|mask,False
+city:Tabuk,sarimax|A0_none|mask,sarimax|A0_none|mask,False
+national_monthly,sarimax|A2_+hijri|dummy,sarimax|A3_+payday|mask,True
+national_weekly,ridge|A3_+payday|exclude,ridge|A4_+school|exclude,True
+sector:Apparel,sarimax|A3_+payday|mask,sarimax|A4_+school|mask,True
+sector:Construction,sarimax|A3_+payday|mask,snaive,True
+sector:Food & Beverages,sarimax|A0_none|mask,sarimax|A0_none|mask,False
+sector:Furniture,sarimax|A0_none|mask,sarimax|A0_none|mask,False
+sector:Health,sarimax|A3_+payday|mask,sarimax|A0_none|mask,True
+sector:Hotels,ridge|A0_none|mask,ridge|A0_none|mask,False
+sector:Jewelry,sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+sector:Recreation & Culture,snaive,snaive,False
+"sector:Restaurants, Cafes & Bakeries",sarimax|A3_+payday|mask,sarimax|A3_+payday|mask,False
+sector:Transportation,sarimax|A0_none|mask,sarimax|A0_none|mask,False

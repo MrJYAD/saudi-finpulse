@@ -1,0 +1,1080 @@
+{
+ "built_by": "scripts/build_marts_a8b.py (A8b)",
+ "config": {
+  "config_id": "A8b-2026-12-23 AUDIT-F rules (PASS-WITH-FIXES)",
+  "measures": {
+   "complaint": {
+    "head": "friction",
+    "classes": [
+     "login_otp_nafath_lock",
+     "transfer_payment_card_fail",
+     "app_crash_slow_bug",
+     "fees_charges_refund",
+     "credit_decision_limit",
+     "customer_service_unresolved",
+     "feature_missing_request",
+     "other_problem"
+    ],
+    "rule": "mean_prob"
+   },
+   "crash_bug": {
+    "head": "friction",
+    "classes": [
+     "app_crash_slow_bug"
+    ],
+    "rule": "mean_prob"
+   },
+   "crash_bug_argmax": {
+    "head": "friction",
+    "classes": [
+     "app_crash_slow_bug"
+    ],
+    "rule": "argmax"
+   },
+   "transfer_fail": {
+    "head": "friction",
+    "classes": [
+     "transfer_payment_card_fail"
+    ],
+    "rule": "mean_prob"
+   },
+   "transfer_fail_argmax": {
+    "head": "friction",
+    "classes": [
+     "transfer_payment_card_fail"
+    ],
+    "rule": "argmax"
+   },
+   "transfer_fail_hard": {
+    "head": "friction",
+    "classes": [
+     "transfer_payment_card_fail"
+    ],
+    "rule": "threshold",
+    "threshold": 0.75
+   },
+   "fees": {
+    "head": "friction",
+    "classes": [
+     "fees_charges_refund"
+    ],
+    "rule": "argmax"
+   },
+   "quit": {
+    "head": "churn_intent",
+    "classes": [
+     "active_quit"
+    ],
+    "rule": "threshold",
+    "threshold": 0.75
+   },
+   "exit_intent": {
+    "head": "churn_intent",
+    "classes": [
+     "active_quit",
+     "considering_switch"
+    ],
+    "rule": "threshold",
+    "threshold": 0.75
+   },
+   "any_need": {
+    "head": "unmet_need",
+    "classes": [
+     "instant_finance_bnpl",
+     "cheaper_fx_international_transfer",
+     "cards_cashback_rewards",
+     "limits_bills_autopay_controls",
+     "other_need"
+    ],
+    "rule": "argmax"
+   }
+  },
+  "mix_rule": "argmax",
+  "verified": {
+   "dir": "data/processed/labeling/verified_candidates",
+   "escalation_file": "escalation_sama_verified.csv",
+   "migration_file": "migration_competitor_verified.csv",
+   "count_verdicts": [
+    "confirmed"
+   ],
+   "move_reason_codes": [
+    "moving_to"
+   ],
+   "sama_gate_p": 0.4
+  },
+  "ci_level": 0.95,
+  "ci_method": "wilson",
+  "min_cell_n": 20,
+  "fdr_q": 0.05,
+  "bootstrap": {
+   "n": 2000,
+   "seed": 20261223,
+   "min_events": 5
+  },
+  "ragequit": {
+   "trailing_weeks": 4,
+   "min_cell_n_trailing": 200
+  },
+  "post_update": {
+   "pre_days": 30,
+   "post_days": 14,
+   "min_version_reviews": 5,
+   "min_window_n": 50,
+   "metrics": [
+    "complaint",
+    "crash_bug",
+    "crash_bug_argmax",
+    "transfer_fail",
+    "quit",
+    "stars"
+   ]
+  },
+  "unmet": {
+   "min_app_n": 300
+  },
+  "escalation": {
+   "components": [
+    "sama",
+    "fees",
+    "transfer_fail"
+   ],
+   "min_month_n": 20,
+   "min_baseline_months": 6,
+   "min_severe_count": 5,
+   "min_sama_verified": 1,
+   "component_z": 1.96,
+   "cite_per_component": 3,
+   "cite_levels": [
+    "relevant"
+   ],
+   "candidate_top_k": 8,
+   "law_min_relevance": 0.7,
+   "law_questions": {
+    "sama_escalation": [
+     "q_dispute_timeline",
+     "q_consumer_protection"
+    ],
+    "fees": [
+     "q_fee_transparency",
+     "q_consumer_protection"
+    ],
+    "transfer_failure": [
+     "q_service_availability",
+     "q_compensation",
+     "q_dispute_timeline"
+    ]
+   },
+   "component_law_group": {
+    "sama": "sama_escalation",
+    "fees": "fees",
+    "transfer_fail": "transfer_failure"
+   }
+  },
+  "bridge": {
+   "measure": "transfer_fail",
+   "robustness_measure": "transfer_fail_argmax",
+   "high_precision_measure": "transfer_fail_hard",
+   "trailing_weeks": 4,
+   "spline_knots": 4,
+   "sensitivity_drop_top_weeks": 2
+  },
+  "include_test_human_local_predictions": false
+ },
+ "marts": {
+  "mart_review_app_scorecard": {
+   "rows": 342,
+   "cols": 33,
+   "sha256": "9b411053e15219ce2bd3a717d87c2d9f284b22d261c6cc2c34fc78b27b846005"
+  },
+  "mart_review_bridge_peak_test": {
+   "rows": 114,
+   "cols": 31,
+   "sha256": "ffcccefcf0df6235d498bb35e70424a710e667e4292859ea086f5cb66466b412"
+  },
+  "mart_review_bridge_weekly": {
+   "rows": 1820,
+   "cols": 59,
+   "sha256": "86d9fdd6b5d3d0081e8065737c122bac69dc93b436cbf8b8c3501638a59620b3"
+  },
+  "mart_review_escalation_law_refs": {
+   "rows": 27,
+   "cols": 35,
+   "sha256": "b4d3c39b46e03b384137da97ea19e054aecd3ed126d92e293ff09d22b4ea1a9b"
+  },
+  "mart_review_escalation_monthly": {
+   "rows": 378,
+   "cols": 63,
+   "sha256": "ddd31c47b4a65d30c6f0d82ce6be72f120052163e280624e3e7751a93614be60"
+  },
+  "mart_review_headlines": {
+   "rows": 8,
+   "cols": 14,
+   "sha256": "d2cf8172c9ecf83343e912261eafdaa5f4471c0b1cd44cac8d21d74da33cb03c"
+  },
+  "mart_review_migration_matrix": {
+   "rows": 362,
+   "cols": 35,
+   "sha256": "fba3345e83f7d874b7151d40edad03ed524b7b6114de9a10f34d253631fd63c1"
+  },
+  "mart_review_migration_sankey": {
+   "rows": 73,
+   "cols": 18,
+   "sha256": "4995c94743d56b2afdfa6a91b91b1f11da0067741abf3d1d20cd80859f352c86"
+  },
+  "mart_review_post_update_events": {
+   "rows": 8682,
+   "cols": 43,
+   "sha256": "9f0afe507546f2deb13a73b99d6b9da28aa5e8d1279b9a41f0bd26b6f0d6b0ee"
+  },
+  "mart_review_post_update_summary": {
+   "rows": 342,
+   "cols": 27,
+   "sha256": "9b4f068522e48f417bcb8945d46558201b3573e74c0b1fb95f811288e21be746"
+  },
+  "mart_review_ragequit_weekly": {
+   "rows": 1820,
+   "cols": 39,
+   "sha256": "299d4a0670f768411343115ebc6c25df4e901b44483e7d2ca26205368f5479d2"
+  },
+  "mart_review_unmet_needs": {
+   "rows": 114,
+   "cols": 34,
+   "sha256": "67e3e30a3e0a058ab0842713ef6048551433d268d932eda23d7561c2b37d0d15"
+  }
+ },
+ "inputs": {
+  "models/a6/20261223-071506/out/predictions/a6_corpus_predictions.parquet": "0a39baf7ead494237ea661b92d01c9df6d317215651a10792b21eb144e4fb797",
+  "models/a6/20261223-071506/test_human_local/a6_test_human_predictions.parquet": "c9e91709b02e8456e4e43f72ab51b6390558f7dbdcd282efac743ff059827574",
+  "models/a6/20261223-071506/runs/marbertv2_s2026/preds.npz": "fc751da88ab1fc1dfa1eb855cd27d7be1d422fe1faa0c8fa85628582df35ed7b",
+  "data/processed/reviews/reviews.parquet": "19888e616e284b05ce3d481db21b3b8e730dc4f0eefc32f93e5f9bc01ed9c9ab",
+  "data/processed/reviews/apps.csv": "9df594ed44741f443ab91792bfe6e3e5f8549162ced1688210ce5cd25cc9ec59",
+  "data/processed/reviews/app_coverage.csv": "77cf7bf7b910f2240ee7b950225cb7ca02a1425aac82eb24ff1012bf0cff8cf5",
+  "data/processed/reviews/releases.parquet": "dae857f66e31595ad5f67241ebee787799988bcdf30aa01683a2fc166d18430c",
+  "data/processed/aliases/aliases.csv": "dfec0f21bc40d135473fd0b4c98f66594ed652f2d41a619c271997c6a2fca769",
+  "scripts/ar_text.py": "fb9ffb98ce34f0fa3aeb446048bfb6986b5fc11d6e495191fba4fef470f0837b",
+  "scripts/common_window.py": "295c3c8b4eb8932ea8a8a90aaa08cc030b27e148d222f38c0d910aaa8fba6a40",
+  "data/processed/labeling/verified_candidates/escalation_sama_verified.csv": "c9d8af9eb78504b5dee0313972d8c9bc7fcd70060e7b9c8f31774253e6c8cec8",
+  "data/processed/labeling/verified_candidates/migration_competitor_verified.csv": "e14b0a9576bbb1fe93e933ee3c36a22a05ffde208145c60a7b31c4cb8eac9447",
+  "data/processed/marts/mart_bridge_calendar_weeks.parquet": "3173cfeafde451b078d49ae1b840164879370f1aa2153c033e1a3629c185f5b9",
+  "data/processed/marts/mart_law_calendar.parquet": "1ff40b441da02b57224e03b7ee3427173165cb77bcbe93221293b158ee5a2079",
+  "data/processed/laws/law_decisions.parquet": "b70132ee39854be762e6ef0d9073b4d7da756f4bafc46d7c4b5257e0d109c16b",
+  "data/processed/laws/articles.parquet": "7d4fe47c312075f7dacf02c6ea619db3636698c0922d760452caef2aada105b3",
+  "data/reference/law_attribution/mcp_verification_a8b.csv": "084a78ad89d0afd7235b16ec4fcdb0d46e2838dc5ea6904693b42aa85f1b6a56"
+ },
+ "checks": {
+  "corpus": {
+   "rows": 142603,
+   "apps": 18,
+   "store_counts": {
+    "apple": 3939,
+    "play": 138664
+   },
+   "lang_ar_share": 1.0,
+   "low_content_rows": 0,
+   "prob_sum_max_abs_err": {
+    "friction": 4.563480615615845e-08,
+    "churn_intent": 4.842877388000488e-08,
+    "competitor": 4.377216100692749e-08,
+    "unmet_need": 4.470348358154297e-08,
+    "escalation": 2.9802322387695312e-08,
+    "sharia_fee_transparency": 4.470348358154297e-08
+   },
+   "label_equals_argmax": {
+    "friction": 1.0,
+    "churn_intent": 1.0,
+    "competitor": 1.0,
+    "unmet_need": 1.0,
+    "escalation": 1.0,
+    "sharia_fee_transparency": 1.0
+   },
+   "include_test_human_local": false
+  },
+  "test_human_gap_common_window": {
+   "rows_excluded_total": 308,
+   "rows_in_common_window": 151,
+   "by_app": {
+    "al_rajhi": 16,
+    "albilad": 9,
+    "alinma": 6,
+    "aljazira": 10,
+    "anb": 4,
+    "barq": 16,
+    "bsf": 9,
+    "d360": 11,
+    "riyad": 10,
+    "sab": 2,
+    "saib": 6,
+    "snb": 2,
+    "stc_bank": 17,
+    "tabby": 8,
+    "tamara": 9,
+    "tiqmo": 4,
+    "urpay": 3,
+    "vision_bank": 9
+   }
+  },
+  "common_window": {
+   "rows": 62559,
+   "by_app": {
+    "al_rajhi": 13929,
+    "albilad": 1492,
+    "alinma": 2748,
+    "aljazira": 1011,
+    "anb": 814,
+    "barq": 8608,
+    "bsf": 783,
+    "d360": 1970,
+    "riyad": 2682,
+    "sab": 361,
+    "saib": 351,
+    "snb": 3359,
+    "stc_bank": 6897,
+    "tabby": 8988,
+    "tamara": 5758,
+    "tiqmo": 316,
+    "urpay": 2125,
+    "vision_bank": 367
+   },
+   "first": "2025-03-01",
+   "last": "2026-11-30"
+  },
+  "week_key_duckdb_vs_pandas_mismatches": 0,
+  "calibration_in_the_large": {
+   "test_silver": {
+    "complaint": {
+     "n": 250,
+     "labels": 193,
+     "sum_p": 186.38,
+     "argmax": 184,
+     "above_075": 182,
+     "rule": "mean_prob",
+     "rule_value": 186.38
+    },
+    "crash_bug": {
+     "n": 250,
+     "labels": 71,
+     "sum_p": 66.51,
+     "argmax": 64,
+     "above_075": 54,
+     "rule": "mean_prob",
+     "rule_value": 66.51
+    },
+    "crash_bug_argmax": {
+     "n": 250,
+     "labels": 71,
+     "sum_p": 66.51,
+     "argmax": 64,
+     "above_075": 54,
+     "rule": "argmax",
+     "rule_value": 64.0
+    },
+    "transfer_fail": {
+     "n": 250,
+     "labels": 18,
+     "sum_p": 15.83,
+     "argmax": 16,
+     "above_075": 7,
+     "rule": "mean_prob",
+     "rule_value": 15.83
+    },
+    "transfer_fail_argmax": {
+     "n": 250,
+     "labels": 18,
+     "sum_p": 15.83,
+     "argmax": 16,
+     "above_075": 7,
+     "rule": "argmax",
+     "rule_value": 16.0
+    },
+    "transfer_fail_hard": {
+     "n": 250,
+     "labels": 18,
+     "sum_p": 15.83,
+     "argmax": 16,
+     "above_075": 7,
+     "rule": "threshold",
+     "rule_value": 7.0
+    },
+    "fees": {
+     "n": 250,
+     "labels": 9,
+     "sum_p": 11.99,
+     "argmax": 7,
+     "above_075": 5,
+     "rule": "argmax",
+     "rule_value": 7.0
+    },
+    "quit": {
+     "n": 250,
+     "labels": 8,
+     "sum_p": 10.29,
+     "argmax": 8,
+     "above_075": 6,
+     "rule": "threshold",
+     "rule_value": 6.0
+    },
+    "exit_intent": {
+     "n": 250,
+     "labels": 9,
+     "sum_p": 14.43,
+     "argmax": 9,
+     "above_075": 8,
+     "rule": "threshold",
+     "rule_value": 8.0
+    },
+    "any_need": {
+     "n": 250,
+     "labels": 30,
+     "sum_p": 39.21,
+     "argmax": 30,
+     "above_075": 27,
+     "rule": "argmax",
+     "rule_value": 30.0
+    },
+    "_label_order_check_argmax_agreement": {
+     "friction": 0.996,
+     "churn_intent": 0.996,
+     "competitor": 1.0,
+     "unmet_need": 1.0,
+     "escalation": 1.0,
+     "sharia_fee_transparency": 1.0
+    }
+   },
+   "val": {
+    "complaint": {
+     "n": 600,
+     "labels": 462,
+     "sum_p": 454.65,
+     "argmax": 453,
+     "above_075": 450,
+     "rule": "mean_prob",
+     "rule_value": 454.65
+    },
+    "crash_bug": {
+     "n": 600,
+     "labels": 148,
+     "sum_p": 143.66,
+     "argmax": 141,
+     "above_075": 111,
+     "rule": "mean_prob",
+     "rule_value": 143.66
+    },
+    "crash_bug_argmax": {
+     "n": 600,
+     "labels": 148,
+     "sum_p": 143.66,
+     "argmax": 141,
+     "above_075": 111,
+     "rule": "argmax",
+     "rule_value": 141.0
+    },
+    "transfer_fail": {
+     "n": 600,
+     "labels": 28,
+     "sum_p": 32.4,
+     "argmax": 35,
+     "above_075": 13,
+     "rule": "mean_prob",
+     "rule_value": 32.4
+    },
+    "transfer_fail_argmax": {
+     "n": 600,
+     "labels": 28,
+     "sum_p": 32.4,
+     "argmax": 35,
+     "above_075": 13,
+     "rule": "argmax",
+     "rule_value": 35.0
+    },
+    "transfer_fail_hard": {
+     "n": 600,
+     "labels": 28,
+     "sum_p": 32.4,
+     "argmax": 35,
+     "above_075": 13,
+     "rule": "threshold",
+     "rule_value": 13.0
+    },
+    "fees": {
+     "n": 600,
+     "labels": 32,
+     "sum_p": 46.52,
+     "argmax": 45,
+     "above_075": 28,
+     "rule": "argmax",
+     "rule_value": 45.0
+    },
+    "quit": {
+     "n": 600,
+     "labels": 20,
+     "sum_p": 27.32,
+     "argmax": 22,
+     "above_075": 12,
+     "rule": "threshold",
+     "rule_value": 12.0
+    },
+    "exit_intent": {
+     "n": 600,
+     "labels": 23,
+     "sum_p": 37.15,
+     "argmax": 25,
+     "above_075": 20,
+     "rule": "threshold",
+     "rule_value": 20.0
+    },
+    "any_need": {
+     "n": 600,
+     "labels": 100,
+     "sum_p": 121.28,
+     "argmax": 102,
+     "above_075": 86,
+     "rule": "argmax",
+     "rule_value": 102.0
+    },
+    "_label_order_check_argmax_agreement": {
+     "friction": 1.0,
+     "churn_intent": 0.9983,
+     "competitor": 1.0,
+     "unmet_need": 1.0,
+     "escalation": 1.0,
+     "sharia_fee_transparency": 0.9983
+    }
+   }
+  },
+  "aggregation_sensitivity_market_shares": {
+   "complaint": {
+    "mean_prob": 0.48699,
+    "argmax": 0.47952,
+    "p_above_075": 0.47549,
+    "used": "mean_prob"
+   },
+   "crash_bug": {
+    "mean_prob": 0.16251,
+    "argmax": 0.16074,
+    "p_above_075": 0.12849,
+    "used": "mean_prob"
+   },
+   "crash_bug_argmax": {
+    "mean_prob": 0.16251,
+    "argmax": 0.16074,
+    "p_above_075": 0.12849,
+    "used": "argmax"
+   },
+   "transfer_fail": {
+    "mean_prob": 0.05931,
+    "argmax": 0.06413,
+    "p_above_075": 0.03294,
+    "used": "mean_prob"
+   },
+   "transfer_fail_argmax": {
+    "mean_prob": 0.05931,
+    "argmax": 0.06413,
+    "p_above_075": 0.03294,
+    "used": "argmax"
+   },
+   "transfer_fail_hard": {
+    "mean_prob": 0.05931,
+    "argmax": 0.06413,
+    "p_above_075": 0.03294,
+    "used": "threshold"
+   },
+   "fees": {
+    "mean_prob": 0.03441,
+    "argmax": 0.0289,
+    "p_above_075": 0.01373,
+    "used": "argmax"
+   },
+   "quit": {
+    "mean_prob": 0.02333,
+    "argmax": 0.01787,
+    "p_above_075": 0.01232,
+    "used": "threshold"
+   },
+   "exit_intent": {
+    "mean_prob": 0.03455,
+    "argmax": 0.02259,
+    "p_above_075": 0.01886,
+    "used": "threshold"
+   },
+   "any_need": {
+    "mean_prob": 0.10781,
+    "argmax": 0.08339,
+    "p_above_075": 0.07243,
+    "used": "argmax"
+   }
+  },
+  "verification": {
+   "escalation": {
+    "overall": {
+     "candidates": 127,
+     "confirmed": 87,
+     "ambiguous": 10,
+     "rejected": 30,
+     "precision_strict": 0.685,
+     "ci": [
+      0.5998,
+      0.7594
+     ],
+     "precision_lenient": 0.7638
+    },
+    "by_source": {
+     "model_argmax": {
+      "candidates": 114,
+      "confirmed": 83,
+      "ambiguous": 9,
+      "rejected": 22,
+      "precision_strict": 0.7281,
+      "ci": [
+       0.64,
+       0.8013
+      ],
+      "precision_lenient": 0.807
+     },
+     "model_gate_p>=0.4": {
+      "candidates": 2,
+      "confirmed": 2,
+      "ambiguous": 0,
+      "rejected": 0,
+      "precision_strict": 1.0,
+      "ci": [
+       0.3424,
+       1.0
+      ],
+      "precision_lenient": 1.0
+     },
+     "regex_only": {
+      "candidates": 11,
+      "confirmed": 2,
+      "ambiguous": 1,
+      "rejected": 8,
+      "precision_strict": 0.1818,
+      "ci": [
+       0.0514,
+       0.477
+      ],
+      "precision_lenient": 0.2727
+     }
+    },
+    "files_sha256": "c9d8af9eb78504b5dee0313972d8c9bc7fcd70060e7b9c8f31774253e6c8cec8"
+   },
+   "migration": {
+    "overall": {
+     "candidates": 493,
+     "confirmed": 442,
+     "ambiguous": 8,
+     "rejected": 43,
+     "precision_strict": 0.8966,
+     "ci": [
+      0.8665,
+      0.9204
+     ],
+     "precision_lenient": 0.9128
+    },
+    "confirmed_keys": {
+     "al_rajhi": 146,
+     "albilad": 4,
+     "alinma": 28,
+     "aljazira": 1,
+     "anb": 1,
+     "barq": 30,
+     "d360": 9,
+     "other": 4,
+     "riyad": 4,
+     "snb": 36,
+     "stc_bank": 21,
+     "tabby": 69,
+     "tamara": 70,
+     "tiqmo": 2,
+     "unnamed": 7,
+     "urpay": 10
+    },
+    "destination_not_among_alias_hits": 34,
+    "files_sha256": "e14b0a9576bbb1fe93e933ee3c36a22a05ffde208145c60a7b31c4cb8eac9447"
+   }
+  },
+  "ragequit_weekly": {
+   "rows": 1820,
+   "weeks": 91,
+   "reviews_in_full_weeks": 62242,
+   "quit_count": 766,
+   "exit_intent_count": 1175,
+   "market_quit_rate": 0.012306802480640082,
+   "app_cells_meeting_min_n": 785,
+   "app_cells_meeting_trailing_min_n": 423,
+   "app_cells": 1638
+  },
+  "releases_recompute": {
+   "versions": 1801,
+   "only_in_reviews": 0,
+   "only_in_releases": 0,
+   "first_seen_mismatch": 0,
+   "n_mismatch": 0
+  },
+  "version_detection": {
+   "versions": 1801,
+   "stale": 130,
+   "left_censored": 18,
+   "below_min_reviews": 227,
+   "qualifying_versions": 1485,
+   "events_after_same_day_dedup": 1479
+  },
+  "post_update_events": {
+   "events": 1447,
+   "events_in_common_window": 671,
+   "events_meeting_min_n": 873,
+   "events_common_meeting_min_n": 383,
+   "isolated_common_meeting_min_n": 11,
+   "data_end": "2026-12-21"
+  },
+  "migration": {
+   "praise_argmax_window": 1876,
+   "candidates": 493,
+   "confirmed": 442,
+   "confirmed_named_18": 431,
+   "sankey_links": 73,
+   "confirmed_by_reason": {
+    "moving_to": 77,
+    "parity": 69,
+    "praises_other": 276,
+    "worse_than_other": 20
+   }
+  },
+  "unmet": {
+   "rows": 114,
+   "market_any_need_rate": 0.08339327674675107,
+   "apps_meeting_min_n": 18
+  },
+  "law_refs": {
+   "rows": 27,
+   "mcp_log_rows": 34,
+   "cited": {
+    "fees": [
+     "L475 Art 33 (classifier rank 3)",
+     "L296 Art 8 (classifier rank 23)",
+     "L157 Art 5 (classifier rank 64)"
+    ],
+    "sama_escalation": [
+     "L367 Art 13 (classifier rank 7)",
+     "L367 Art 14 (classifier rank 114)",
+     "L475 Art 31 (classifier rank 149)"
+    ],
+    "transfer_failure": [
+     "L367 Art 8 (classifier rank 26)",
+     "L367 Art 13 (classifier rank 75)",
+     "L367 Art 2 (classifier rank 160)"
+    ]
+   },
+   "classifier_top_k_coverage": {
+    "sama_escalation": {
+     "top_k": 8,
+     "n_ranked": 1436,
+     "top_k_relevant": 1
+    },
+    "fees": {
+     "top_k": 8,
+     "n_ranked": 1436,
+     "top_k_relevant": 1
+    },
+    "transfer_failure": {
+     "top_k": 8,
+     "n_ranked": 1436,
+     "top_k_relevant": 1
+    }
+   },
+   "mcp_check_levels": {
+    "heading_only": 1,
+    "mis_resolved": 1,
+    "not_checked": 8,
+    "verified": 24
+   }
+  },
+  "escalation": {
+   "rows": 378,
+   "tested": 294,
+   "spike_tested": 282,
+   "clusters": 65,
+   "spikes": 0,
+   "red": 26,
+   "amber": 39,
+   "flagged_by_app": {
+    "al_rajhi": 1,
+    "barq": 21,
+    "d360": 6,
+    "stc_bank": 4,
+    "tamara": 8,
+    "tiqmo": 4,
+    "urpay": 21
+   },
+   "verified_sama_total": 87,
+   "min_q_spike": 0.41393438795610665,
+   "min_q_cluster": 7.914720751298751e-133
+  },
+  "bridge_leave_one_app_out": {
+   "salary_week [month_fe]": {
+    "odds_ratio_min": 1.0483,
+    "odds_ratio_max": 1.1505,
+    "p_max": 0.4293,
+    "app_dropped_at_p_max": "al_rajhi",
+    "n_fits_p_below_alpha": 2,
+    "n_fits": 18
+   },
+   "post_salary_week [month_fe]": {
+    "odds_ratio_min": 1.0299,
+    "odds_ratio_max": 1.2411,
+    "p_max": 0.6602,
+    "app_dropped_at_p_max": "barq",
+    "n_fits_p_below_alpha": 17,
+    "n_fits": 18
+   },
+   "salary_week [spline]": {
+    "odds_ratio_min": 1.0399,
+    "odds_ratio_max": 1.1518,
+    "p_max": 0.5707,
+    "app_dropped_at_p_max": "al_rajhi",
+    "n_fits_p_below_alpha": 1,
+    "n_fits": 18
+   },
+   "post_salary_week [spline]": {
+    "odds_ratio_min": 1.1003,
+    "odds_ratio_max": 1.2387,
+    "p_max": 0.1182,
+    "app_dropped_at_p_max": "barq",
+    "n_fits_p_below_alpha": 17,
+    "n_fits": 18
+   },
+   "ramadan_week [spline]": {
+    "odds_ratio_min": 0.933,
+    "odds_ratio_max": 1.1874,
+    "p_max": 0.9823,
+    "app_dropped_at_p_max": "sab",
+    "n_fits_p_below_alpha": 1,
+    "n_fits": 18
+   },
+   "eid_week [spline]": {
+    "odds_ratio_min": 0.9919,
+    "odds_ratio_max": 1.093,
+    "p_max": 0.9126,
+    "app_dropped_at_p_max": "barq",
+    "n_fits_p_below_alpha": 0,
+    "n_fits": 18
+   },
+   "pos_peak_week [spline]": {
+    "odds_ratio_min": 1.1068,
+    "odds_ratio_max": 1.174,
+    "p_max": 0.0868,
+    "app_dropped_at_p_max": "barq",
+    "n_fits_p_below_alpha": 17,
+    "n_fits": 18
+   },
+   "pos_peak_week [month_fe]": {
+    "odds_ratio_min": 1.08,
+    "odds_ratio_max": 1.135,
+    "p_max": 0.0844,
+    "app_dropped_at_p_max": "barq",
+    "n_fits_p_below_alpha": 16,
+    "n_fits": 18
+   }
+  },
+  "bridge_sensitivity_dropped_weeks": "2025-08-03, 2025-08-31",
+  "bridge_tests": {
+   "pooled_model | eid_week [spline]": {
+    "odds_ratio": 1.0589,
+    "ci": [
+     0.8962,
+     1.2512
+    ],
+    "p": 0.5015,
+    "converged": true
+   },
+   "pooled_model | pos_peak_week [month_fe]": {
+    "odds_ratio": 1.1187,
+    "ci": [
+     1.0203,
+     1.2266
+    ],
+    "p": 0.0169,
+    "converged": true
+   },
+   "pooled_model | pos_peak_week [spline]": {
+    "odds_ratio": 1.1561,
+    "ci": [
+     1.0401,
+     1.2849
+    ],
+    "p": 0.0071,
+    "converged": true
+   },
+   "pooled_model | post_salary_week [month_fe]": {
+    "odds_ratio": 1.1653,
+    "ci": [
+     1.0394,
+     1.3064
+    ],
+    "p": 0.0087,
+    "converged": true
+   },
+   "pooled_model | post_salary_week [spline]": {
+    "odds_ratio": 1.2089,
+    "ci": [
+     1.0536,
+     1.3871
+    ],
+    "p": 0.0069,
+    "converged": true
+   },
+   "pooled_model | ramadan_week [spline]": {
+    "odds_ratio": 0.9906,
+    "ci": [
+     0.8583,
+     1.1432
+    ],
+    "p": 0.897,
+    "converged": true
+   },
+   "pooled_model | salary_week [month_fe]": {
+    "odds_ratio": 1.1147,
+    "ci": [
+     0.9895,
+     1.2558
+    ],
+    "p": 0.074,
+    "converged": true
+   },
+   "pooled_model | salary_week [spline]": {
+    "odds_ratio": 1.1164,
+    "ci": [
+     0.9782,
+     1.2741
+    ],
+    "p": 0.1025,
+    "converged": true
+   },
+   "pooled_model_robustness | pos_peak_week [month_fe]": {
+    "odds_ratio": 1.1362,
+    "ci": [
+     1.0188,
+     1.2672
+    ],
+    "p": 0.0218,
+    "converged": true
+   },
+   "pooled_model_robustness | post_salary_week [month_fe]": {
+    "odds_ratio": 1.2017,
+    "ci": [
+     1.0501,
+     1.3751
+    ],
+    "p": 0.0076,
+    "converged": true
+   },
+   "pooled_model_robustness | salary_week [month_fe]": {
+    "odds_ratio": 1.1221,
+    "ci": [
+     0.978,
+     1.2873
+    ],
+    "p": 0.1004,
+    "converged": true
+   },
+   "pooled_model_sensitivity | eid_week [spline]": {
+    "odds_ratio": 1.0792,
+    "ci": [
+     0.8809,
+     1.3223
+    ],
+    "p": 0.4619,
+    "converged": true
+   },
+   "pooled_model_sensitivity | pos_peak_week [month_fe]": {
+    "odds_ratio": 1.0867,
+    "ci": [
+     0.9943,
+     1.1877
+    ],
+    "p": 0.0667,
+    "converged": true
+   },
+   "pooled_model_sensitivity | pos_peak_week [spline]": {
+    "odds_ratio": 1.1083,
+    "ci": [
+     1.0048,
+     1.2224
+    ],
+    "p": 0.0397,
+    "converged": true
+   },
+   "pooled_model_sensitivity | post_salary_week [month_fe]": {
+    "odds_ratio": 1.0835,
+    "ci": [
+     0.9708,
+     1.2093
+    ],
+    "p": 0.1523,
+    "converged": true
+   },
+   "pooled_model_sensitivity | post_salary_week [spline]": {
+    "odds_ratio": 1.1048,
+    "ci": [
+     0.9906,
+     1.2321
+    ],
+    "p": 0.0734,
+    "converged": true
+   },
+   "pooled_model_sensitivity | ramadan_week [spline]": {
+    "odds_ratio": 0.9409,
+    "ci": [
+     0.8218,
+     1.0773
+    ],
+    "p": 0.3779,
+    "converged": true
+   },
+   "pooled_model_sensitivity | salary_week [month_fe]": {
+    "odds_ratio": 1.1179,
+    "ci": [
+     1.0006,
+     1.249
+    ],
+    "p": 0.0487,
+    "converged": true
+   },
+   "pooled_model_sensitivity | salary_week [spline]": {
+    "odds_ratio": 1.115,
+    "ci": [
+     0.9769,
+     1.2727
+    ],
+    "p": 0.1067,
+    "converged": true
+   }
+  },
+  "bridge_weekly": {
+   "rows": 1820,
+   "reviews": 62242,
+   "market_failure_mean_prob": 0.05925638163096662,
+   "market_failure_argmax_share": 0.06412069020918351,
+   "market_failure_hard_share": 0.03283956171074194
+  },
+  "scorecard": {
+   "rows": 342,
+   "window_reviews": 62559
+  },
+  "privacy": {
+   "string_cells": 1677,
+   "review_texts_sharing_a_6word_run_with_a_mart": 0,
+   "law_articles_sharing_a_7word_run_with_a_mart_excluding_titles": 0,
+   "verified_uids_checked": 618
+  }
+ },
+ "environment": {
+  "pandas": "3.1.2",
+  "numpy": "2.4.6",
+  "pyarrow": "26.0.1",
+  "statsmodels": "0.15.0",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.17.1",
+  "duckdb": "2.0.1",
+  "python": "3.11.9"
+ }
+}

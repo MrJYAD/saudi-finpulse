@@ -1,0 +1,14 @@
+# Never publish: raw data, review text, gated law text, salts, models, envs (see GATE1 H1)
+.venv/
+data/raw/
+data/processed/reviews/
+data/processed/labeling/
+data/processed/laws/articles.parquet
+models/
+*.duckdb
+**/.salt
+**/.cache/
+__pycache__/
+*.pyc
+.env
+data/processed/labeling/verified_candidates/

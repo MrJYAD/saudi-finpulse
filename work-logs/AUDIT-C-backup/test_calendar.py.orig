@@ -1,0 +1,106 @@
+"""Assertions for calendar tables. Run: .venv\Scripts\python.exe scripts\test_calendar.py"""
+import datetime as dt
+from pathlib import Path
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+C = ROOT / "data" / "processed" / "calendar"
+d = pd.read_parquet(C / "cal_daily.parquet")
+w = pd.read_parquet(C / "cal_weekly.parquet")
+m = pd.read_parquet(C / "cal_monthly.parquet")
+ev = pd.read_parquet(C / "cal_events.parquet")
+D = lambda s: pd.Timestamp(s)
+row = lambda s: d[d.date == D(s)].iloc[0]
+
+# structure
+assert len(d) == (dt.date(2027, 12, 31) - dt.date(2015, 1, 1)).days + 1
+assert d.date.is_unique and d.date.is_monotonic_increasing
+assert d.hijri_umm_al_qura_note.str.contains("1 day").all()
+
+# Ramadan first day (Saudi Supreme Court / Royal Court announcements; SPA)
+RAMADAN_START = {2018: "2018-05-17", 2019: "2019-05-06", 2020: "2020-04-24", 2021: "2021-04-13",
+                 2022: "2022-04-02", 2023: "2023-03-23", 2024: "2024-03-11", 2025: "2025-03-01",
+                 2026: "2026-02-18"}
+for y, s in RAMADAN_START.items():
+    r = d[(d.year == y) & d.is_ramadan]
+    assert r.date.min() == D(s), (y, r.date.min(), s)
+    assert row(s).ramadan_day_num == 1
+assert row("2025-03-29").ramadan_day_num == 29 and not row("2025-03-30").is_ramadan
+# Eid al-Fitr day 1 (1 Shawwal): 2018 Jun15, 2025 Mar30, 2026 Mar20 verified online
+for s in ["2018-06-15", "2025-03-30", "2026-03-20"]:
+    r = row(s); assert r.hijri_month == 10 and r.hijri_day == 1 and r.is_eid_fitr_holiday and not r.is_ramadan
+# Fitr window rule: 29 Ramadan -> 4 Shawwal  (2025: Mar 29 .. Apr 2)
+f = d[(d.year == 2025) & d.is_eid_fitr_holiday].date
+assert f.min() == D("2025-03-29") and f.max() == D("2025-04-02")
+# Eid al-Adha 10 Dhu al-Hijjah: 2025-06-06, 2026-05-27 (MoF notes 27 May 2026 = 10 DhH)
+for s in ["2025-06-06", "2026-05-27"]:
+    r = row(s); assert r.hijri_month == 12 and r.hijri_day == 10 and r.is_eid_adha_holiday and r.is_hajj_days
+a = d[(d.year == 2025) & d.is_eid_adha_holiday].date
+assert a.min() == D("2025-06-05") and a.max() == D("2025-06-09")
+assert (d[(d.year == 2025) & d.is_hajj_days].date.min() == D("2025-06-04"))
+assert d[d.is_hajj_days].groupby("year").size().le(6).all()
+
+# weekend: Fri+Sat
+assert row("2025-06-06").is_weekend_ksa and row("2025-06-07").is_weekend_ksa
+assert not row("2025-06-05").is_weekend_ksa and not row("2025-06-08").is_weekend_ksa
+
+# Fixed holidays
+assert row("2024-09-23").is_national_day
+assert row("2022-02-22").is_founding_day and not row("2021-02-22").is_founding_day
+
+# payday rule: MoF 2026 schedule (ajel.sa/guide/salaries/payment-date quoting MoF)
+MOF_2026 = ["2026-01-27", "2026-02-26", "2026-03-26", "2026-04-27", "2026-05-24", "2026-06-28",
+            "2026-07-27", "2026-08-27", "2026-09-27", "2026-10-27", "2026-11-26", "2026-12-27"]
+got = d[d.is_gov_payday & (d.year == 2026)].date.dt.strftime("%Y-%m-%d").tolist()
+assert got == MOF_2026, got
+# exactly one payday per month from Oct 2016, none before
+pp = d[d.is_gov_payday]
+assert pp.date.min() >= D("2016-10-01") and (pp.groupby(["year", "month"]).size() == 1).all()
+assert pp.groupby(["year", "month"]).ngroups == len(d[d.date >= "2016-10-01"].groupby(["year", "month"]))
+# shifted months: Fri 27th -> Thu ; Sat 27th -> Sun 28th
+assert row("2025-09-28").is_gov_payday and row("2025-09-27").payday_weekend_shift
+assert row("2025-06-26").is_gov_payday and row("2025-06-27").payday_weekend_shift
+assert row("2025-08-27").is_gov_payday and not row("2025-08-27").payday_weekend_shift
+assert (d[d.is_gov_payday].is_salary_window | True).all()
+assert row("2025-03-25").is_salary_window and not row("2025-03-24").is_salary_window
+
+# school
+assert d[d.is_back_to_school_week & (d.year == 2025)].date.min() == D("2025-08-24")
+assert d[d.is_back_to_school_week & (d.year == 2024)].date.min() == D("2024-08-18")
+assert set(d.school_date_confidence) >= {"high", "medium", "low", "unknown", "none"}
+
+# covid
+assert row("2020-04-10").covid_phase == "lockdown" and row("2020-06-01").covid_phase == "reopening"
+assert row("2019-12-01").covid_phase == "none" and row("2020-06-21").covid_phase == "none"
+
+# events / regimes
+EXPECT = {"2018-01-01": "E03_VAT_5", "2020-07-01": "E05_VAT_15", "2020-11-24": "E06_SAMA_TO_SCB",
+          "2021-02-20": "E07_SARIE_LAUNCH", "2022-02-22": "E08_FOUNDING_DAY", "2019-02-19": "E04_APPLE_PAY_KSA"}
+for s, e in EXPECT.items():
+    assert row(s).event_id == e, (s, row(s).event_id)
+assert d.event_id.notna().sum() == 7  # 8 events, E01 (2013) is before the window
+assert d.regulatory_regime_id.is_monotonic_increasing and d.regulatory_regime_id.max() == 7
+assert row("2017-12-31").regulatory_regime_id == 1 and row("2018-01-01").regulatory_regime_id == 2
+assert row("2027-12-31").regulatory_regime_id == 7
+
+# weekly
+for wd in ["iso", "sat", "sun"]:
+    x = w[w.week_def == wd]
+    assert x.week_start.is_unique
+    first_dow = {"iso": 0, "sat": 5, "sun": 6}[wd]
+    assert (x.week_start.dt.day_of_week == first_dow).all()
+    assert ((x.week_end - x.week_start).dt.days == 6).all()
+    # day totals preserved
+    assert x.ramadan_days_in_week.sum() == d.is_ramadan.sum()
+    assert x.eid_fitr_days_in_week.sum() == d.is_eid_fitr_holiday.sum()
+    assert x.has_gov_payday.sum() == d.is_gov_payday.sum()
+    assert x.is_partial_week.sum() <= 2
+# monthly
+assert len(m) == 13 * 12
+assert m.ramadan_days_in_month.sum() == d.is_ramadan.sum()
+assert m.set_index("month_start").loc["2025-03-01", "ramadan_days_in_month"] == 29
+assert m.set_index("month_start").loc["2025-06-01", "eid_adha_in_month"]
+assert m[m.is_q4].month_start.dt.month.isin([10, 11, 12]).all()
+assert m.n_business_days.le(23).all() and m.n_weekend_days.between(8, 10).all()
+assert ev.shape[0] == 8
+print("ALL CALENDAR TESTS PASSED")

@@ -1,0 +1,142 @@
+{
+ "sector:Food & Beverages": {
+  "hist_id": "sama_pos_m__hist_sector__beverage_food__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__food_beverages__val",
+  "splice_ratio_w3_over_w1": 1.0010609159166748,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Restaurants & Cafes": {
+  "hist_id": "sama_pos_m__hist_sector__restaurants_caf_s__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__restaurants_caf_s__val",
+  "splice_ratio_w3_over_w1": 0.8621539213750967,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Apparel": {
+  "hist_id": "sama_pos_m__hist_sector__clothing_footwear__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__apparel_clothing_accessories__val",
+  "splice_ratio_w3_over_w1": 1.0603983975536906,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Transportation": {
+  "hist_id": "sama_pos_m__hist_sector__transportation__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__transportation__val",
+  "splice_ratio_w3_over_w1": 1.345708669338694,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Health": {
+  "hist_id": "sama_pos_m__hist_sector__health__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__health__val",
+  "splice_ratio_w3_over_w1": 1.1764243180735448,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Furniture": {
+  "hist_id": "sama_pos_m__hist_sector__furniture__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__furniture_home_supplies__val",
+  "splice_ratio_w3_over_w1": 1.5016405507144392,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Construction": {
+  "hist_id": "sama_pos_m__hist_sector__construction_building_materials__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__construction_building_materials__val",
+  "splice_ratio_w3_over_w1": 1.236360002705149,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Jewelry": {
+  "hist_id": "sama_pos_m__hist_sector__jewelry__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__jewelry__val",
+  "splice_ratio_w3_over_w1": 1.0672125277622087,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Recreation & Culture": {
+  "hist_id": "sama_pos_m__hist_sector__recreation_culture__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__recreation_culture__val",
+  "splice_ratio_w3_over_w1": 1.2706878282266931,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "sector:Hotels": {
+  "hist_id": "sama_pos_m__hist_sector__hotels__val",
+  "w3_id": "sama_pos_m__city_x_sector__total__hotels__val",
+  "splice_ratio_w3_over_w1": 1.0019943374802676,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Riyadh": {
+  "hist_id": "sama_pos_m__hist_city__riyadh__val",
+  "w3_id": "sama_pos_m__city_x_sector__riyadh__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Jeddah": {
+  "hist_id": "sama_pos_m__hist_city__jeddah__val",
+  "w3_id": "sama_pos_m__city_x_sector__jeddah__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Dammam": {
+  "hist_id": "sama_pos_m__hist_city__dammam__val",
+  "w3_id": "sama_pos_m__city_x_sector__dammam__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Makkah": {
+  "hist_id": "sama_pos_m__hist_city__makkah__val",
+  "w3_id": "sama_pos_m__city_x_sector__makkah__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Al-Madinah": {
+  "hist_id": "sama_pos_m__hist_city__al_madinah__val",
+  "w3_id": "sama_pos_m__city_x_sector__al_madinah__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Buraidah": {
+  "hist_id": "sama_pos_m__hist_city__buraidah__val",
+  "w3_id": "sama_pos_m__city_x_sector__buraidah__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Tabuk": {
+  "hist_id": "sama_pos_m__hist_city__tabuk__val",
+  "w3_id": "sama_pos_m__city_x_sector__tabuk__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Hail": {
+  "hist_id": "sama_pos_m__hist_city__hail__val",
+  "w3_id": "sama_pos_m__city_x_sector__hail__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Abha": {
+  "hist_id": "sama_pos_m__hist_city__abha__val",
+  "w3_id": "sama_pos_m__city_x_sector__abha__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ },
+ "city:Jazan": {
+  "hist_id": "sama_pos_m__hist_city__jazan__val",
+  "w3_id": "sama_pos_m__city_x_sector__jazan__total__val",
+  "splice_ratio_w3_over_w1": 1.0,
+  "holdout_start": "2025-12-01",
+  "last": "2026-11-01"
+ }
+}

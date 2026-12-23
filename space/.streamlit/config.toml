@@ -1,0 +1,33 @@
+[server]
+headless = true
+runOnSave = false
+fileWatcherType = "none"
+maxUploadSize = 1
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "type"
+
+[theme]
+base = "light"
+primaryColor = "#0A5F4E"
+backgroundColor = "#F7F8F5"
+secondaryBackgroundColor = "#ECEFEA"
+textColor = "#16201C"
+linkColor = "#0A5F4E"
+borderColor = "#DCE1DA"
+codeBackgroundColor = "#EEF1EC"
+font = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+headingFont = "'Reem Kufi':https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+baseRadius = "6px"
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+chartCategoricalColors = ["#008463", "#3A6FD8", "#E46F2E", "#C2448F", "#4A3FB0", "#D08B00", "#8A5B00", "#5C6762"]
+chartSequentialColors = ["#EEF6F2", "#D3EBE1", "#B0DACA", "#86C4AE", "#5BAA90", "#368F74", "#1B755C", "#0D5E49", "#074837", "#043428"]
+dataframeHeaderBackgroundColor = "#ECEFEA"
+dataframeBorderColor = "#DCE1DA"

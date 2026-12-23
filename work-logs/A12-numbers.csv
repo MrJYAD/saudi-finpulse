@@ -1,0 +1,310 @@
+number,appears_in,what_it_is,source_log,source_line,source_excerpt
+"62,559",README.md,Google Play Arabic usable reviews in the common window (cross-app n),work-logs/A8b-marts.md,75,"Google Play, Arabic, usable (`common_window.filter_common`): 62,559 reviews | cross-app comparisons only here |"
+"62,559",space/README.md,Google Play Arabic usable reviews in the common window (cross-app n),work-logs/A8b-marts.md,75,"Google Play, Arabic, usable (`common_window.filter_common`): 62,559 reviews | cross-app comparisons only here |"
+"62,559",reports/exec-memo.md,Google Play Arabic usable reviews in the common window (cross-app n),work-logs/A8b-marts.md,75,"Google Play, Arabic, usable (`common_window.filter_common`): 62,559 reviews | cross-app comparisons only here |"
+"62,559",docs/DATASET-CARD.md,Google Play Arabic usable reviews in the common window (cross-app n),work-logs/A8b-marts.md,75,"Google Play, Arabic, usable (`common_window.filter_common`): 62,559 reviews | cross-app comparisons only here |"
+"62,559",reports/x-drafts.md,Google Play Arabic usable reviews in the common window (cross-app n),work-logs/A8b-marts.md,75,"Google Play, Arabic, usable (`common_window.filter_common`): 62,559 reviews | cross-app comparisons only here |"
+2025-03-01,README.md,common window start,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2025-03-01,space/README.md,common window start,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2025-03-01,reports/exec-memo.md,common window start,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2025-03-01,docs/DATASET-CARD.md,common window start,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2026-11-30,README.md,common window end,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2026-11-30,space/README.md,common window end,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2026-11-30,reports/exec-memo.md,common window end,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+2026-11-30,docs/DATASET-CARD.md,common window end,work-logs/A8b-marts.md,75,"| window | COMMON_WINDOW 2025-03-01..2026-11-30, Google Play, Arabic, usable (`common_window.filter_common`):"
+18 banking,README.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+18 banking,space/README.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+18 banking,reports/exec-memo.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+18 Saudi banking,docs/DATASET-CARD.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+18 apps,README.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+18 apps,reports/exec-memo.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+18 apps,docs/DATASET-CARD.md,apps covered,work-logs/A11-plan-audit.md,49,Vision Bank added; drop apps under ~300 Arabic reviews | ✅ | 18 apps. All have ≥ 316 reviews in the common window (smallest: tiqmo
+"302,426",README.md,reviews collected / scanned by the export privacy check,work-logs/A10-QA.md,38,"`b56bc3854a4c76d5…`). The privacy checks inside the export are all 0 (302,426 reviews and 16,259 articles scanned). |"
+"302,426",space/README.md,reviews collected / scanned by the export privacy check,work-logs/A10-QA.md,38,"`b56bc3854a4c76d5…`). The privacy checks inside the export are all 0 (302,426 reviews and 16,259 articles scanned). |"
+"302,426",docs/DATASET-CARD.md,reviews collected / scanned by the export privacy check,work-logs/A10-QA.md,38,"`b56bc3854a4c76d5…`). The privacy checks inside the export are all 0 (302,426 reviews and 16,259 articles scanned). |"
+2016-01,README.md,monthly POS series start,work-logs/A10-QA.md,164,| 25 | POS | Monthly span (POS tiles card) | monthly 2016-01 to 2026-11 (131 months) | 131 | A2/AUDIT-B: monthly 2016..2026-11
+2016-01,reports/exec-memo.md,monthly POS series start,work-logs/A10-QA.md,164,| 25 | POS | Monthly span (POS tiles card) | monthly 2016-01 to 2026-11 (131 months) | 131 | A2/AUDIT-B: monthly 2016..2026-11
+2016-01,docs/DATASET-CARD.md,monthly POS series start,work-logs/A10-QA.md,164,| 25 | POS | Monthly span (POS tiles card) | monthly 2016-01 to 2026-11 (131 months) | 131 | A2/AUDIT-B: monthly 2016..2026-11
+2026-11 (131 months),README.md,monthly POS series end and length,work-logs/A10-QA.md,164,25 | POS | Monthly span (POS tiles card) | monthly 2016-01 to 2026-11 (131 months) | 131 | A2/AUDIT-B: monthly 2016..2026-11 | ✅ |
+2026-12,reports/exec-memo.md,weekly POS series end used in the models,work-logs/AUDIT-E.md,88,"5. **National weekly calendar effects** (2020-08..2026-12, vs an ordinary day/week of the same season and trend):"
+2026-12,docs/DATASET-CARD.md,weekly POS series end used in the models,work-logs/AUDIT-E.md,88,"5. **National weekly calendar effects** (2020-08..2026-12, vs an ordinary day/week of the same season and trend):"
+68%,README.md,weekly Ramadan/Eid MAE reduction from Hijri terms (backtest),work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons;"
+68%,space/README.md,weekly Ramadan/Eid MAE reduction from Hijri terms (backtest),work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons;"
+68%,reports/exec-memo.md,weekly Ramadan/Eid MAE reduction from Hijri terms (backtest),work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons;"
+68%,reports/x-drafts.md,weekly Ramadan/Eid MAE reduction from Hijri terms (backtest),work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons;"
+53–76%,README.md,95% CI of the 68% reduction,work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25)."
+53–76%,space/README.md,95% CI of the 68% reduction,work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25)."
+53–76%,reports/exec-memo.md,95% CI of the 68% reduction,work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25)."
+53–76%,reports/x-drafts.md,95% CI of the 68% reduction,work-logs/AUDIT-E.md,82,"Ramadan/Eid:** calendar (Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25)."
+p = 0.009; 22 distinct weeks,README.md,DM p-value and distinct Ramadan/Eid weeks,work-logs/AUDIT-E.md,82,"(Hijri) terms cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week"
+22 weeks,space/README.md,distinct Ramadan/Eid weeks in the backtest,work-logs/AUDIT-E.md,82,"cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week"
+22 weeks,reports/exec-memo.md,distinct Ramadan/Eid weeks in the backtest,work-logs/AUDIT-E.md,82,"cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week"
+22 weeks,reports/x-drafts.md,distinct Ramadan/Eid weeks in the backtest,work-logs/AUDIT-E.md,82,"cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week"
+22 أسبوع,reports/x-drafts.md,distinct Ramadan/Eid weeks in the backtest,work-logs/AUDIT-E.md,82,"cut forecast error by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week"
+3 seasons,README.md,Ramadan seasons improved (3 of 3),work-logs/AUDIT-E.md,82,"by **68%** (MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week"
+2023–25,README.md,weekly backtest years,work-logs/AUDIT-E.md,82,"(MAE, 95% CI 53–76%, p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without"
+2026 holdout,README.md,the 2026 holdout,work-logs/AUDIT-E.md,82,"p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and"
+2026 holdout,space/README.md,the 2026 holdout,work-logs/AUDIT-E.md,82,"p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and"
+2026 holdout,reports/exec-memo.md,the 2026 holdout,work-logs/AUDIT-E.md,82,"p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and"
+2026 holdout,docs/DATASET-CARD.md,the 2026 holdout,work-logs/AUDIT-E.md,82,"p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and"
+2026 holdout,reports/x-drafts.md,the 2026 holdout,work-logs/AUDIT-E.md,82,"p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and"
+7 Ramadan/Eid weeks,README.md,Ramadan/Eid weeks in the 2026 holdout,work-logs/AUDIT-E.md,82,Ramadan/Eid-week MASE was 1.23 without calendar and 0.68 with it (7 weeks).
+1.23 without,README.md,holdout Ramadan/Eid-week MASE without calendar terms,work-logs/AUDIT-E.md,82,2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and 0.68 with it (7 weeks).
+0.68 with,README.md,holdout Ramadan/Eid-week MASE with calendar terms,work-logs/AUDIT-E.md,82,agrees: Ramadan/Eid-week MASE was 1.23 without calendar and 0.68 with it (7 weeks).
+2026,reports/x-drafts.md,holdout year (Arabic thread),work-logs/AUDIT-E.md,82,"p=0.009; 22 distinct weeks, 3/3 seasons; backtest 2023–25). The 2026 holdout agrees: Ramadan/Eid-week MASE was 1.23 without calendar and"
+error by 32%,README.md,monthly Ramadan/Eid MAE reduction (backtest),work-logs/AUDIT-E.md,87,"4. **Monthly calendar terms:** helpful in the backtest (−32% MAE in Ramadan/Eid months, p=0.051) but **NOT confirmed on the holdout**"
+2–47%,README.md,"95% CI of the monthly reduction, rounded from [2.4, 46.6]",work-logs/AUDIT-E.md,26,"**−67.78% MAE [52.7, 75.8], p=0.0086, 3/3**. Monthly: **−32.07% [2.4, 46.6], p=0.0507, 4/4**. Payday, normal weeks −29.9% p=0.0004; +school"
+p = 0.051,README.md,DM p-value of the monthly reduction,work-logs/AUDIT-E.md,87,"terms:** helpful in the backtest (−32% MAE in Ramadan/Eid months, p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs"
+13 months,README.md,Ramadan/Eid months in the monthly backtest,work-logs/AUDIT-E.md,108,- **Small samples.** 13 Ramadan/Eid months in the monthly backtest; 3 months and 7 weeks of Ramadan/Eid
+12-month 2026 holdout,README.md,monthly holdout length,work-logs/A11-plan-audit.md,70,"All of it, except that the holdout moved to the latest data: last 12 months (2025-12..2026-11) and last 52 weeks. Weekly horizons run h"
+MASE 0.320,README.md,"monthly holdout MASE, no-calendar SARIMA",work-logs/AUDIT-E.md,87,"months, p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs 0.365). Do not present a monthly calendar gain without this"
+model 0.365,README.md,"monthly holdout MASE, selected calendar model",work-logs/AUDIT-E.md,87,p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs 0.365). Do not present a monthly calendar gain without this sentence.
+(0.662),README.md,"monthly holdout MASE, seasonal naive",work-logs/AUDIT-E.md,86,"- Monthly model: MASE **0.365** vs 0.662, **45% lower MAE** (p=0.029). Show it only together with the"
+(MASE 0.320 against 0.365),README.md,monthly holdout: no-calendar vs calendar MASE,work-logs/AUDIT-E.md,87,"Ramadan/Eid months, p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs 0.365). Do not present a monthly calendar gain without this sentence."
+MASE 0.320 against 0.365,space/README.md,monthly holdout: no-calendar vs calendar MASE,work-logs/AUDIT-E.md,87,"Ramadan/Eid months, p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs 0.365). Do not present a monthly calendar gain without this sentence."
+MASE 0.320 against 0.365,reports/exec-memo.md,monthly holdout: no-calendar vs calendar MASE,work-logs/AUDIT-E.md,87,"Ramadan/Eid months, p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs 0.365). Do not present a monthly calendar gain without this sentence."
+MASE 0.320 against 0.365,docs/DATASET-CARD.md,monthly holdout: no-calendar vs calendar MASE,work-logs/AUDIT-E.md,87,"Ramadan/Eid months, p=0.051) but **NOT confirmed on the holdout** (no-calendar 0.320 vs 0.365). Do not present a monthly calendar gain without this sentence."
+23%** (95% CI 21–25%),README.md,salary-week uplift and CI,work-logs/AUDIT-E.md,89,"- salary week **+23%** [21, 25] (whole week);"
+23% (95% CI 21–25%),reports/exec-memo.md,salary-week uplift and CI,work-logs/AUDIT-E.md,89,"- salary week **+23%** [21, 25] (whole week);"
+23% above,reports/x-drafts.md,salary-week uplift,work-logs/AUDIT-E.md,89,"- salary week **+23%** [21, 25] (whole week);"
+21–25%,reports/x-drafts.md,95% CI of the salary-week uplift,work-logs/AUDIT-E.md,89,"- salary week **+23%** [21, 25] (whole week);"
+بـ23%,reports/x-drafts.md,salary-week uplift (Arabic thread),work-logs/AUDIT-E.md,89,"- salary week **+23%** [21, 25] (whole week);"
+من 21 إلى 25%,reports/x-drafts.md,95% CI of the salary-week uplift (Arabic thread),work-logs/AUDIT-E.md,89,"- salary week **+23%** [21, 25] (whole week);"
+12% (95% CI 10–13%),README.md,week-after-payday uplift and CI,work-logs/AUDIT-E.md,90,"- week after payday **+12%** [10, 13];"
+27% per day (95% CI 16–38%),README.md,Ramadan last-10-nights per-day uplift and CI,work-logs/AUDIT-E.md,91,"- Ramadan last-10 nights **+27% per day** [16, 38];"
+27% per day (95% CI 16–38%),reports/exec-memo.md,Ramadan last-10-nights per-day uplift and CI,work-logs/AUDIT-E.md,91,"- Ramadan last-10 nights **+27% per day** [16, 38];"
+333 weeks,README.md,weeks of national weekly POS in the effect models,work-logs/A10-QA.md,166,"salary week +23% [21, 25]; after payday +12%; last-10 +27% [1… | 333 | AUDIT-E #5: +23 [21,25], +12 [10,13], +27 [16,38], … | ✅ |"
+2020-08 to 2026-12,README.md,span of the weekly effect models,work-logs/AUDIT-E.md,88,"5. **National weekly calendar effects** (2020-08..2026-12, vs an ordinary day/week of the same season and trend):"
+2020–2026,reports/x-drafts.md,span of the weekly effect models (years),work-logs/AUDIT-E.md,88,"5. **National weekly calendar effects** (2020-08..2026-12, vs an ordinary day/week of the same season and trend):"
+1.23%,README.md,"rage-quit index, share of reviews",work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.23%,space/README.md,"rage-quit index, share of reviews",work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.23%,reports/exec-memo.md,"rage-quit index, share of reviews",work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.23%,reports/x-drafts.md,"rage-quit index, share of reviews",work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.15–1.32%,README.md,95% CI of the rage-quit index,work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.15–1.32%,space/README.md,95% CI of the rage-quit index,work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.15–1.32%,reports/exec-memo.md,95% CI of the rage-quit index,work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+1.15–1.32%,reports/x-drafts.md,95% CI of the rage-quit index,work-logs/A8b-marts.md,142,"- **R1 rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75)."
+"771 of 62,559",README.md,reviews above the rage-quit threshold,work-logs/A8b-marts.md,142,"rage-quit index:** 1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75). Quit or considering: 1.89% [1.78%,"
+0.2% (n = 814),README.md,lowest app rage-quit rate and its n,work-logs/A8b-marts.md,145,"- Lowest: ANB 0.2% [0.1%, 0.9%] (n = 814), Aljazira 0.4% [0.15%, 1.0%] (n = 1,011), Al Rajhi 0.7% [0.6%,"
+5.4% (n = 316),README.md,highest app rage-quit rate and its n,work-logs/A8b-marts.md,144,"- Highest: tiqmo 5.4% [3.4%, 8.4%] (n = 316), d360 3.1% [2.4%, 4.0%] (n = 1,970), urpay 2.5% [1.9%, 3.3%]"
+above 0.75,README.md,rage-quit probability threshold,work-logs/A8b-marts.md,142,"1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75). Quit or considering: 1.89% [1.78%, 2.00%]. This is an index,"
+P = 0.75,space/README.md,rage-quit probability threshold,work-logs/A8b-marts.md,142,"1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75). Quit or considering: 1.89% [1.78%, 2.00%]. This is an index,"
+P(active quit) > 0.75,docs/DATASET-CARD.md,rage-quit probability threshold,work-logs/A8b-marts.md,142,"1.23% [1.15%, 1.32%] of reviews (n = 62,559; 771 reviews with P(active_quit) > 0.75). Quit or considering: 1.89% [1.78%, 2.00%]. This is an index,"
+20–35%,README.md,rage-quit under-count,work-logs/A8b-marts.md,142,"prevalence: recall is about 0.66, so it under-counts by about 20–35%."
+20–35%,docs/DATASET-CARD.md,rage-quit under-count,work-logs/A8b-marts.md,142,"prevalence: recall is about 0.66, so it under-counts by about 20–35%."
+precision 0.93,docs/DATASET-CARD.md,blind-check precision of active_quit at P > 0.75,work-logs/AUDIT-F.md,33,"- active_quit 0.73 [0.58, 0.84] (0.93 at P > 0.75);"
+493 candidates,README.md,migration candidates read,work-logs/A8b-marts.md,82,"(FIX-C `ar_text.load_alias_patterns` / `competitor_hits`). Total: 493 candidates, out of the 1,876 argmax-praise reviews (26%)."
+431 reviews,README.md,verified named flows,work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+89.7%,README.md,verified migration precision,work-logs/A8b-marts.md,112,"442 confirmed, 43 rejected, 8 ambiguous. Strict precision **89.7% [86.7%, 92.0%]**; lenient 91.3%."
+89.7%,reports/exec-memo.md,verified migration precision,work-logs/A8b-marts.md,112,"442 confirmed, 43 rejected, 8 ambiguous. Strict precision **89.7% [86.7%, 92.0%]**; lenient 91.3%."
+86.7–92.0%,README.md,95% CI of verified migration precision,work-logs/A8b-marts.md,112,"confirmed, 43 rejected, 8 ambiguous. Strict precision **89.7% [86.7%, 92.0%]**; lenient 91.3%."
+86.7–92.0%,reports/exec-memo.md,95% CI of verified migration precision,work-logs/A8b-marts.md,112,"confirmed, 43 rejected, 8 ambiguous. Strict precision **89.7% [86.7%, 92.0%]**; lenient 91.3%."
+89.7%,space/README.md,verified migration precision,work-logs/A8b-marts.md,112,"442 confirmed, 43 rejected, 8 ambiguous. Strict precision **89.7% [86.7%, 92.0%]**; lenient 91.3%."
+89.7%,docs/DATASET-CARD.md,verified migration precision,work-logs/A8b-marts.md,112,"442 confirmed, 43 rejected, 8 ambiguous. Strict precision **89.7% [86.7%, 92.0%]**; lenient 91.3%."
+76 of the 431,README.md,verified flows that state a move,work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+76 of 431,reports/exec-memo.md,verified flows that state a move,work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+Of 431,reports/x-drafts.md,verified named flows,work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+76 describe,reports/x-drafts.md,verified flows that state a move,work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+من 431,reports/x-drafts.md,verified named flows (Arabic thread),work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+76 بس,reports/x-drafts.md,verified flows that state a move (Arabic thread),work-logs/A8b-marts.md,163,"- 431 verified named flows, 76 of them stated moves."
+165 of 172,README.md,bank-source flows that name another bank,work-logs/A8b-marts.md,166,- By app type: bank→bank 165 of 172 bank-source flows (95.9%); BNPL→BNPL 137 of 138.
+165 of 172,reports/exec-memo.md,bank-source flows that name another bank,work-logs/A8b-marts.md,166,- By app type: bank→bank 165 of 172 bank-source flows (95.9%); BNPL→BNPL 137 of 138.
+137 of 138,README.md,BNPL-source flows that name the other BNPL app,work-logs/A8b-marts.md,166,By app type: bank→bank 165 of 172 bank-source flows (95.9%); BNPL→BNPL 137 of 138.
+137 of 138,reports/exec-memo.md,BNPL-source flows that name the other BNPL app,work-logs/A8b-marts.md,166,By app type: bank→bank 165 of 172 bank-source flows (95.9%); BNPL→BNPL 137 of 138.
+33.9%,README.md,share of named flows going to Al Rajhi,work-logs/A8b-marts.md,164,"- Most named destinations: Al Rajhi 33.9% [29.6%, 38.5%], Tamara 16.2% [13.1%, 20.0%], Tabby 16.0% [12.9%, 19.8%], SNB"
+29.6–38.5%,README.md,95% CI of the Al Rajhi destination share,work-logs/A8b-marts.md,164,"- Most named destinations: Al Rajhi 33.9% [29.6%, 38.5%], Tamara 16.2% [13.1%, 20.0%], Tabby 16.0% [12.9%, 19.8%], SNB"
+"n = 13,929",README.md,Al Rajhi reviews in the window,work-logs/A8b-marts.md,145,"[0.1%, 0.9%] (n = 814), Aljazira 0.4% [0.15%, 1.0%] (n = 1,011), Al Rajhi 0.7% [0.6%, 0.9%] (n = 13,929)."
+69 of the confirmed,reports/exec-memo.md,confirmed migration reviews that ask for parity,work-logs/A8b-marts.md,113,"reasons: praises the other app 276, **states a move or switch 77**, asks for parity 69, calls this app worse 20."
+383 releases of 14 apps,README.md,releases in the post-update test,work-logs/A8b-marts.md,157,"- **R3 post-update** (383 releases of 14 apps, ≥ 50 reviews per window)."
+383 releases of 14 apps,reports/exec-memo.md,releases in the post-update test,work-logs/A8b-marts.md,157,"- **R3 post-update** (383 releases of 14 apps, ≥ 50 reviews per window)."
+−0.53 points,README.md,mean complaint change after releases,work-logs/A8b-marts.md,158,"- Complaint −0.53 pts [−2.48, +0.82]; crash −0.02 pts [−0.71, +0.61]; quit −0.04 pts"
+−0.53 points,reports/exec-memo.md,mean complaint change after releases,work-logs/A8b-marts.md,158,"- Complaint −0.53 pts [−2.48, +0.82]; crash −0.02 pts [−0.71, +0.61]; quit −0.04 pts"
+−2.48 to +0.82,README.md,95% cluster-bootstrap CI of the post-update change,work-logs/A8b-marts.md,158,"- Complaint −0.53 pts [−2.48, +0.82]; crash −0.02 pts [−0.71, +0.61]; quit −0.04 pts [−0.13, +0.05]."
+−2.48 to +0.82,reports/exec-memo.md,95% cluster-bootstrap CI of the post-update change,work-logs/A8b-marts.md,158,"- Complaint −0.53 pts [−2.48, +0.82]; crash −0.02 pts [−0.71, +0.61]; quit −0.04 pts [−0.13, +0.05]."
+30 days before,README.md,pre-release window,work-logs/A11-plan-audit.md,89,"Post-update: −0.53 pts [−2.48, 0.82] over 383 releases, using a 30-day window before and a 14-day window after (checked in the data) |"
+14 days after,README.md,post-release window,work-logs/A11-plan-audit.md,89,"0.82] over 383 releases, using a 30-day window before and a 14-day window after (checked in the data) |"
+45 show a significant rise and 35,README.md,releases with a significant rise / fall,work-logs/A8b-marts.md,159,- 45 releases show a significant complaint rise and 35 a significant fall (BH q < 0.05).
+q < 0.05,README.md,Benjamini-Hochberg threshold,work-logs/A8b-marts.md,159,show a significant complaint rise and 35 a significant fall (BH q < 0.05).
+only 11 are isolated,README.md,isolated releases,work-logs/A8b-marts.md,161,- Isolated releases are too few to read: 11 releases of 5 apps.
+"1,562 app-weeks (62,242 reviews)",README.md,GLM sample,work-logs/A8b-marts.md,184,"quasi-likelihood GLM; app + month FE; cluster-robust SEs by week; 1,562 app-weeks, 62,242 reviews)."
+"1,562 app-weeks",reports/exec-memo.md,GLM sample,work-logs/A8b-marts.md,184,"quasi-likelihood GLM; app + month FE; cluster-robust SEs by week; 1,562 app-weeks, 62,242 reviews)."
+"1.17 (95% CI 1.04–1.31, p = 0.009)",README.md,"week-after-payday odds ratio, CI and p",work-logs/A8b-marts.md,186,"- Week after payday: **OR 1.17 [1.04, 1.31], p = 0.009**."
+"1.17, 95% CI 1.04–1.31",space/README.md,week-after-payday odds ratio and CI,work-logs/A8b-marts.md,186,"- Week after payday: **OR 1.17 [1.04, 1.31], p = 0.009**."
+"1.17, 95% CI 1.04–1.31",reports/exec-memo.md,week-after-payday odds ratio and CI,work-logs/A8b-marts.md,186,"- Week after payday: **OR 1.17 [1.04, 1.31], p = 0.009**."
+"odds ratio 1.17, 95% CI 1.04–1.31",reports/x-drafts.md,week-after-payday odds ratio and CI,work-logs/A8b-marts.md,186,"- Week after payday: **OR 1.17 [1.04, 1.31], p = 0.009**."
+17% higher odds,reports/x-drafts.md,odds ratio 1.17 restated as +17% odds,work-logs/A8b-marts.md,186,"- Week after payday: **OR 1.17 [1.04, 1.31], p = 0.009**."
+1.17 (فترة الثقة: 1.04–1.31),reports/x-drafts.md,week-after-payday odds ratio and CI (Arabic thread),work-logs/A8b-marts.md,186,"- Week after payday: **OR 1.17 [1.04, 1.31], p = 0.009**."
+p = 0.66,README.md,week-after-payday p-value with Barq left out,work-logs/A8b-marts.md,191,"the week-after effect keeps p < 0.05 in 17 of 18 fits, but **without barq p = 0.66**. The payday-week effect without Al Rajhi has p = 0.43."
+p = 0.66,space/README.md,week-after-payday p-value with Barq left out,work-logs/A8b-marts.md,191,"the week-after effect keeps p < 0.05 in 17 of 18 fits, but **without barq p = 0.66**. The payday-week effect without Al Rajhi has p = 0.43."
+p = 0.66,reports/exec-memo.md,week-after-payday p-value with Barq left out,work-logs/A8b-marts.md,191,"the week-after effect keeps p < 0.05 in 17 of 18 fits, but **without barq p = 0.66**. The payday-week effect without Al Rajhi has p = 0.43."
+"4,850",README.md,silver-labelled reviews,work-logs/AUDIT-L.md,4,"`data/processed/labeling/silver/final/*.jsonl`, which holds 25 batches and 4,850 records, checked against `docs/RUBRIC.md` v1.3 and `label_schema.json`"
+"4,850",reports/exec-memo.md,silver-labelled reviews,work-logs/AUDIT-L.md,4,"`data/processed/labeling/silver/final/*.jsonl`, which holds 25 batches and 4,850 records, checked against `docs/RUBRIC.md` v1.3 and `label_schema.json`"
+"4,850",docs/DATASET-CARD.md,silver-labelled reviews,work-logs/AUDIT-L.md,4,"`data/processed/labeling/silver/final/*.jsonl`, which holds 25 batches and 4,850 records, checked against `docs/RUBRIC.md` v1.3 and `label_schema.json`"
+9 classes,README.md,friction classes,work-logs/A6-finetune.md,361,"| friction (9 classes) | **0.782** [0.694, 0.842] | 0.843 [0.743, 0.905] | 0.804 |"
+262,README.md,reviews the two Opus passes disagreed on,work-logs/AUDIT-L.md,262,"| 262 disputed reviews and 283 disputed heads, sided A/B/neither = 160/116/7 (A5d)"
+262,docs/DATASET-CARD.md,reviews the two Opus passes disagreed on,work-logs/AUDIT-L.md,262,"| 262 disputed reviews and 283 disputed heads, sided A/B/neither = 160/116/7 (A5d)"
+302,README.md,reviews re-labelled blind by AUDIT-L,work-logs/AUDIT-L.md,13,"- In a blind, stratified re-label of 302 reviews, the final label was definitely wrong on exactly one head of"
+302,docs/DATASET-CARD.md,reviews re-labelled blind by AUDIT-L,work-logs/AUDIT-L.md,13,"- In a blind, stratified re-label of 302 reviews, the final label was definitely wrong on exactly one head of"
+91.7%,README.md,"AUDIT-L raw agreement, friction",work-logs/AUDIT-L.md,73,| friction | 277/302 = 91.7% | 0.904 | 93.5% |
+95.7%,README.md,"AUDIT-L raw agreement, lowest other head (unmet need)",work-logs/AUDIT-L.md,77,| unmet_need | 289/302 = 95.7% | 0.853 | 96.8% |
+100%,README.md,"AUDIT-L raw agreement, highest other head (escalation)",work-logs/AUDIT-L.md,78,| escalation | 302/302 = 100% | 1.000 | 100% |
+2 labels,README.md,labels fixed by AUDIT-L,work-logs/AUDIT-L.md,16,"- Two clear-cut errors were fixed. Both were v1.3 rule A7 misses, where a forced-update complaint"
+Jyad checked 200 held-out review labels,README.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+Jyad checked 200 held-out review labels,reports/exec-memo.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+200 of the 300,README.md,verified reviews out of the 300 test_human reviews,reports/human-verification.md,15,"| Measure | Weighted to the 300 test_human reviews [95% CI] | Unweighted, the 200 verified [95% CI] | test_silver (n = 250, Opus labels) [95% CI] |"
+all 300 test_human reviews,README.md,population the human-verified scores are weighted to,reports/human-verification.md,15,"| Measure | Weighted to the 300 test_human reviews [95% CI] | Unweighted, the 200 verified [95% CI] | test_silver"
+"changed 2 of 1,200 answers",README.md,answers changed in the VERIFY round,reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+"changed 2 of 1,200 answers",space/README.md,answers changed in the VERIFY round,reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+"changed 2 of 1,200 answers",docs/DATASET-CARD.md,answers changed in the VERIFY round,reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+198 of 200 reviews (99%),README.md,reviews with all six AI answers kept,reports/human-verification.md,47,"| **All 6 answers kept** | 2 / 200 reviews changed | 99.0% | 99.1% [97.8%, 100.0%] |  |  |  |"
+198 of the 200 reviews unchanged,reports/exec-memo.md,reviews with all six AI answers kept,reports/human-verification.md,47,"| **All 6 answers kept** | 2 / 200 reviews changed | 99.0% | 99.1% [97.8%, 100.0%] |  |  |  |"
+"kept 1,198 of 1,200",README.md,"AI answers kept in the VERIFY round (1,200 minus 2 changed)",reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+"kept 1,198 of 1,200",docs/DATASET-CARD.md,"AI answers kept in the VERIFY round (1,200 minus 2 changed)",reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+"kept 1,198 of 1,200",reports/x-drafts.md,"AI answers kept in the VERIFY round (1,200 minus 2 changed)",reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+"وخليت 1,198 من 1,200",reports/x-drafts.md,AI answers kept in the VERIFY round (Arabic thread),reports/human-verification.md,49,- 2 of 1200 answers changed. Kappa is n/a or 0 when one side uses a single class; the AI
+4 of these reviews blind,README.md,reviews labelled blind before the VERIFY round,reports/human-verification.md,58,Jyad labeled 4 of these reviews blind (no AI answer shown) in `human_labels.jsonl` before the VERIFY
+0.753 (95% CI 0.695–0.805),README.md,human-verified headline macro-F1 and CI (weighted),reports/human-verification.md,17,"| A6 headline macro-F1 (5 heads) | 0.753 [0.695, 0.805] | 0.758 [0.700, 0.809] | 0.767 [0.720, 0.879] |"
+0.753 (95% CI 0.695–0.805),space/README.md,human-verified headline macro-F1 and CI (weighted),reports/human-verification.md,17,"| A6 headline macro-F1 (5 heads) | 0.753 [0.695, 0.805] | 0.758 [0.700, 0.809] | 0.767 [0.720, 0.879] |"
+0.753 (95% CI 0.695–0.805),reports/exec-memo.md,human-verified headline macro-F1 and CI (weighted),reports/human-verification.md,17,"| A6 headline macro-F1 (5 heads) | 0.753 [0.695, 0.805] | 0.758 [0.700, 0.809] | 0.767 [0.720, 0.879] |"
+0.753 (95% CI 0.695–0.805),docs/DATASET-CARD.md,human-verified headline macro-F1 and CI (weighted),reports/human-verification.md,17,"| A6 headline macro-F1 (5 heads) | 0.753 [0.695, 0.805] | 0.758 [0.700, 0.809] | 0.767 [0.720, 0.879] |"
+0.753 macro-F1 (95% CI 0.695–0.805),reports/x-drafts.md,human-verified headline macro-F1 and CI (weighted),reports/human-verification.md,17,"| A6 headline macro-F1 (5 heads) | 0.753 [0.695, 0.805] | 0.758 [0.700, 0.809] | 0.767 [0.720, 0.879] |"
+0.753 في macro-F1 (فترة الثقة: 0.695–0.805),reports/x-drafts.md,human-verified headline macro-F1 and CI (Arabic thread),reports/human-verification.md,17,"| A6 headline macro-F1 (5 heads) | 0.753 [0.695, 0.805] | 0.758 [0.700, 0.809] | 0.767 [0.720, 0.879] |"
+4-question mean 0.784 (95% CI 0.730–0.828),README.md,human-verified 4-head mean and CI (weighted),reports/human-verification.md,18,"| A6 4-head mean (no Sharia/fees) | 0.784 [0.730, 0.828] | 0.788 [0.734, 0.833] | 0.834 [0.775, 0.874] |"
+headline by −0.001,README.md,"label effect on the headline: human labels minus Opus prefill, same reviews",reports/human-verification.md,93,"| **Headline (5 heads)** | 0.753 | 0.754 | -0.001 [-0.002, 0.000] | 0% | 0.999 [0.998, 1.000] |"
+0.545 (95% CI 0.399–0.699),README.md,human-verified unmet-need macro-F1 and CI (weighted),reports/human-verification.md,77,"| Unmet need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167"
+0.545 (95% CI 0.399–0.699),reports/exec-memo.md,human-verified unmet-need macro-F1 and CI (weighted),reports/human-verification.md,77,"| Unmet need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167"
+Unmet need scores 0.545,README.md,human-verified unmet-need macro-F1,reports/human-verification.md,77,"| Unmet need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167"
+(macro-F1 0.545),space/README.md,human-verified unmet-need macro-F1,reports/human-verification.md,77,"| Unmet need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167"
+weakest question at 0.545,docs/DATASET-CARD.md,human-verified unmet-need macro-F1,reports/human-verification.md,77,"| Unmet need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167"
+against 0.712,README.md,test_silver unmet-need macro-F1,reports/human-verification.md,77,"need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167 |"
+against 0.712,reports/exec-memo.md,test_silver unmet-need macro-F1,reports/human-verification.md,77,"need | 0.545 [0.399, 0.699] | 0.545 [0.407, 0.701] | 88.9% | 0.712 [0.550, 0.837] | -0.167 |"
+None of the 200 reviews mentions SAMA,README.md,no SAMA / outside-authority case among the verified reviews,reports/human-verification.md,170,"| none | 200 / 300.0 | 200 | 200 | 1.000 | 1.000 | 1.000 [1.000, 1.000] |"
+none of the 200 reviews names SAMA,space/README.md,no SAMA / outside-authority case among the verified reviews,reports/human-verification.md,170,"| none | 200 / 300.0 | 200 | 200 | 1.000 | 1.000 | 1.000 [1.000, 1.000] |"
+none of the 200 checked reviews names SAMA,docs/DATASET-CARD.md,no SAMA / outside-authority case among the verified reviews,reports/human-verification.md,170,"| none | 200 / 300.0 | 200 | 200 | 1.000 | 1.000 | 1.000 [1.000, 1.000] |"
+5-fold CV F1 of 0.775,README.md,escalation cross-validated F1 on silver labels,work-logs/A10-QA.md,179,"| 40 | Method | Escalation CV F1 (note) | 5-fold CV F1 0.775 [0.680, 0.860] | 54 | A6 §11.6: 0.775 [0.680, 0.860] | ✅ |"
+Jyad checked 200 held-out reviews,README.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+Against 200 human-verified reviews,space/README.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+checked 200 held-out reviews,space/README.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+Against 200 other held-out reviews,reports/exec-memo.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+against 200 human-verified test reviews,docs/DATASET-CARD.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+checked 200 other held-out reviews,docs/DATASET-CARD.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+human check of 200 held-out reviews,docs/DATASET-CARD.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+On 200 reviews I checked by hand,reports/x-drafts.md,reviews verified by hand in the VERIFY round,reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+على 200 تقييم راجعتها بنفسي,reports/x-drafts.md,reviews verified by hand in the VERIFY round (Arabic thread),reports/human-verification.md,5,- **Verified:** 200 / 200 reviews by jyad (2026-12-23 to 2026-12-23).
+"4,000 labels",README.md,training labels,work-logs/AUDIT-L.md,260,"crosstab of file split vs `splits.parquet` | ✅ 0 mismatches; 4,000 / 600 / 250 |"
+600 validation,README.md,validation reviews,work-logs/AUDIT-L.md,260,"crosstab of file split vs `splits.parquet` | ✅ 0 mismatches; 4,000 / 600 / 250 |"
+250 held-out,README.md,test_silver reviews,work-logs/A6-finetune.md,357,### 11.4 Selected model on test_silver (eval view; n = 250; non-ambiguous n = 190)
+250 held-out,reports/exec-memo.md,test_silver reviews,work-logs/A6-finetune.md,357,### 11.4 Selected model on test_silver (eval view; n = 250; non-ambiguous n = 190)
+250 held-out,docs/DATASET-CARD.md,test_silver reviews,work-logs/A6-finetune.md,357,### 11.4 Selected model on test_silver (eval view; n = 250; non-ambiguous n = 190)
+250 test reviews,docs/DATASET-CARD.md,test_silver reviews behind the reliability table,work-logs/A6-finetune.md,357,### 11.4 Selected model on test_silver (eval view; n = 250; non-ambiguous n = 190)
+$0.27,README.md,RunPod spend,work-logs/A6-finetune.md,14,- Spend: **$0.27 of the $2.40 cap**. Balance: $3.916.
+0.767 (95% CI 0.720–0.879),README.md,test macro-F1 and CI,work-logs/A6-finetune.md,12,"- test_silver headline macro-F1: **0.767 [0.720, 0.879]**. Zero-shot jeb on the same rows: 0.158."
+0.767 (95% CI 0.720–0.879),reports/exec-memo.md,test macro-F1 and CI,work-logs/A6-finetune.md,12,"- test_silver headline macro-F1: **0.767 [0.720, 0.879]**. Zero-shot jeb on the same rows: 0.158."
+0.767 (95% CI 0.720–0.879),docs/DATASET-CARD.md,test macro-F1 and CI,work-logs/A6-finetune.md,12,"- test_silver headline macro-F1: **0.767 [0.720, 0.879]**. Zero-shot jeb on the same rows: 0.158."
+0.767 (95% CI 0.720–0.879),space/README.md,test macro-F1 and CI,work-logs/A6-finetune.md,12,"- test_silver headline macro-F1: **0.767 [0.720, 0.879]**. Zero-shot jeb on the same rows: 0.158."
+0.158,README.md,zero-shot jeb macro-F1,work-logs/A6-finetune.md,12,"macro-F1: **0.767 [0.720, 0.879]**. Zero-shot jeb on the same rows: 0.158."
+0.158,docs/DATASET-CARD.md,zero-shot jeb macro-F1,work-logs/A6-finetune.md,12,"macro-F1: **0.767 [0.720, 0.879]**. Zero-shot jeb on the same rows: 0.158."
+0.834 (95% CI 0.775–0.874),README.md,mean macro-F1 over 4 questions and CI,work-logs/AUDIT-F.md,96,"- Quote the 4-head mean **0.834 [0.775, 0.874]** beside it."
+4-question mean of 0.834,space/README.md,mean macro-F1 over 4 questions,work-logs/A10-QA.md,175,"| 36 | Method | Mean of 4 questions | 0.834 [0.775, 0.874] | 250 | AUDIT-F §2: 0.834 [0.775, 0.874] | ✅"
+0.78,README.md,plan target macro-F1,work-logs/A11-plan-audit.md,87,"reliability diagram | 🔄 | Headline 0.767 [0.720, 0.879]; the CI includes 0.78 and the point estimate is below it. The 4-question mean is 0.834."
+"142,603",README.md,reviews the model labelled,work-logs/A10-QA.md,180,"| Pipeline counts | 302,426 reviews · 4,850 silver labels · 142,603 predictions |  | A1 302,426; A5d 4,850; A6 142,603 | ✅ |"
+"142,603",docs/DATASET-CARD.md,reviews the model labelled,work-logs/A10-QA.md,180,"| Pipeline counts | 302,426 reviews · 4,850 silver labels · 142,603 predictions |  | A1 302,426; A5d 4,850; A6 142,603 | ✅ |"
+500 random rows,README.md,rows re-scored on CPU,work-logs/AUDIT-F.md,25,- The saved fp16 model re-scores 500 random corpus rows on CPU with argmax agreement of 0.998 to 1.000.
+0.998 to 1.000,README.md,CPU vs GPU argmax agreement,work-logs/AUDIT-F.md,25,re-scores 500 random corpus rows on CPU with argmax agreement of 0.998 to 1.000.
+1.3× to 3.7×,README.md,rare-class overstatement by summed probabilities,work-logs/AUDIT-F.md,38,"- On val+test_silver, Σp exceeds the silver count by 1.3× to 3.7×: active_quit 1.34×, sharia concern 2.7×, considering 3.5×, SAMA"
+1.3× to 3.7×,docs/DATASET-CARD.md,rare-class overstatement by summed probabilities,work-logs/AUDIT-F.md,38,"- On val+test_silver, Σp exceeds the silver count by 1.3× to 3.7×: active_quit 1.34×, sharia concern 2.7×, considering 3.5×, SAMA"
+0.65,README.md,model-only escalation precision (blind check),work-logs/AUDIT-F.md,31,"- SAMA escalation **0.65** [0.47, 0.80];"
+0.29,README.md,hidden-fees cross-validated F1,work-logs/A6-finetune.md,379,- Use the CV figure in 11.6 instead: hidden fees F1 0.29. That class really is weak: 58% of its labeled rows are flagged
+87 of 127,README.md,verified escalation complaints / candidates,work-logs/A10-QA.md,148,| 9 | Churn | Verified complaints to SAMA / an authority | 87 verified reviews | 127 | A8b R6: 87 (127 candidates) | ✅ |
+87 verified,reports/exec-memo.md,verified escalation complaints,work-logs/A8b-marts.md,174,"- 87 verified outside-body complaints (precision 68.5% [60.0%, 75.9%])."
+68.5%,README.md,verified escalation precision,work-logs/A8b-marts.md,97,"87 confirmed, 30 rejected, 10 ambiguous. Strict precision **68.5% [60.0%, 75.9%]**; lenient (ambiguous counted) 76.4%."
+68.5%,reports/exec-memo.md,verified escalation precision,work-logs/A8b-marts.md,97,"87 confirmed, 30 rejected, 10 ambiguous. Strict precision **68.5% [60.0%, 75.9%]**; lenient (ambiguous counted) 76.4%."
+68.5%,space/README.md,verified escalation precision,work-logs/A8b-marts.md,97,"87 confirmed, 30 rejected, 10 ambiguous. Strict precision **68.5% [60.0%, 75.9%]**; lenient (ambiguous counted) 76.4%."
+68.5%,docs/DATASET-CARD.md,verified escalation precision,work-logs/A8b-marts.md,97,"87 confirmed, 30 rejected, 10 ambiguous. Strict precision **68.5% [60.0%, 75.9%]**; lenient (ambiguous counted) 76.4%."
+60.0–75.9%,README.md,95% CI of verified escalation precision,work-logs/A8b-marts.md,97,"confirmed, 30 rejected, 10 ambiguous. Strict precision **68.5% [60.0%, 75.9%]**; lenient (ambiguous counted) 76.4%."
+500 reviews per app,README.md,App Store RSS cap,work-logs/A11-plan-audit.md,79,"Play for long history, App Store for recent snapshots | ✅ | A1 (Apple capped at 500 per app) |"
+500 reviews per app,docs/DATASET-CARD.md,App Store RSS cap,work-logs/A11-plan-audit.md,79,"Play for long history, App Store for recent snapshots | ✅ | A1 (Apple capped at 500 per app) |"
+before 2020,README.md,review cutoff,work-logs/AUDIT-A.md,45,"302,490 raw (Play 294,910 + Apple 7,580). 0 duplicate IDs. 64 rows before 2020-01-01, all SAB, dropped by `CUTOFF`. Expected 302,426 = processed"
+0 of 78,README.md,adversarial PII forms surviving the masker,work-logs/AUDIT-A.md,55,"and 4 real rows held direct identifiers (D1). After the fix: 0 of 78 survive, 14 negative controls are unchanged, and the extended `test_pii`"
+67 unit cases plus 12 data checks,README.md,PII test size,work-logs/AUDIT-A.md,100,"versions, 800 hotlines, `سناب tabby`). `test_pii.py` now runs 67 unit cases on the real `mask()` plus 12 data checks: **PASS**."
+"16,259",space/README.md,law articles scanned by the export privacy check,work-logs/A10-QA.md,38,"privacy checks inside the export are all 0 (302,426 reviews and 16,259 articles scanned). |"
+"16,259",docs/DATASET-CARD.md,law articles scanned by the export privacy check,work-logs/A10-QA.md,38,"privacy checks inside the export are all 0 (302,426 reviews and 16,259 articles scanned). |"
+6-word,space/README.md,review-overlap window of the export check,work-logs/A8b-marts.md,136,"privacy: every string cell of every mart (1,674) | 0 cells share a 6-word run with any review text; 0 long hex runs; none of the 618 verified"
+6-word,docs/DATASET-CARD.md,review-overlap window of the export check,work-logs/A8b-marts.md,136,"privacy: every string cell of every mart (1,674) | 0 cells share a 6-word run with any review text; 0 long hex runs; none of the 618 verified"
+7-word,space/README.md,law-overlap window of the export check,work-logs/A8a-marts.md,56,| No law text in any mart: 7-word shingles of the 511 laws' article text vs every string cell (law titles
+7-word,docs/DATASET-CARD.md,law-overlap window of the export check,work-logs/A8a-marts.md,56,| No law text in any mart: 7-word shingles of the 511 laws' article text vs every string cell (law titles
+0 review IDs,README.md,review IDs found in the Space files,work-logs/A10-QA.md,46,"| review IDs (302,426 uids + 302,490 raw store IDs) | 0 hits |"
+0 review IDs,docs/DATASET-CARD.md,review IDs found in the export,work-logs/A10-QA.md,46,"| review IDs (302,426 uids + 302,490 raw store IDs) | 0 hits |"
+minimum cell of 20,README.md,minimum cell size,work-logs/A8b-marts.md,73,| minimum cells | n ≥ 20 per cell; rage-quit trailing 4 weeks n ≥ 200; post-update ≥ 50 reviews
+fewer than 20 reviews,docs/DATASET-CARD.md,minimum cell size,work-logs/A8b-marts.md,73,| minimum cells | n ≥ 20 per cell; rage-quit trailing 4 weeks n ≥ 200; post-update ≥ 50 reviews
+Ramadan days 1–19,README.md,Hijri category,work-logs/A8a-marts.md,73,"Art 28, amended by RD m/80 1443/08/20 (low; exact; verified) | Ramadan days 1–19 + payday week |"
+Gregorian 27th,README.md,payday rule since 2018,work-logs/AUDIT-C.md,33,"| 8 | Payday is the 27th; Fri→Thu, Sat→Sun | MoF payroll calendars (2020, 2022, 2023"
+15 monthly folds from 2021-12,README.md,monthly backtest origins,work-logs/AUDIT-E.md,23,"holdout | Read `engine.protocol`; checked fold metadata | Monthly: 15 origins 2021-12..2025-06, leads 2–4, targets 2022-02..2025-10. Weekly: 12 quarterly"
+12 weekly folds from 2023-01,README.md,weekly backtest origins,work-logs/AUDIT-E.md,23,"2021-12..2025-06, leads 2–4, targets 2022-02..2025-10. Weekly: 12 quarterly origins from 2023-01-01, plus 37 dense origins. Lead 1 is never scored. Holdout parameters"
+last 12 months and the last 52 weeks,README.md,holdout length,work-logs/A11-plan-audit.md,70,"All of it, except that the holdout moved to the latest data: last 12 months (2025-12..2026-11) and last 52 weeks. Weekly horizons run h = 1..8. The holdout has been ""lightly"
+12 months and 52 weeks,docs/DATASET-CARD.md,holdout length,work-logs/A11-plan-audit.md,70,"All of it, except that the holdout moved to the latest data: last 12 months (2025-12..2026-11) and last 52 weeks. Weekly horizons run h = 1..8. The holdout has been ""lightly"
+exactly 0,README.md,max change from the leakage perturbation test,work-logs/AUDIT-E.md,22,sector:Hotels with the 2024 step | max abs change in q10/q50/q90 = **0 exactly** for all 15. Holdout rolling path: corrupting data after 2026-04
+all 37 output files,README.md,files reproduced byte for byte,work-logs/AUDIT-E.md,21,"starting from an empty output folder (only `_v1/` copied) | **37/37 output files byte-identical**, including every `_bt_*` backtest parquet (A7v2 had only shown"
+--jobs 12,README.md,full forecast run command,work-logs/AUDIT-E.md,21,"| V2 | Reproducible (`run_all.py`) | Full run (`--jobs 12`, ~12 min) in a scratch copy of the project, starting from an"
+about 12 minutes,README.md,full forecast run time,work-logs/AUDIT-E.md,21,"| V2 | Reproducible (`run_all.py`) | Full run (`--jobs 12`, ~12 min) in a scratch copy of the project, starting from an empty output"
+Python 3.11,README.md,Python version,work-logs/A8a-marts.md,10,Python 3.11.9 · pandas 3.1.2 · numpy 2.4.6 · pyarrow 26.0.1 · statsmodels
+exp(7b) − 1,docs/DATASET-CARD.md,weekly per-day uplift convention,work-logs/AUDIT-E.md,52,"drops, and one-day events were mislabelled. The report said exp(7b)−1 ""overstates short or very large effects"". The implied per-day"
+12 label-free marts,README.md,A8a marts,work-logs/A8a-marts.md,135,"- `finpulse.duckdb`: 12 `mart_*` views added, for 50 views in total; the 38 existing views are untouched."
+12 review marts,README.md,A8b marts,work-logs/A8b-marts.md,31,"**DuckDB.** The 12 `mart_review_*` views were added, taking the database from 50 to 62 views. None of"
+"[T−1, T]",README.md,law attribution window,work-logs/A8a-marts.md,62,"- **Window:** [T − 1 period, T]. For monthly changepoints that is the previous month plus month"
+Only 3 monthly changepoints,README.md,changepoints with a medium-relevance law,work-logs/A8a-marts.md,83,"- **Relevance.** Only the three monthly changepoints have relevant co-occurrences, and all are medium tier: finance-adjacent"
+13 high-relevance,README.md,high-tier payments and banking laws,work-logs/A8a-marts.md,83,all are medium tier: finance-adjacent AML/CFT/EXIM-bank laws. None of the 13 high-tier payments/banking/consumer-finance laws has any dated event in
+42 of 42,README.md,on-screen numbers traced in QA,work-logs/A10-QA.md,13,"The numbers on screen are right: 42 of 42 traced values match their marts, an independent recompute and"
+514 laws,README.md,laws in the corpus,work-logs/AUDIT-C.md,80,"Companies, Payments, PDPL, e-commerce and consumer-protection laws | Catalog scan of 514 titles | ✅ All are present (subset IDs below). ⚠ Some consumer-relevant"
+starts on 2025-10-25,README.md,Vision Bank Play coverage start,work-logs/A11-plan-audit.md,49,have ≥ 316 reviews in the common window (smallest: tiqmo 316; Vision Bank only from 2025-10-25) |
+starts on 2025-10-25,space/README.md,Vision Bank Play coverage start,work-logs/A11-plan-audit.md,49,have ≥ 316 reviews in the common window (smallest: tiqmo 316; Vision Bank only from 2025-10-25) |
+2021–2025,README.md,years in which brands launched the new apps,work-logs/AUDIT-A.md,161,"not collected.** 12 Play feeds begin at a *new* app's launch (2021–2025). The brands' legacy apps were not scraped (e.g. BSF `com.bsffm`,"
+SAB is 98% of 2020,README.md,app mix in 2020,work-logs/AUDIT-F.md,178,- 2020: 98% SAB;
+SNB 48% of 2022,README.md,app mix in 2022,work-logs/AUDIT-F.md,180,- 2022: 48% SNB;
+before 2025,README.md,years where national shares mostly measure app mix,work-logs/AUDIT-F.md,183,"**National class-share series before 2025 mostly measure app mix.** Use per-app series, or the COMMON"
+before 2025,docs/DATASET-CARD.md,years where national shares mostly measure app mix,work-logs/AUDIT-F.md,183,"**National class-share series before 2025 mostly measure app mix.** Use per-app series, or the COMMON"
+`mart_review_headlines` | 8 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,53,"| `mart_review_headlines` | 8 × 14 | R1–R8, rebuilt from the marts on every run | 166b72f84bc775a2"
+`mart_review_app_scorecard` | 342 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,52,"| `mart_review_app_scorecard` | 342 × 33 | (18 apps + ALL_APPS) × 18 measures (friction mix 9, churn"
+"18 measures: 9 friction-mix shares, 3 churn-mix shares and 6 summary",docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,52,"`mart_review_app_scorecard` | 342 × 33 | (18 apps + ALL_APPS) × 18 measures (friction mix 9, churn mix 3, summary 6) | 9b411053e15219ce |"
+"`mart_review_ragequit_weekly` | 1,820 |",docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,42,"| `mart_review_ragequit_weekly` | 1,820 × 39 | (18 apps + market_pooled + market_fixed_weight) × 91 Sun–Sat"
+"(18 apps plus 2 market rows) × Sunday–Saturday week, 91 weeks",docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,42,"1,820 × 39 | (18 apps + market_pooled + market_fixed_weight) × 91 Sun–Sat weeks | 299d4a0670f76841 |"
+"`mart_review_post_update_events` | 8,682 |",docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,43,"| `mart_review_post_update_events` | 8,682 × 43 | 1,447 version events × 6 metrics | 9f0afe507546f2de |"
+"1,447 events × 6 metrics",docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,43,"| `mart_review_post_update_events` | 8,682 × 43 | 1,447 version events × 6 metrics | 9f0afe507546f2de |"
+`mart_review_post_update_summary` | 342 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,44,| `mart_review_post_update_summary` | 342 × 27 | 3 bases × (18 apps + ALL_APPS) × 6 metrics | 9b4f068522e48f41
+`mart_review_migration_matrix` | 362 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,45,"| `mart_review_migration_matrix` | 362 × 35 | from_app (18 + ALL_APPS) × destination (other apps, other,"
+`mart_review_migration_sankey` | 73 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,46,| `mart_review_migration_sankey` | 73 × 18 | links: 60 app-level + 13 app-type-level | 4995c94743d56b2a
+60 app-level and 13 app-type-level,docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,46,| `mart_review_migration_sankey` | 73 × 18 | links: 60 app-level + 13 app-type-level | 4995c94743d56b2a |
+`mart_review_unmet_needs` | 114 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,47,| `mart_review_unmet_needs` | 114 × 34 | (18 apps + ALL_APPS) × (5 needs + any_need) | 67e3e30a3e0a058a
+5 needs,docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,47,`mart_review_unmet_needs` | 114 × 34 | (18 apps + ALL_APPS) × (5 needs + any_need) | 67e3e30a3e0a058a |
+`mart_review_escalation_monthly` | 378 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,48,| `mart_review_escalation_monthly` | 378 × 63 | 18 apps × 21 months (2025-03..2026-11) | ddd31c47b4a65d30
+18 apps × 21 months,docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,48,| `mart_review_escalation_monthly` | 378 × 63 | 18 apps × 21 months (2025-03..2026-11) | ddd31c47b4a65d30 |
+`mart_review_escalation_law_refs` | 27 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,49,| `mart_review_escalation_law_refs` | 27 × 33 | complaint type × MCP-checked law article (9 cited) | 21b3a3ed2028c4c4
+"`mart_review_bridge_weekly` | 1,820 |",docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,50,"| `mart_review_bridge_weekly` | 1,820 × 59 | (18 apps + 2 market rows) × 91 weeks, with the calendar columns"
+(18 apps plus 2 market rows) × week,docs/DATASET-CARD.md,grain,work-logs/A8b-marts.md,50,"| `mart_review_bridge_weekly` | 1,820 × 59 | (18 apps + 2 market rows) × 91 weeks, with the calendar columns joined | 86d9fdd6b5d3d008 |"
+`mart_review_bridge_peak_test` | 114 |,docs/DATASET-CARD.md,rows,work-logs/A8b-marts.md,51,| `mart_review_bridge_peak_test` | 114 × 31 | 19 pooled-model rows + 5 pooled + 90 per-app descriptive rows
+`mart_pos_headlines` | 8 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,29,"| `mart_pos_headlines` | 8 × 16 | AUDIT-E safe headlines H1, H2, H3a, H3b, H4, H5, H6, H7 |"
+"`mart_pos_fan_chart` | 3,218 |",docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,21,"| `mart_pos_fan_chart` | 3,218 × 37 | target × period × actual/forecast (22 targets; 134 forecast"
+22 targets,docs/DATASET-CARD.md,grain,work-logs/A8a-marts.md,21,"`mart_pos_fan_chart` | 3,218 × 37 | target × period × actual/forecast (22 targets; 134 forecast rows) | a5f26c22ac510d13 |"
+`mart_pos_scorecard` | 783 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,22,| `mart_pos_scorecard` | 783 × 45 | target × evaluation (quarterly backtest / 2026 holdout) ×
+`mart_pos_regime_errors` | 113 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,23,"| `mart_pos_regime_errors` | 113 × 32 | target × evaluation × model role, Ramadan/Eid vs normal side"
+`mart_pos_calendar_ablation` | 216 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,24,| `mart_pos_calendar_ablation` | 216 × 40 | national target × fold design × A0…A5 × subset | a1563cf7ac5f1993
+`mart_pos_elasticity_city_monthly` | 99 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,25,| `mart_pos_elasticity_city_monthly` | 99 × 41 | 10 cities + Total × 9 effects | 455d298ca70b9e4a |
+city (10 cities plus Total) × calendar effect (9),docs/DATASET-CARD.md,grain,work-logs/A8a-marts.md,25,| `mart_pos_elasticity_city_monthly` | 99 × 41 | 10 cities + Total × 9 effects | 455d298ca70b9e4a |
+`mart_pos_elasticity_sector_weekly` | 144 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,26,| `mart_pos_elasticity_sector_weekly` | 144 × 41 | 11 sectors + Total × 12 effects | 19217714f51bd59a |
+sector (11 sectors plus Total) × calendar effect (12),docs/DATASET-CARD.md,grain,work-logs/A8a-marts.md,26,| `mart_pos_elasticity_sector_weekly` | 144 × 41 | 11 sectors + Total × 12 effects | 19217714f51bd59a |
+`mart_pos_cashless_scenarios` | 758 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,27,| `mart_pos_cashless_scenarios` | 758 × 22 | basis × scenario × month | c8839250cae8ad25 |
+`mart_pos_cashless_summary` | 9 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,28,| `mart_pos_cashless_summary` | 9 × 25 | basis × scenario | 03bf801150b6b47f |
+`mart_bridge_calendar_weeks` | 677 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,32,| `mart_bridge_calendar_weeks` | 677 × 44 | Sun–Sat week 2015–2027 | 3173cfeafde451b0 |
+2015–2027,docs/DATASET-CARD.md,calendar bridge span,work-logs/A8a-marts.md,32,| `mart_bridge_calendar_weeks` | 677 × 44 | Sun–Sat week 2015–2027 | 3173cfeafde451b0 |
+`mart_changepoint_law_attribution` | 62 |,docs/DATASET-CARD.md,rows,work-logs/A8a-marts.md,31,| `mart_changepoint_law_attribution` | 62 × 50 | changepoint × candidate (11 changepoints) | 52437c7ac31d879f
+11 changepoints,docs/DATASET-CARD.md,grain,work-logs/A8a-marts.md,31,`mart_changepoint_law_attribution` | 62 × 50 | changepoint × candidate (11 changepoints) | 52437c7ac31d879f |
+2026 monthly holdout,reports/exec-memo.md,monthly holdout period 2025-12..2026-11,work-logs/A11-plan-audit.md,70,except that the holdout moved to the latest data: last 12 months (2025-12..2026-11) and last 52 weeks. Weekly horizons run h = 1..8. The holdout
+2026 forecast holdout,docs/DATASET-CARD.md,holdout period 2025-12..2026-11,work-logs/A11-plan-audit.md,70,except that the holdout moved to the latest data: last 12 months (2025-12..2026-11) and last 52 weeks. Weekly horizons run h = 1..8. The holdout
+four-tab,README.md,tabs in the app (number written as a word),work-logs/A11-plan-audit.md,20,"the scope that matters for a first private release. That is the 4-tab Space on one data layer: churn radar, calendar-adjusted POS engine,"
+four tabs,README.md,tabs in the app (number written as a word),work-logs/A11-plan-audit.md,20,"the scope that matters for a first private release. That is the 4-tab Space on one data layer: churn radar, calendar-adjusted POS engine,"
+four tabs,space/README.md,tabs in the app (number written as a word),work-logs/A11-plan-audit.md,20,"the scope that matters for a first private release. That is the 4-tab Space on one data layer: churn radar, calendar-adjusted POS engine,"
+six questions,README.md,label questions per review (word),work-logs/AUDIT-L.md,80,| all six heads | 263/302 = 87.1% | — | — |
+six classification heads,README.md,model heads (word),work-logs/A6-finetune.md,25,"A shared encoder, mean-pooled, then dropout 0.1, then **6 linear softmax heads** with the schema's classes."
+Six mutually exclusive Hijri day categories,README.md,Hijri feature categories (word),work-logs/A11-plan-audit.md,69,"m3_yoy_lag1, atm_cash_share_lag1 | 🔄 | Calendar terms are complete: six exclusive Hijri categories, paydays, weekend shift, school, official Eid windows. The direct"
+looked at three times,README.md,times the holdout was viewed (word),work-logs/AUDIT-E.md,41,"investigation was prompted by holdout differences. The holdout has been looked at three times (A7 v1, A7v2 before the revert, A7v2 after)."
+looked at three times,docs/DATASET-CARD.md,times the holdout was viewed (word),work-logs/AUDIT-E.md,41,"investigation was prompted by holdout differences. The holdout has been looked at three times (A7 v1, A7v2 before the revert, A7v2 after)."

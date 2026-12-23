@@ -1,0 +1,13 @@
+# keep the image to the app, its config and the exported data
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+.streamlit/secrets.toml
+*.log
+.DS_Store
+Thumbs.db
+.git/
+.gitignore
+.venv/

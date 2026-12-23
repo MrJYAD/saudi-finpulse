@@ -1,0 +1,3911 @@
+{
+ "version": "a5e-score-1",
+ "generated_at": "2026-12-23T18:14:00+0300",
+ "status": {
+  "verified": 200,
+  "of": 200,
+  "partial": false,
+  "annotators": [
+   "jyad"
+  ],
+  "first_saved": "2026-12-23T16:18:31+0300",
+  "last_saved": "2026-12-23T17:56:49+0300",
+  "prefill_named_in_records": [
+   "verify_prefill_opus.jsonl"
+  ]
+ },
+ "inputs": {
+  "verify_set": "data/processed/labeling/verify_set.jsonl",
+  "prefill": "data/processed/labeling/verify_prefill_opus.jsonl",
+  "verified": "data/processed/labeling/human_verified.jsonl",
+  "blind": "data/processed/labeling/human_labels.jsonl",
+  "predictions": "models/a6/20261223-071506/test_human_local/a6_test_human_predictions.parquet",
+  "summary": "models/a6/20261223-071506/out/metrics/summary.json",
+  "sha256": {
+   "verify_set": "4f8a76deb831a7b3caaa0dc1c0e8ad7ab00474baefe182ce069b05268480b1b6",
+   "prefill": "4edece1259cbb7c8c81c9992665d8cb9528d8c60b88d4874cce37a0877eab2a9",
+   "verified": "76c614adc97b1437721abec25230d08cd84af8a463718ad5ca0199aa484246ac",
+   "predictions": "c9e91709b02e8456e4e43f72ab51b6390558f7dbdcd282efac743ff059827574"
+  }
+ },
+ "validation": {
+  "verified": [
+   "OK | 200/200 labeled | 200 lines"
+  ],
+  "prefill": [
+   "OK | 200/200 labeled | 200 lines"
+  ]
+ },
+ "design": {
+  "population": 300,
+  "covered": 300,
+  "unrepresented_strata": [],
+  "n_eff_kish": 193.56747383661857,
+  "weight_min": 1.0,
+  "weight_max": 1.75,
+  "n_boot": 2000,
+  "seed": 20261223,
+  "strata": {
+   "app:al_rajhi": {
+    "N": 23,
+    "m": 14,
+    "weight": 1.6428571428571428
+   },
+   "app:albilad": {
+    "N": 13,
+    "m": 8,
+    "weight": 1.625
+   },
+   "app:alinma": {
+    "N": 16,
+    "m": 10,
+    "weight": 1.6
+   },
+   "app:aljazira": {
+    "N": 10,
+    "m": 6,
+    "weight": 1.6666666666666667
+   },
+   "app:anb": {
+    "N": 12,
+    "m": 7,
+    "weight": 1.7142857142857142
+   },
+   "app:barq": {
+    "N": 16,
+    "m": 10,
+    "weight": 1.6
+   },
+   "app:bsf": {
+    "N": 10,
+    "m": 6,
+    "weight": 1.6666666666666667
+   },
+   "app:d360": {
+    "N": 12,
+    "m": 7,
+    "weight": 1.7142857142857142
+   },
+   "app:riyad": {
+    "N": 15,
+    "m": 9,
+    "weight": 1.6666666666666667
+   },
+   "app:sab": {
+    "N": 14,
+    "m": 9,
+    "weight": 1.5555555555555556
+   },
+   "app:saib": {
+    "N": 10,
+    "m": 6,
+    "weight": 1.6666666666666667
+   },
+   "app:snb": {
+    "N": 20,
+    "m": 12,
+    "weight": 1.6666666666666667
+   },
+   "app:stc_bank": {
+    "N": 14,
+    "m": 9,
+    "weight": 1.5555555555555556
+   },
+   "app:tabby": {
+    "N": 18,
+    "m": 11,
+    "weight": 1.6363636363636365
+   },
+   "app:tamara": {
+    "N": 14,
+    "m": 8,
+    "weight": 1.75
+   },
+   "app:tiqmo": {
+    "N": 11,
+    "m": 7,
+    "weight": 1.5714285714285714
+   },
+   "app:urpay": {
+    "N": 15,
+    "m": 9,
+    "weight": 1.6666666666666667
+   },
+   "app:vision_bank": {
+    "N": 12,
+    "m": 7,
+    "weight": 1.7142857142857142
+   },
+   "jyad": {
+    "N": 3,
+    "m": 3,
+    "weight": 1.0
+   },
+   "kw": {
+    "N": 42,
+    "m": 42,
+    "weight": 1.0
+   }
+  }
+ },
+ "agreement": {
+  "friction": {
+   "changed": 1,
+   "changed_class": 1,
+   "kept_raw": 0.995,
+   "kept_w": 0.9944444444444446,
+   "kept_w_ci": [
+    0.9833333333333333,
+    1.0
+   ],
+   "kappa_raw": 0.9939558779087337,
+   "kappa_w": 0.9932018234330654,
+   "kappa_w_ci": [
+    0.9793577123947029,
+    1.0
+   ],
+   "top_changes": [
+    {
+     "ai": "other_problem",
+     "jyad": "app_crash_slow_bug",
+     "n": 1
+    }
+   ],
+   "flag_mismatch": 0,
+   "ai_single_class": false
+  },
+  "churn_intent": {
+   "changed": 1,
+   "changed_class": 1,
+   "kept_raw": 0.995,
+   "kept_w": 0.9966666666666667,
+   "kept_w_ci": [
+    0.99,
+    1.0
+   ],
+   "kappa_raw": 0.9905213270142178,
+   "kappa_w": 0.9935698059256256,
+   "kappa_w_ci": [
+    0.9799794698026777,
+    1.0
+   ],
+   "top_changes": [
+    {
+     "ai": "active_quit",
+     "jyad": "considering_switch",
+     "n": 1
+    }
+   ],
+   "flag_mismatch": 0,
+   "ai_single_class": false
+  },
+  "competitor": {
+   "changed": 0,
+   "changed_class": 0,
+   "kept_raw": 1.0,
+   "kept_w": 1.0,
+   "kept_w_ci": [
+    1.0,
+    1.0
+   ],
+   "kappa_raw": 1.0,
+   "kappa_w": 1.0,
+   "kappa_w_ci": [
+    1.0,
+    1.0
+   ],
+   "top_changes": [],
+   "flag_mismatch": 0,
+   "ai_single_class": false,
+   "target_app_changed_same_class": 0
+  },
+  "unmet_need": {
+   "changed": 0,
+   "changed_class": 0,
+   "kept_raw": 1.0,
+   "kept_w": 1.0,
+   "kept_w_ci": [
+    1.0,
+    1.0
+   ],
+   "kappa_raw": 1.0,
+   "kappa_w": 1.0,
+   "kappa_w_ci": [
+    1.0,
+    1.0
+   ],
+   "top_changes": [],
+   "flag_mismatch": 0,
+   "ai_single_class": false
+  },
+  "escalation": {
+   "changed": 0,
+   "changed_class": 0,
+   "kept_raw": 1.0,
+   "kept_w": 1.0,
+   "kept_w_ci": [
+    1.0,
+    1.0
+   ],
+   "kappa_raw": null,
+   "kappa_w": null,
+   "kappa_w_ci": [
+    null,
+    null
+   ],
+   "top_changes": [],
+   "flag_mismatch": 0,
+   "ai_single_class": true
+  },
+  "sharia_fee_transparency": {
+   "changed": 0,
+   "changed_class": 0,
+   "kept_raw": 1.0,
+   "kept_w": 1.0,
+   "kept_w_ci": [
+    1.0,
+    1.0
+   ],
+   "kappa_raw": 1.0,
+   "kappa_w": 1.0,
+   "kappa_w_ci": [
+    1.0,
+    1.0
+   ],
+   "top_changes": [],
+   "flag_mismatch": 0,
+   "ai_single_class": false
+  }
+ },
+ "review_level": {
+  "all_kept_raw": 0.99,
+  "all_kept_w": 0.9911111111111113,
+  "all_kept_w_ci": [
+   0.9777777777777779,
+   1.0
+  ],
+  "n_reviews_changed": 2,
+  "n_answers_changed": 2,
+  "n_answers": 1200
+ },
+ "by_ai_unsure": {
+  "ai_unsure": {
+   "n": 58,
+   "reviews_changed": 0.034482758620689655,
+   "changed_by_head": {
+    "friction": 1,
+    "churn_intent": 1,
+    "competitor": 0,
+    "unmet_need": 0,
+    "escalation": 0,
+    "sharia_fee_transparency": 0
+   }
+  },
+  "ai_sure": {
+   "n": 142,
+   "reviews_changed": 0.0,
+   "changed_by_head": {
+    "friction": 0,
+    "churn_intent": 0,
+    "competitor": 0,
+    "unmet_need": 0,
+    "escalation": 0,
+    "sharia_fee_transparency": 0
+   }
+  }
+ },
+ "by_group": {
+  "kw": {
+   "n": 42,
+   "reviews_changed": 0.023809523809523808
+  },
+  "jyad": {
+   "n": 3,
+   "reviews_changed": 0.0
+  },
+  "app": {
+   "n": 155,
+   "reviews_changed": 0.0064516129032258064
+  }
+ },
+ "unsure": {
+  "jyad_unsure_raw": 0.0,
+  "jyad_unsure_w": 0.0,
+  "crosstab": {
+   "ai_unsure_and_jyad_unsure": 0,
+   "ai_unsure_only": 58,
+   "jyad_unsure_only": 0,
+   "neither": 142
+  }
+ },
+ "competitor_flips": {
+  "none_to_comparison": 0,
+  "comparison_to_none": 0
+ },
+ "flags_missing": 0,
+ "blind_check": {
+  "n_reviews": 4,
+  "file": "human_labels.jsonl",
+  "patterns_total": {
+   "all three agree": 22,
+   "AI differed from his blind answer, he kept his own": 0,
+   "AI differed from his blind answer, he took the AI answer": 2,
+   "AI matched his blind answer, he changed it": 0,
+   "three different answers": 0
+  },
+  "patterns_by_head": {
+   "friction": {
+    "all three agree": 3,
+    "AI differed from his blind answer, he kept his own": 0,
+    "AI differed from his blind answer, he took the AI answer": 1,
+    "AI matched his blind answer, he changed it": 0,
+    "three different answers": 0
+   },
+   "churn_intent": {
+    "all three agree": 4,
+    "AI differed from his blind answer, he kept his own": 0,
+    "AI differed from his blind answer, he took the AI answer": 0,
+    "AI matched his blind answer, he changed it": 0,
+    "three different answers": 0
+   },
+   "competitor": {
+    "all three agree": 4,
+    "AI differed from his blind answer, he kept his own": 0,
+    "AI differed from his blind answer, he took the AI answer": 0,
+    "AI matched his blind answer, he changed it": 0,
+    "three different answers": 0
+   },
+   "unmet_need": {
+    "all three agree": 3,
+    "AI differed from his blind answer, he kept his own": 0,
+    "AI differed from his blind answer, he took the AI answer": 1,
+    "AI matched his blind answer, he changed it": 0,
+    "three different answers": 0
+   },
+   "escalation": {
+    "all three agree": 4,
+    "AI differed from his blind answer, he kept his own": 0,
+    "AI differed from his blind answer, he took the AI answer": 0,
+    "AI matched his blind answer, he changed it": 0,
+    "three different answers": 0
+   },
+   "sharia_fee_transparency": {
+    "all three agree": 4,
+    "AI differed from his blind answer, he kept his own": 0,
+    "AI differed from his blind answer, he took the AI answer": 0,
+    "AI matched his blind answer, he changed it": 0,
+    "three different answers": 0
+   }
+  }
+ },
+ "scores": {
+  "model_vs_human_w": {
+   "friction": {
+    "macro_f1": 0.7866862502685068,
+    "macro_f1_ci": [
+     0.6782205523184144,
+     0.8385820316471091
+    ],
+    "acc": 0.8137063492063492,
+    "acc_ci": [
+     0.7598527116402117,
+     0.8661435185185186
+    ],
+    "per_class": {
+     "login_otp_nafath_lock": {
+      "precision": 0.6404707046859794,
+      "recall": 0.7677653494677176,
+      "f1": 0.6983647563299754,
+      "f1_ci": [
+       0.5156773738504712,
+       0.8503555158197578
+      ],
+      "support_w": 26.997871572871574,
+      "n_pred_w": 32.36374458874459,
+      "support": 18,
+      "n_pred": 20,
+      "tp": 13,
+      "in_macro": true,
+      "thin": false
+     },
+     "transfer_payment_card_fail": {
+      "precision": 0.49845319900347684,
+      "recall": 0.5764080159559313,
+      "f1": 0.534603752532519,
+      "f1_ci": [
+       0.2295339933975324,
+       0.7712084955561254
+      ],
+      "support_w": 12.534523809523808,
+      "n_pred_w": 14.49484126984127,
+      "support": 10,
+      "n_pred": 12,
+      "tp": 6,
+      "in_macro": true,
+      "thin": false
+     },
+     "app_crash_slow_bug": {
+      "precision": 0.819266448041444,
+      "recall": 0.8455431879817544,
+      "f1": 0.8321974468362556,
+      "f1_ci": [
+       0.7464964612711439,
+       0.9000665316323743
+      ],
+      "support_w": 78.41612554112552,
+      "n_pred_w": 80.93120490620488,
+      "support": 51,
+      "n_pred": 53,
+      "tp": 43,
+      "in_macro": true,
+      "thin": false
+     },
+     "fees_charges_refund": {
+      "precision": 0.7388698630136985,
+      "recall": 0.7888482632541134,
+      "f1": 0.7630415561450044,
+      "f1_ci": [
+       0.5730599047342807,
+       0.921371228622571
+      ],
+      "support_w": 17.365079365079364,
+      "n_pred_w": 18.53968253968254,
+      "support": 15,
+      "n_pred": 15,
+      "tp": 12,
+      "in_macro": true,
+      "thin": false
+     },
+     "credit_decision_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "customer_service_unresolved": {
+      "precision": 1.0,
+      "recall": 0.6610526315789473,
+      "f1": 0.7959442332065907,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 7.5396825396825395,
+      "n_pred_w": 4.984126984126984,
+      "support": 5,
+      "n_pred": 3,
+      "tp": 3,
+      "in_macro": true,
+      "thin": false
+     },
+     "feature_missing_request": {
+      "precision": 0.770766639790461,
+      "recall": 0.7216110344334714,
+      "f1": 0.7453792988899245,
+      "f1_ci": [
+       0.5769014219950119,
+       0.8731625482741104
+      ],
+      "support_w": 32.30606060606061,
+      "n_pred_w": 30.245743145743152,
+      "support": 22,
+      "n_pred": 21,
+      "tp": 16,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_problem": {
+      "precision": 0.8233870349480324,
+      "recall": 0.6800202610418157,
+      "f1": 0.7448678318075537,
+      "f1_ci": [
+       0.6058219177819425,
+       0.8515558252206659
+      ],
+      "support_w": 47.86017316017316,
+      "n_pred_w": 39.52683982683983,
+      "support": 31,
+      "n_pred": 26,
+      "tp": 21,
+      "in_macro": true,
+      "thin": false
+     },
+     "no_problem": {
+      "precision": 0.9537951014251048,
+      "recall": 0.9780645424724109,
+      "f1": 0.9657773766687374,
+      "f1_ci": [
+       0.9269356645289535,
+       0.9936176418930955
+      ],
+      "support_w": 75.98048340548341,
+      "n_pred_w": 77.91381673881673,
+      "support": 47,
+      "n_pred": 49,
+      "tp": 46,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "churn_intent": {
+    "macro_f1": 0.9033201530072347,
+    "macro_f1_ci": [
+     0.8274776471585095,
+     0.9573243985628531
+    ],
+    "acc": 0.9348888888888888,
+    "acc_ci": [
+     0.9017740740740742,
+     0.9651851851851851
+    ],
+    "per_class": {
+     "exit_intent": {
+      "precision": 0.7529029261495588,
+      "recall": 0.927876359473383,
+      "f1": 0.8312820512820512,
+      "f1_ci": [
+       0.6237216573165031,
+       0.9645432045851821
+      ],
+      "support_w": 13.865079365079364,
+      "n_pred_w": 17.087301587301585,
+      "support": 12,
+      "n_pred": 14,
+      "tp": 11,
+      "in_macro": true,
+      "thin": false
+     },
+     "frustrated_staying": {
+      "precision": 0.9519193880815022,
+      "recall": 0.9369821613982316,
+      "f1": 0.9443917137631186,
+      "f1_ci": [
+       0.9144750187679022,
+       0.9697951465422133
+      ],
+      "support_w": 177.02218614718615,
+      "n_pred_w": 174.24440836940835,
+      "support": 118,
+      "n_pred": 116,
+      "tp": 110,
+      "in_macro": true,
+      "thin": false
+     },
+     "satisfied": {
+      "precision": 0.9361972721704619,
+      "recall": 0.9323838980627223,
+      "f1": 0.9342866939765343,
+      "f1_ci": [
+       0.8905929920455458,
+       0.9700351481270114
+      ],
+      "support_w": 109.11273448773449,
+      "n_pred_w": 108.66829004329004,
+      "support": 70,
+      "n_pred": 70,
+      "tp": 65,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "competitor": {
+    "macro_f1": 0.9020486907693084,
+    "macro_f1_ci": [
+     0.8263709177185492,
+     0.9595260597150026
+    ],
+    "acc": 0.9690052910052909,
+    "acc_ci": [
+     0.9470544973544973,
+     0.9885714285714287
+    ],
+    "per_class": {
+     "any_comparison": {
+      "precision": 0.7641573800318399,
+      "recall": 0.8871287128712871,
+      "f1": 0.8210642067322378,
+      "f1_ci": [
+       0.6771139083455113,
+       0.9263542286250036
+      ],
+      "support_w": 24.047619047619047,
+      "n_pred_w": 27.917460317460318,
+      "support": 20,
+      "n_pred": 22,
+      "tp": 18,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9900240356567801,
+      "recall": 0.9761403508771929,
+      "f1": 0.983033174806379,
+      "f1_ci": [
+       0.9705857470470131,
+       0.9939025422329375
+      ],
+      "support_w": 275.95238095238074,
+      "n_pred_w": 272.08253968253945,
+      "support": 180,
+      "n_pred": 178,
+      "tp": 176,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "unmet_need": {
+    "macro_f1": 0.5448704924514033,
+    "macro_f1_ci": [
+     0.3989347479337797,
+     0.6994772173154751
+    ],
+    "acc": 0.8885274170274169,
+    "acc_ci": [
+     0.843167821067821,
+     0.928904329004329
+    ],
+    "per_class": {
+     "instant_finance_bnpl": {
+      "precision": 0.7960339943342776,
+      "recall": 0.8646153846153847,
+      "f1": 0.8289085545722714,
+      "f1_ci": [
+       0.4670808778703515,
+       1.0
+      ],
+      "support_w": 7.386363636363637,
+      "n_pred_w": 8.022727272727273,
+      "support": 6,
+      "n_pred": 6,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "cheaper_fx_international_transfer": {
+      "precision": 0.42708382415304147,
+      "recall": 1.0,
+      "f1": 0.5985406279922079,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 3.2698412698412698,
+      "n_pred_w": 7.6562049062049065,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 2,
+      "in_macro": true,
+      "thin": false
+     },
+     "cards_cashback_rewards": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.6,
+      "n_pred_w": 1.6666666666666667,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 0,
+      "in_macro": true,
+      "thin": false
+     },
+     "limits_bills_autopay_controls": {
+      "precision": 0.42877622833311607,
+      "recall": 0.5938628158844765,
+      "f1": 0.49799439945508206,
+      "f1_ci": [
+       0.15997727272727272,
+       0.7622817406709769
+      ],
+      "support_w": 8.793650793650794,
+      "n_pred_w": 12.17936507936508,
+      "support": 7,
+      "n_pred": 9,
+      "tp": 4,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_need": {
+      "precision": 0.3994477680625863,
+      "recall": 0.38436301129982164,
+      "f1": 0.3917602335462138,
+      "f1_ci": [
+       0.14344026546773564,
+       0.6168394237541942
+      ],
+      "support_w": 17.922871572871575,
+      "n_pred_w": 17.246031746031747,
+      "support": 12,
+      "n_pred": 12,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9666780064927627,
+      "recall": 0.9377982098700937,
+      "f1": 0.9520191391426446,
+      "f1_ci": [
+       0.9272708039659779,
+       0.972726569820473
+      ],
+      "support_w": 261.02727272727253,
+      "n_pred_w": 253.22900432900414,
+      "support": 172,
+      "n_pred": 167,
+      "tp": 161,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "escalation": {
+    "macro_f1": null,
+    "macro_f1_ci": [
+     null,
+     null
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "mentions_sama_or_formal_complaint": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "f1_ci": [
+       null,
+       null
+      ],
+      "support_w": 0.0,
+      "n_pred_w": 0.0,
+      "support": 0,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 299.99999999999983,
+      "n_pred_w": 299.99999999999983,
+      "support": 200,
+      "n_pred": 200,
+      "tp": 200,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "sharia_fee_transparency": {
+    "macro_f1": 0.6282107373985963,
+    "macro_f1_ci": [
+     0.4931203437511015,
+     0.8435986911564748
+    ],
+    "acc": 0.9814285714285714,
+    "acc_ci": [
+     0.9647619047619048,
+     0.9966666666666667
+    ],
+    "per_class": {
+     "sharia_compliance_concern": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 0.0,
+      "support": 1,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "hidden_or_unclear_fees": {
+      "precision": 0.1794871794871795,
+      "recall": 0.5,
+      "f1": 0.2641509433962264,
+      "f1_ci": [
+       0.0,
+       0.691358024691358
+      ],
+      "support_w": 2.0,
+      "n_pred_w": 5.571428571428571,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9966035904900533,
+      "recall": 0.9879749879749881,
+      "f1": 0.9922705314009662,
+      "f1_ci": [
+       0.9844193107542373,
+       0.998324958123953
+      ],
+      "support_w": 296.99999999999983,
+      "n_pred_w": 294.4285714285713,
+      "support": 197,
+      "n_pred": 195,
+      "tp": 194,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "headline": {
+    "value": 0.7530272647790099,
+    "ci": [
+     0.6951676841079399,
+     0.8049305072668128
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need",
+     "sharia_fee_transparency"
+    ]
+   },
+   "four_head": {
+    "value": 0.7842313966241133,
+    "ci": [
+     0.7300818886677828,
+     0.8283756341254077
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need"
+    ]
+   }
+  },
+  "model_vs_human_u": {
+   "friction": {
+    "macro_f1": 0.7828832926446145,
+    "macro_f1_ci": [
+     0.6772245892934092,
+     0.8357592457995717
+    ],
+    "acc": 0.805,
+    "acc_ci": [
+     0.75,
+     0.8551249999999992
+    ],
+    "per_class": {
+     "login_otp_nafath_lock": {
+      "precision": 0.65,
+      "recall": 0.7222222222222222,
+      "f1": 0.6842105263157895,
+      "f1_ci": [
+       0.49972222222222223,
+       0.8421052631578947
+      ],
+      "support_w": 18.0,
+      "n_pred_w": 20.0,
+      "support": 18,
+      "n_pred": 20,
+      "tp": 13,
+      "in_macro": true,
+      "thin": false
+     },
+     "transfer_payment_card_fail": {
+      "precision": 0.5,
+      "recall": 0.6,
+      "f1": 0.5454545454545454,
+      "f1_ci": [
+       0.23529411764705882,
+       0.7692307692307693
+      ],
+      "support_w": 10.0,
+      "n_pred_w": 12.0,
+      "support": 10,
+      "n_pred": 12,
+      "tp": 6,
+      "in_macro": true,
+      "thin": false
+     },
+     "app_crash_slow_bug": {
+      "precision": 0.8113207547169812,
+      "recall": 0.8431372549019608,
+      "f1": 0.8269230769230769,
+      "f1_ci": [
+       0.7415522263836871,
+       0.8952380952380953
+      ],
+      "support_w": 51.0,
+      "n_pred_w": 53.0,
+      "support": 51,
+      "n_pred": 53,
+      "tp": 43,
+      "in_macro": true,
+      "thin": false
+     },
+     "fees_charges_refund": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "f1_ci": [
+       0.625,
+       0.9334374999999995
+      ],
+      "support_w": 15.0,
+      "n_pred_w": 15.0,
+      "support": 15,
+      "n_pred": 15,
+      "tp": 12,
+      "in_macro": true,
+      "thin": false
+     },
+     "credit_decision_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "customer_service_unresolved": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 5.0,
+      "n_pred_w": 3.0,
+      "support": 5,
+      "n_pred": 3,
+      "tp": 3,
+      "in_macro": true,
+      "thin": false
+     },
+     "feature_missing_request": {
+      "precision": 0.7619047619047619,
+      "recall": 0.7272727272727273,
+      "f1": 0.7441860465116279,
+      "f1_ci": [
+       0.5806451612903226,
+       0.8696209587513932
+      ],
+      "support_w": 22.0,
+      "n_pred_w": 21.0,
+      "support": 22,
+      "n_pred": 21,
+      "tp": 16,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_problem": {
+      "precision": 0.8076923076923077,
+      "recall": 0.6774193548387096,
+      "f1": 0.7368421052631579,
+      "f1_ci": [
+       0.5964912280701754,
+       0.845097508125677
+      ],
+      "support_w": 31.0,
+      "n_pred_w": 26.0,
+      "support": 31,
+      "n_pred": 26,
+      "tp": 21,
+      "in_macro": true,
+      "thin": false
+     },
+     "no_problem": {
+      "precision": 0.9387755102040817,
+      "recall": 0.9787234042553191,
+      "f1": 0.9583333333333334,
+      "f1_ci": [
+       0.9135802469135802,
+       0.9904761904761905
+      ],
+      "support_w": 47.0,
+      "n_pred_w": 49.0,
+      "support": 47,
+      "n_pred": 49,
+      "tp": 46,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "churn_intent": {
+    "macro_f1": 0.904965404965405,
+    "macro_f1_ci": [
+     0.8330280798008523,
+     0.9558177713834463
+    ],
+    "acc": 0.93,
+    "acc_ci": [
+     0.895,
+     0.96
+    ],
+    "per_class": {
+     "exit_intent": {
+      "precision": 0.7857142857142857,
+      "recall": 0.9166666666666666,
+      "f1": 0.8461538461538461,
+      "f1_ci": [
+       0.6666666666666666,
+       0.9655728587319241
+      ],
+      "support_w": 12.0,
+      "n_pred_w": 14.0,
+      "support": 12,
+      "n_pred": 14,
+      "tp": 11,
+      "in_macro": true,
+      "thin": false
+     },
+     "frustrated_staying": {
+      "precision": 0.9482758620689655,
+      "recall": 0.9322033898305084,
+      "f1": 0.9401709401709402,
+      "f1_ci": [
+       0.9090719696969697,
+       0.9674862313139261
+      ],
+      "support_w": 118.0,
+      "n_pred_w": 116.0,
+      "support": 118,
+      "n_pred": 116,
+      "tp": 110,
+      "in_macro": true,
+      "thin": false
+     },
+     "satisfied": {
+      "precision": 0.9285714285714286,
+      "recall": 0.9285714285714286,
+      "f1": 0.9285714285714286,
+      "f1_ci": [
+       0.8818819933692499,
+       0.967741935483871
+      ],
+      "support_w": 70.0,
+      "n_pred_w": 70.0,
+      "support": 70,
+      "n_pred": 70,
+      "tp": 65,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "competitor": {
+    "macro_f1": 0.9201915403032721,
+    "macro_f1_ci": [
+     0.8545590771082834,
+     0.9695111397277723
+    ],
+    "acc": 0.97,
+    "acc_ci": [
+     0.95,
+     0.99
+    ],
+    "per_class": {
+     "any_comparison": {
+      "precision": 0.8181818181818182,
+      "recall": 0.9,
+      "f1": 0.8571428571428571,
+      "f1_ci": [
+       0.7333333333333333,
+       0.9455023923444973
+      ],
+      "support_w": 20.0,
+      "n_pred_w": 22.0,
+      "support": 20,
+      "n_pred": 22,
+      "tp": 18,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9887640449438202,
+      "recall": 0.9777777777777777,
+      "f1": 0.9832402234636871,
+      "f1_ci": [
+       0.9710982658959537,
+       0.994413407821229
+      ],
+      "support_w": 180.0,
+      "n_pred_w": 178.0,
+      "support": 180,
+      "n_pred": 178,
+      "tp": 176,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "unmet_need": {
+    "macro_f1": 0.545213513133867,
+    "macro_f1_ci": [
+     0.407009528878724,
+     0.7010486532220915
+    ],
+    "acc": 0.885,
+    "acc_ci": [
+     0.84,
+     0.925
+    ],
+    "per_class": {
+     "instant_finance_bnpl": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1": 0.8333333333333334,
+      "f1_ci": [
+       0.5,
+       1.0
+      ],
+      "support_w": 6.0,
+      "n_pred_w": 6.0,
+      "support": 6,
+      "n_pred": 6,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "cheaper_fx_international_transfer": {
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285714,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 2.0,
+      "n_pred_w": 5.0,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 2,
+      "in_macro": true,
+      "thin": false
+     },
+     "cards_cashback_rewards": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 0,
+      "in_macro": true,
+      "thin": false
+     },
+     "limits_bills_autopay_controls": {
+      "precision": 0.4444444444444444,
+      "recall": 0.5714285714285714,
+      "f1": 0.5,
+      "f1_ci": [
+       0.16666666666666666,
+       0.7619047619047619
+      ],
+      "support_w": 7.0,
+      "n_pred_w": 9.0,
+      "support": 7,
+      "n_pred": 9,
+      "tp": 4,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_need": {
+      "precision": 0.4166666666666667,
+      "recall": 0.4166666666666667,
+      "f1": 0.4166666666666667,
+      "f1_ci": [
+       0.15384615384615385,
+       0.6400714285714282
+      ],
+      "support_w": 12.0,
+      "n_pred_w": 12.0,
+      "support": 12,
+      "n_pred": 12,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9640718562874252,
+      "recall": 0.936046511627907,
+      "f1": 0.9498525073746312,
+      "f1_ci": [
+       0.9259231783712496,
+       0.9712643678160919
+      ],
+      "support_w": 172.0,
+      "n_pred_w": 167.0,
+      "support": 172,
+      "n_pred": 167,
+      "tp": 161,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "escalation": {
+    "macro_f1": null,
+    "macro_f1_ci": [
+     null,
+     null
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "mentions_sama_or_formal_complaint": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "f1_ci": [
+       null,
+       null
+      ],
+      "support_w": 0.0,
+      "n_pred_w": 0.0,
+      "support": 0,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 200.0,
+      "n_pred_w": 200.0,
+      "support": 200,
+      "n_pred": 200,
+      "tp": 200,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "sharia_fee_transparency": {
+    "macro_f1": 0.6377551020408163,
+    "macro_f1_ci": [
+     0.49104859335038364,
+     0.859812290543845
+    ],
+    "acc": 0.975,
+    "acc_ci": [
+     0.955,
+     0.995
+    ],
+    "per_class": {
+     "sharia_compliance_concern": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 0.0,
+      "support": 1,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "hidden_or_unclear_fees": {
+      "precision": 0.2,
+      "recall": 0.5,
+      "f1": 0.2857142857142857,
+      "f1_ci": [
+       0.0,
+       0.7272727272727273
+      ],
+      "support_w": 2.0,
+      "n_pred_w": 5.0,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9948717948717949,
+      "recall": 0.9847715736040609,
+      "f1": 0.9897959183673469,
+      "f1_ci": [
+       0.979381443298969,
+       0.9974811083123426
+      ],
+      "support_w": 197.0,
+      "n_pred_w": 195.0,
+      "support": 197,
+      "n_pred": 195,
+      "tp": 194,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "headline": {
+    "value": 0.758201770617595,
+    "ci": [
+     0.6997282098496728,
+     0.8094664698979519
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need",
+     "sharia_fee_transparency"
+    ]
+   },
+   "four_head": {
+    "value": 0.7883134377617896,
+    "ci": [
+     0.7340963544704707,
+     0.8325079740036594
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need"
+    ]
+   }
+  },
+  "model_vs_prefill_w": {
+   "friction": {
+    "macro_f1": 0.7902736293886288,
+    "macro_f1_ci": [
+     0.6823846051693527,
+     0.8422879557331294
+    ],
+    "acc": 0.8192619047619047,
+    "acc_ci": [
+     0.765506283068783,
+     0.8694791666666667
+    ],
+    "per_class": {
+     "login_otp_nafath_lock": {
+      "precision": 0.6404707046859794,
+      "recall": 0.7677653494677176,
+      "f1": 0.6983647563299754,
+      "f1_ci": [
+       0.5156773738504712,
+       0.8503555158197578
+      ],
+      "support_w": 26.997871572871574,
+      "n_pred_w": 32.36374458874459,
+      "support": 18,
+      "n_pred": 20,
+      "tp": 13,
+      "in_macro": true,
+      "thin": false
+     },
+     "transfer_payment_card_fail": {
+      "precision": 0.49845319900347684,
+      "recall": 0.5764080159559313,
+      "f1": 0.534603752532519,
+      "f1_ci": [
+       0.2295339933975324,
+       0.7712084955561254
+      ],
+      "support_w": 12.534523809523808,
+      "n_pred_w": 14.49484126984127,
+      "support": 10,
+      "n_pred": 12,
+      "tp": 6,
+      "in_macro": true,
+      "thin": false
+     },
+     "app_crash_slow_bug": {
+      "precision": 0.819266448041444,
+      "recall": 0.8639047330310999,
+      "f1": 0.8409936791165588,
+      "f1_ci": [
+       0.7580384109107842,
+       0.9087891429623111
+      ],
+      "support_w": 76.74945887445885,
+      "n_pred_w": 80.93120490620488,
+      "support": 50,
+      "n_pred": 53,
+      "tp": 43,
+      "in_macro": true,
+      "thin": false
+     },
+     "fees_charges_refund": {
+      "precision": 0.7388698630136985,
+      "recall": 0.7888482632541134,
+      "f1": 0.7630415561450044,
+      "f1_ci": [
+       0.5730599047342807,
+       0.921371228622571
+      ],
+      "support_w": 17.365079365079364,
+      "n_pred_w": 18.53968253968254,
+      "support": 15,
+      "n_pred": 15,
+      "tp": 12,
+      "in_macro": true,
+      "thin": false
+     },
+     "credit_decision_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "customer_service_unresolved": {
+      "precision": 1.0,
+      "recall": 0.6610526315789473,
+      "f1": 0.7959442332065907,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 7.5396825396825395,
+      "n_pred_w": 4.984126984126984,
+      "support": 5,
+      "n_pred": 3,
+      "tp": 3,
+      "in_macro": true,
+      "thin": false
+     },
+     "feature_missing_request": {
+      "precision": 0.770766639790461,
+      "recall": 0.7216110344334714,
+      "f1": 0.7453792988899245,
+      "f1_ci": [
+       0.5769014219950119,
+       0.8731625482741104
+      ],
+      "support_w": 32.30606060606061,
+      "n_pred_w": 30.245743145743152,
+      "support": 22,
+      "n_pred": 21,
+      "tp": 16,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_problem": {
+      "precision": 0.8655524768090069,
+      "recall": 0.690788151074672,
+      "f1": 0.7683580116083494,
+      "f1_ci": [
+       0.6370527774112835,
+       0.872293492666932
+      ],
+      "support_w": 49.52683982683983,
+      "n_pred_w": 39.52683982683983,
+      "support": 32,
+      "n_pred": 26,
+      "tp": 22,
+      "in_macro": true,
+      "thin": false
+     },
+     "no_problem": {
+      "precision": 0.9537951014251048,
+      "recall": 0.9780645424724109,
+      "f1": 0.9657773766687374,
+      "f1_ci": [
+       0.9269356645289535,
+       0.9936176418930955
+      ],
+      "support_w": 75.98048340548341,
+      "n_pred_w": 77.91381673881673,
+      "support": 47,
+      "n_pred": 49,
+      "tp": 46,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "churn_intent": {
+    "macro_f1": 0.9033201530072347,
+    "macro_f1_ci": [
+     0.8274776471585095,
+     0.9573243985628531
+    ],
+    "acc": 0.9348888888888888,
+    "acc_ci": [
+     0.9017740740740742,
+     0.9651851851851851
+    ],
+    "per_class": {
+     "exit_intent": {
+      "precision": 0.7529029261495588,
+      "recall": 0.927876359473383,
+      "f1": 0.8312820512820512,
+      "f1_ci": [
+       0.6237216573165031,
+       0.9645432045851821
+      ],
+      "support_w": 13.865079365079364,
+      "n_pred_w": 17.087301587301585,
+      "support": 12,
+      "n_pred": 14,
+      "tp": 11,
+      "in_macro": true,
+      "thin": false
+     },
+     "frustrated_staying": {
+      "precision": 0.9519193880815022,
+      "recall": 0.9369821613982316,
+      "f1": 0.9443917137631186,
+      "f1_ci": [
+       0.9144750187679022,
+       0.9697951465422133
+      ],
+      "support_w": 177.02218614718615,
+      "n_pred_w": 174.24440836940835,
+      "support": 118,
+      "n_pred": 116,
+      "tp": 110,
+      "in_macro": true,
+      "thin": false
+     },
+     "satisfied": {
+      "precision": 0.9361972721704619,
+      "recall": 0.9323838980627223,
+      "f1": 0.9342866939765343,
+      "f1_ci": [
+       0.8905929920455458,
+       0.9700351481270114
+      ],
+      "support_w": 109.11273448773449,
+      "n_pred_w": 108.66829004329004,
+      "support": 70,
+      "n_pred": 70,
+      "tp": 65,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "competitor": {
+    "macro_f1": 0.9020486907693084,
+    "macro_f1_ci": [
+     0.8263709177185492,
+     0.9595260597150026
+    ],
+    "acc": 0.9690052910052909,
+    "acc_ci": [
+     0.9470544973544973,
+     0.9885714285714287
+    ],
+    "per_class": {
+     "any_comparison": {
+      "precision": 0.7641573800318399,
+      "recall": 0.8871287128712871,
+      "f1": 0.8210642067322378,
+      "f1_ci": [
+       0.6771139083455113,
+       0.9263542286250036
+      ],
+      "support_w": 24.047619047619047,
+      "n_pred_w": 27.917460317460318,
+      "support": 20,
+      "n_pred": 22,
+      "tp": 18,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9900240356567801,
+      "recall": 0.9761403508771929,
+      "f1": 0.983033174806379,
+      "f1_ci": [
+       0.9705857470470131,
+       0.9939025422329375
+      ],
+      "support_w": 275.95238095238074,
+      "n_pred_w": 272.08253968253945,
+      "support": 180,
+      "n_pred": 178,
+      "tp": 176,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "unmet_need": {
+    "macro_f1": 0.5448704924514033,
+    "macro_f1_ci": [
+     0.3989347479337797,
+     0.6994772173154751
+    ],
+    "acc": 0.8885274170274169,
+    "acc_ci": [
+     0.843167821067821,
+     0.928904329004329
+    ],
+    "per_class": {
+     "instant_finance_bnpl": {
+      "precision": 0.7960339943342776,
+      "recall": 0.8646153846153847,
+      "f1": 0.8289085545722714,
+      "f1_ci": [
+       0.4670808778703515,
+       1.0
+      ],
+      "support_w": 7.386363636363637,
+      "n_pred_w": 8.022727272727273,
+      "support": 6,
+      "n_pred": 6,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "cheaper_fx_international_transfer": {
+      "precision": 0.42708382415304147,
+      "recall": 1.0,
+      "f1": 0.5985406279922079,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 3.2698412698412698,
+      "n_pred_w": 7.6562049062049065,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 2,
+      "in_macro": true,
+      "thin": false
+     },
+     "cards_cashback_rewards": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.6,
+      "n_pred_w": 1.6666666666666667,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 0,
+      "in_macro": true,
+      "thin": false
+     },
+     "limits_bills_autopay_controls": {
+      "precision": 0.42877622833311607,
+      "recall": 0.5938628158844765,
+      "f1": 0.49799439945508206,
+      "f1_ci": [
+       0.15997727272727272,
+       0.7622817406709769
+      ],
+      "support_w": 8.793650793650794,
+      "n_pred_w": 12.17936507936508,
+      "support": 7,
+      "n_pred": 9,
+      "tp": 4,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_need": {
+      "precision": 0.3994477680625863,
+      "recall": 0.38436301129982164,
+      "f1": 0.3917602335462138,
+      "f1_ci": [
+       0.14344026546773564,
+       0.6168394237541942
+      ],
+      "support_w": 17.922871572871575,
+      "n_pred_w": 17.246031746031747,
+      "support": 12,
+      "n_pred": 12,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9666780064927627,
+      "recall": 0.9377982098700937,
+      "f1": 0.9520191391426446,
+      "f1_ci": [
+       0.9272708039659779,
+       0.972726569820473
+      ],
+      "support_w": 261.02727272727253,
+      "n_pred_w": 253.22900432900414,
+      "support": 172,
+      "n_pred": 167,
+      "tp": 161,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "escalation": {
+    "macro_f1": null,
+    "macro_f1_ci": [
+     null,
+     null
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "mentions_sama_or_formal_complaint": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "f1_ci": [
+       null,
+       null
+      ],
+      "support_w": 0.0,
+      "n_pred_w": 0.0,
+      "support": 0,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 299.99999999999983,
+      "n_pred_w": 299.99999999999983,
+      "support": 200,
+      "n_pred": 200,
+      "tp": 200,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "sharia_fee_transparency": {
+    "macro_f1": 0.6282107373985963,
+    "macro_f1_ci": [
+     0.4931203437511015,
+     0.8435986911564748
+    ],
+    "acc": 0.9814285714285714,
+    "acc_ci": [
+     0.9647619047619048,
+     0.9966666666666667
+    ],
+    "per_class": {
+     "sharia_compliance_concern": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 0.0,
+      "support": 1,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "hidden_or_unclear_fees": {
+      "precision": 0.1794871794871795,
+      "recall": 0.5,
+      "f1": 0.2641509433962264,
+      "f1_ci": [
+       0.0,
+       0.691358024691358
+      ],
+      "support_w": 2.0,
+      "n_pred_w": 5.571428571428571,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9966035904900533,
+      "recall": 0.9879749879749881,
+      "f1": 0.9922705314009662,
+      "f1_ci": [
+       0.9844193107542373,
+       0.998324958123953
+      ],
+      "support_w": 296.99999999999983,
+      "n_pred_w": 294.4285714285713,
+      "support": 197,
+      "n_pred": 195,
+      "tp": 194,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "headline": {
+    "value": 0.7537447406030342,
+    "ci": [
+     0.6962528036622331,
+     0.8052792786231756
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need",
+     "sharia_fee_transparency"
+    ]
+   },
+   "four_head": {
+    "value": 0.7851282414041437,
+    "ci": [
+     0.7308603572350136,
+     0.8292019095994695
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need"
+    ]
+   }
+  },
+  "prefill_vs_human_w": {
+   "friction": {
+    "macro_f1": 0.9969049930216518,
+    "macro_f1_ci": [
+     0.9900185366603276,
+     1.0
+    ],
+    "acc": 0.9944444444444444,
+    "acc_ci": [
+     0.9833333333333333,
+     1.0
+    ],
+    "per_class": {
+     "login_otp_nafath_lock": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 26.997871572871574,
+      "n_pred_w": 26.997871572871574,
+      "support": 18,
+      "n_pred": 18,
+      "tp": 18,
+      "in_macro": true,
+      "thin": false
+     },
+     "transfer_payment_card_fail": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 12.53452380952381,
+      "n_pred_w": 12.53452380952381,
+      "support": 10,
+      "n_pred": 10,
+      "tp": 10,
+      "in_macro": true,
+      "thin": false
+     },
+     "app_crash_slow_bug": {
+      "precision": 1.0,
+      "recall": 0.9787458682105814,
+      "f1": 0.9892587865218694,
+      "f1_ci": [
+       0.966768540881757,
+       1.0
+      ],
+      "support_w": 78.41612554112551,
+      "n_pred_w": 76.74945887445884,
+      "support": 51,
+      "n_pred": 50,
+      "tp": 50,
+      "in_macro": true,
+      "thin": false
+     },
+     "fees_charges_refund": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 17.365079365079364,
+      "n_pred_w": 17.365079365079364,
+      "support": 15,
+      "n_pred": 15,
+      "tp": 15,
+      "in_macro": true,
+      "thin": false
+     },
+     "credit_decision_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "customer_service_unresolved": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 7.5396825396825395,
+      "n_pred_w": 7.5396825396825395,
+      "support": 5,
+      "n_pred": 5,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "feature_missing_request": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 32.30606060606062,
+      "n_pred_w": 32.30606060606062,
+      "support": 22,
+      "n_pred": 22,
+      "tp": 22,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_problem": {
+      "precision": 0.9663482129589973,
+      "recall": 1.0,
+      "f1": 0.9828861506729967,
+      "f1_ci": [
+       0.945988417518029,
+       1.0
+      ],
+      "support_w": 47.86017316017316,
+      "n_pred_w": 49.526839826839826,
+      "support": 31,
+      "n_pred": 32,
+      "tp": 31,
+      "in_macro": true,
+      "thin": false
+     },
+     "no_problem": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 75.98048340548341,
+      "n_pred_w": 75.98048340548341,
+      "support": 47,
+      "n_pred": 47,
+      "tp": 47,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "churn_intent": {
+    "macro_f1": 1.0,
+    "macro_f1_ci": [
+     1.0,
+     1.0
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "exit_intent": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 13.865079365079364,
+      "n_pred_w": 13.865079365079364,
+      "support": 12,
+      "n_pred": 12,
+      "tp": 12,
+      "in_macro": true,
+      "thin": false
+     },
+     "frustrated_staying": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 177.02218614718615,
+      "n_pred_w": 177.02218614718615,
+      "support": 118,
+      "n_pred": 118,
+      "tp": 118,
+      "in_macro": true,
+      "thin": false
+     },
+     "satisfied": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 109.1127344877345,
+      "n_pred_w": 109.1127344877345,
+      "support": 70,
+      "n_pred": 70,
+      "tp": 70,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "competitor": {
+    "macro_f1": 1.0,
+    "macro_f1_ci": [
+     1.0,
+     1.0
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "any_comparison": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 24.047619047619047,
+      "n_pred_w": 24.047619047619047,
+      "support": 20,
+      "n_pred": 20,
+      "tp": 20,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 275.95238095238074,
+      "n_pred_w": 275.95238095238074,
+      "support": 180,
+      "n_pred": 180,
+      "tp": 180,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "unmet_need": {
+    "macro_f1": 1.0,
+    "macro_f1_ci": [
+     1.0,
+     1.0
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "instant_finance_bnpl": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 7.386363636363637,
+      "n_pred_w": 7.386363636363637,
+      "support": 6,
+      "n_pred": 6,
+      "tp": 6,
+      "in_macro": true,
+      "thin": false
+     },
+     "cheaper_fx_international_transfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 3.2698412698412698,
+      "n_pred_w": 3.2698412698412698,
+      "support": 2,
+      "n_pred": 2,
+      "tp": 2,
+      "in_macro": true,
+      "thin": false
+     },
+     "cards_cashback_rewards": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.6,
+      "n_pred_w": 1.6,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "limits_bills_autopay_controls": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 8.793650793650794,
+      "n_pred_w": 8.793650793650794,
+      "support": 7,
+      "n_pred": 7,
+      "tp": 7,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_need": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 17.92287157287157,
+      "n_pred_w": 17.92287157287157,
+      "support": 12,
+      "n_pred": 12,
+      "tp": 12,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 261.0272727272725,
+      "n_pred_w": 261.0272727272725,
+      "support": 172,
+      "n_pred": 172,
+      "tp": 172,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "escalation": {
+    "macro_f1": null,
+    "macro_f1_ci": [
+     null,
+     null
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "mentions_sama_or_formal_complaint": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "f1_ci": [
+       null,
+       null
+      ],
+      "support_w": 0.0,
+      "n_pred_w": 0.0,
+      "support": 0,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 299.99999999999983,
+      "n_pred_w": 299.99999999999983,
+      "support": 200,
+      "n_pred": 200,
+      "tp": 200,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "sharia_fee_transparency": {
+    "macro_f1": 1.0,
+    "macro_f1_ci": [
+     1.0,
+     1.0
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "sharia_compliance_concern": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": false,
+      "thin": true
+     },
+     "hidden_or_unclear_fees": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 2.0,
+      "n_pred_w": 2.0,
+      "support": 2,
+      "n_pred": 2,
+      "tp": 2,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 296.99999999999983,
+      "n_pred_w": 296.99999999999983,
+      "support": 197,
+      "n_pred": 197,
+      "tp": 197,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "headline": {
+    "value": 0.9993809986043303,
+    "ci": [
+     0.9980037073320654,
+     1.0
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need",
+     "sharia_fee_transparency"
+    ]
+   },
+   "four_head": {
+    "value": 0.999226248255413,
+    "ci": [
+     0.9975046341650818,
+     1.0
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need"
+    ]
+   }
+  },
+  "model_vs_human_w_not_unsure": {
+   "friction": {
+    "macro_f1": 0.7866862502685068,
+    "macro_f1_ci": [
+     0.6782205523184144,
+     0.8385820316471091
+    ],
+    "acc": 0.8137063492063492,
+    "acc_ci": [
+     0.7598527116402117,
+     0.8661435185185186
+    ],
+    "per_class": {
+     "login_otp_nafath_lock": {
+      "precision": 0.6404707046859794,
+      "recall": 0.7677653494677176,
+      "f1": 0.6983647563299754,
+      "f1_ci": [
+       0.5156773738504712,
+       0.8503555158197578
+      ],
+      "support_w": 26.997871572871574,
+      "n_pred_w": 32.36374458874459,
+      "support": 18,
+      "n_pred": 20,
+      "tp": 13,
+      "in_macro": true,
+      "thin": false
+     },
+     "transfer_payment_card_fail": {
+      "precision": 0.49845319900347684,
+      "recall": 0.5764080159559313,
+      "f1": 0.534603752532519,
+      "f1_ci": [
+       0.2295339933975324,
+       0.7712084955561254
+      ],
+      "support_w": 12.534523809523808,
+      "n_pred_w": 14.49484126984127,
+      "support": 10,
+      "n_pred": 12,
+      "tp": 6,
+      "in_macro": true,
+      "thin": false
+     },
+     "app_crash_slow_bug": {
+      "precision": 0.819266448041444,
+      "recall": 0.8455431879817544,
+      "f1": 0.8321974468362556,
+      "f1_ci": [
+       0.7464964612711439,
+       0.9000665316323743
+      ],
+      "support_w": 78.41612554112552,
+      "n_pred_w": 80.93120490620488,
+      "support": 51,
+      "n_pred": 53,
+      "tp": 43,
+      "in_macro": true,
+      "thin": false
+     },
+     "fees_charges_refund": {
+      "precision": 0.7388698630136985,
+      "recall": 0.7888482632541134,
+      "f1": 0.7630415561450044,
+      "f1_ci": [
+       0.5730599047342807,
+       0.921371228622571
+      ],
+      "support_w": 17.365079365079364,
+      "n_pred_w": 18.53968253968254,
+      "support": 15,
+      "n_pred": 15,
+      "tp": 12,
+      "in_macro": true,
+      "thin": false
+     },
+     "credit_decision_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 1.0,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "customer_service_unresolved": {
+      "precision": 1.0,
+      "recall": 0.6610526315789473,
+      "f1": 0.7959442332065907,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 7.5396825396825395,
+      "n_pred_w": 4.984126984126984,
+      "support": 5,
+      "n_pred": 3,
+      "tp": 3,
+      "in_macro": true,
+      "thin": false
+     },
+     "feature_missing_request": {
+      "precision": 0.770766639790461,
+      "recall": 0.7216110344334714,
+      "f1": 0.7453792988899245,
+      "f1_ci": [
+       0.5769014219950119,
+       0.8731625482741104
+      ],
+      "support_w": 32.30606060606061,
+      "n_pred_w": 30.245743145743152,
+      "support": 22,
+      "n_pred": 21,
+      "tp": 16,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_problem": {
+      "precision": 0.8233870349480324,
+      "recall": 0.6800202610418157,
+      "f1": 0.7448678318075537,
+      "f1_ci": [
+       0.6058219177819425,
+       0.8515558252206659
+      ],
+      "support_w": 47.86017316017316,
+      "n_pred_w": 39.52683982683983,
+      "support": 31,
+      "n_pred": 26,
+      "tp": 21,
+      "in_macro": true,
+      "thin": false
+     },
+     "no_problem": {
+      "precision": 0.9537951014251048,
+      "recall": 0.9780645424724109,
+      "f1": 0.9657773766687374,
+      "f1_ci": [
+       0.9269356645289535,
+       0.9936176418930955
+      ],
+      "support_w": 75.98048340548341,
+      "n_pred_w": 77.91381673881673,
+      "support": 47,
+      "n_pred": 49,
+      "tp": 46,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "churn_intent": {
+    "macro_f1": 0.9033201530072347,
+    "macro_f1_ci": [
+     0.8274776471585095,
+     0.9573243985628531
+    ],
+    "acc": 0.9348888888888888,
+    "acc_ci": [
+     0.9017740740740742,
+     0.9651851851851851
+    ],
+    "per_class": {
+     "exit_intent": {
+      "precision": 0.7529029261495588,
+      "recall": 0.927876359473383,
+      "f1": 0.8312820512820512,
+      "f1_ci": [
+       0.6237216573165031,
+       0.9645432045851821
+      ],
+      "support_w": 13.865079365079364,
+      "n_pred_w": 17.087301587301585,
+      "support": 12,
+      "n_pred": 14,
+      "tp": 11,
+      "in_macro": true,
+      "thin": false
+     },
+     "frustrated_staying": {
+      "precision": 0.9519193880815022,
+      "recall": 0.9369821613982316,
+      "f1": 0.9443917137631186,
+      "f1_ci": [
+       0.9144750187679022,
+       0.9697951465422133
+      ],
+      "support_w": 177.02218614718615,
+      "n_pred_w": 174.24440836940835,
+      "support": 118,
+      "n_pred": 116,
+      "tp": 110,
+      "in_macro": true,
+      "thin": false
+     },
+     "satisfied": {
+      "precision": 0.9361972721704619,
+      "recall": 0.9323838980627223,
+      "f1": 0.9342866939765343,
+      "f1_ci": [
+       0.8905929920455458,
+       0.9700351481270114
+      ],
+      "support_w": 109.11273448773449,
+      "n_pred_w": 108.66829004329004,
+      "support": 70,
+      "n_pred": 70,
+      "tp": 65,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "competitor": {
+    "macro_f1": 0.9020486907693084,
+    "macro_f1_ci": [
+     0.8263709177185492,
+     0.9595260597150026
+    ],
+    "acc": 0.9690052910052909,
+    "acc_ci": [
+     0.9470544973544973,
+     0.9885714285714287
+    ],
+    "per_class": {
+     "any_comparison": {
+      "precision": 0.7641573800318399,
+      "recall": 0.8871287128712871,
+      "f1": 0.8210642067322378,
+      "f1_ci": [
+       0.6771139083455113,
+       0.9263542286250036
+      ],
+      "support_w": 24.047619047619047,
+      "n_pred_w": 27.917460317460318,
+      "support": 20,
+      "n_pred": 22,
+      "tp": 18,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9900240356567801,
+      "recall": 0.9761403508771929,
+      "f1": 0.983033174806379,
+      "f1_ci": [
+       0.9705857470470131,
+       0.9939025422329375
+      ],
+      "support_w": 275.95238095238074,
+      "n_pred_w": 272.08253968253945,
+      "support": 180,
+      "n_pred": 178,
+      "tp": 176,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "unmet_need": {
+    "macro_f1": 0.5448704924514033,
+    "macro_f1_ci": [
+     0.3989347479337797,
+     0.6994772173154751
+    ],
+    "acc": 0.8885274170274169,
+    "acc_ci": [
+     0.843167821067821,
+     0.928904329004329
+    ],
+    "per_class": {
+     "instant_finance_bnpl": {
+      "precision": 0.7960339943342776,
+      "recall": 0.8646153846153847,
+      "f1": 0.8289085545722714,
+      "f1_ci": [
+       0.4670808778703515,
+       1.0
+      ],
+      "support_w": 7.386363636363637,
+      "n_pred_w": 8.022727272727273,
+      "support": 6,
+      "n_pred": 6,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "cheaper_fx_international_transfer": {
+      "precision": 0.42708382415304147,
+      "recall": 1.0,
+      "f1": 0.5985406279922079,
+      "f1_ci": [
+       0.0,
+       1.0
+      ],
+      "support_w": 3.2698412698412698,
+      "n_pred_w": 7.6562049062049065,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 2,
+      "in_macro": true,
+      "thin": false
+     },
+     "cards_cashback_rewards": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.6,
+      "n_pred_w": 1.6666666666666667,
+      "support": 1,
+      "n_pred": 1,
+      "tp": 0,
+      "in_macro": true,
+      "thin": false
+     },
+     "limits_bills_autopay_controls": {
+      "precision": 0.42877622833311607,
+      "recall": 0.5938628158844765,
+      "f1": 0.49799439945508206,
+      "f1_ci": [
+       0.15997727272727272,
+       0.7622817406709769
+      ],
+      "support_w": 8.793650793650794,
+      "n_pred_w": 12.17936507936508,
+      "support": 7,
+      "n_pred": 9,
+      "tp": 4,
+      "in_macro": true,
+      "thin": false
+     },
+     "other_need": {
+      "precision": 0.3994477680625863,
+      "recall": 0.38436301129982164,
+      "f1": 0.3917602335462138,
+      "f1_ci": [
+       0.14344026546773564,
+       0.6168394237541942
+      ],
+      "support_w": 17.922871572871575,
+      "n_pred_w": 17.246031746031747,
+      "support": 12,
+      "n_pred": 12,
+      "tp": 5,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9666780064927627,
+      "recall": 0.9377982098700937,
+      "f1": 0.9520191391426446,
+      "f1_ci": [
+       0.9272708039659779,
+       0.972726569820473
+      ],
+      "support_w": 261.02727272727253,
+      "n_pred_w": 253.22900432900414,
+      "support": 172,
+      "n_pred": 167,
+      "tp": 161,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "escalation": {
+    "macro_f1": null,
+    "macro_f1_ci": [
+     null,
+     null
+    ],
+    "acc": 1.0,
+    "acc_ci": [
+     1.0,
+     1.0
+    ],
+    "per_class": {
+     "mentions_sama_or_formal_complaint": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "f1_ci": [
+       null,
+       null
+      ],
+      "support_w": 0.0,
+      "n_pred_w": 0.0,
+      "support": 0,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_ci": [
+       1.0,
+       1.0
+      ],
+      "support_w": 299.99999999999983,
+      "n_pred_w": 299.99999999999983,
+      "support": 200,
+      "n_pred": 200,
+      "tp": 200,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "sharia_fee_transparency": {
+    "macro_f1": 0.6282107373985963,
+    "macro_f1_ci": [
+     0.4931203437511015,
+     0.8435986911564748
+    ],
+    "acc": 0.9814285714285714,
+    "acc_ci": [
+     0.9647619047619048,
+     0.9966666666666667
+    ],
+    "per_class": {
+     "sharia_compliance_concern": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci": [
+       0.0,
+       0.0
+      ],
+      "support_w": 1.0,
+      "n_pred_w": 0.0,
+      "support": 1,
+      "n_pred": 0,
+      "tp": 0,
+      "in_macro": false,
+      "thin": true
+     },
+     "hidden_or_unclear_fees": {
+      "precision": 0.1794871794871795,
+      "recall": 0.5,
+      "f1": 0.2641509433962264,
+      "f1_ci": [
+       0.0,
+       0.691358024691358
+      ],
+      "support_w": 2.0,
+      "n_pred_w": 5.571428571428571,
+      "support": 2,
+      "n_pred": 5,
+      "tp": 1,
+      "in_macro": true,
+      "thin": false
+     },
+     "none": {
+      "precision": 0.9966035904900533,
+      "recall": 0.9879749879749881,
+      "f1": 0.9922705314009662,
+      "f1_ci": [
+       0.9844193107542373,
+       0.998324958123953
+      ],
+      "support_w": 296.99999999999983,
+      "n_pred_w": 294.4285714285713,
+      "support": 197,
+      "n_pred": 195,
+      "tp": 194,
+      "in_macro": true,
+      "thin": false
+     }
+    }
+   },
+   "headline": {
+    "value": 0.7530272647790099,
+    "ci": [
+     0.6951676841079399,
+     0.8049305072668128
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need",
+     "sharia_fee_transparency"
+    ]
+   },
+   "four_head": {
+    "value": 0.7842313966241133,
+    "ci": [
+     0.7300818886677828,
+     0.8283756341254077
+    ],
+    "heads": [
+     "friction",
+     "churn_intent",
+     "competitor",
+     "unmet_need"
+    ]
+   }
+  }
+ },
+ "label_effect": {
+  "friction": {
+   "diff": -0.0035873791201219696,
+   "ci": [
+    -0.011257105996369112,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  },
+  "churn_intent": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  },
+  "competitor": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  },
+  "unmet_need": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  },
+  "escalation": {
+   "diff": null,
+   "ci": [
+    null,
+    null
+   ],
+   "p_gt_0": null
+  },
+  "sharia_fee_transparency": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  },
+  "headline": {
+   "diff": -0.0007174758240242607,
+   "ci": [
+    -0.0022514211992737372,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  },
+  "four_head": {
+   "diff": -0.0008968447800303814,
+   "ci": [
+    -0.002814276499092197,
+    0.0
+   ],
+   "p_gt_0": 0.0
+  }
+ },
+ "silver": {
+  "n": 250,
+  "headline": 0.7665963164173236,
+  "headline_ci": [
+   0.7202688750005201,
+   0.8794390609654803
+  ],
+  "four_head": 0.8337514683961484,
+  "four_head_ci": [
+   0.775,
+   0.874
+  ],
+  "four_head_ci_source": "AUDIT-F section 2 (test_silver bootstrap)",
+  "non_ambiguous": {
+   "n": 190,
+   "headline": 0.7972305581071714,
+   "ci": [
+    0.7322863249931929,
+    0.9325763377639574
+   ]
+  },
+  "heads": {
+   "friction": {
+    "macro_f1": 0.7822461758682518,
+    "ci": [
+     0.6938943379052952,
+     0.8420547192532615
+    ],
+    "acc": 0.804
+   },
+   "churn_intent": {
+    "macro_f1": 0.9352754729170453,
+    "ci": [
+     0.877491134229662,
+     0.9703817568482197
+    ],
+    "acc": 0.936
+   },
+   "competitor": {
+    "macro_f1": 0.9053269376420096,
+    "ci": [
+     0.8203730801356371,
+     0.969565888886789
+    ],
+    "acc": 0.976
+   },
+   "unmet_need": {
+    "macro_f1": 0.7121572871572871,
+    "ci": [
+     0.5502548452497412,
+     0.8373745737484692
+    ],
+    "acc": 0.936
+   },
+   "escalation": {
+    "macro_f1": null,
+    "ci": [
+     null,
+     null
+    ],
+    "acc": 1.0
+   },
+   "sharia_fee_transparency": {
+    "macro_f1": 0.4979757085020243,
+    "ci": [
+     0.49490782968692076,
+     1.0
+    ],
+    "acc": 0.992
+   }
+  }
+ },
+ "rare": [
+  {
+   "key": "sama",
+   "name": "SAMA / outside-authority complaint",
+   "head": "escalation",
+   "classes": [
+    "mentions_sama_or_formal_complaint"
+   ],
+   "support": 0,
+   "ai_prefill_pos": 0,
+   "n_pred": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": null,
+   "precision_ci": [
+    null,
+    null
+   ],
+   "recall": null,
+   "recall_ci": [
+    null,
+    null
+   ],
+   "thin": true,
+   "support_w": 0.0,
+   "n_pred_w": 0.0,
+   "precision_w": null,
+   "precision_w_ci": [
+    null,
+    null
+   ],
+   "recall_w": null,
+   "recall_w_ci": [
+    null,
+    null
+   ],
+   "f1_w": null,
+   "f1_w_ci": [
+    null,
+    null
+   ],
+   "silver_test": {
+    "precision": null,
+    "recall": null,
+    "support": 0
+   },
+   "cv_oof": {
+    "precision": 0.7543859649122807,
+    "recall": 0.7962962962962963,
+    "support": 54,
+    "n": 4600
+   }
+  },
+  {
+   "key": "sharia",
+   "name": "Sharia-compliance concern",
+   "head": "sharia_fee_transparency",
+   "classes": [
+    "sharia_compliance_concern"
+   ],
+   "support": 1,
+   "ai_prefill_pos": 1,
+   "n_pred": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "precision": null,
+   "precision_ci": [
+    null,
+    null
+   ],
+   "recall": 0.0,
+   "recall_ci": [
+    0.0,
+    0.7934506856227626
+   ],
+   "thin": true,
+   "support_w": 1.0,
+   "n_pred_w": 0.0,
+   "precision_w": null,
+   "precision_w_ci": [
+    null,
+    null
+   ],
+   "recall_w": 0.0,
+   "recall_w_ci": [
+    0.0,
+    0.0
+   ],
+   "f1_w": 0.0,
+   "f1_w_ci": [
+    0.0,
+    0.0
+   ],
+   "silver_test": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "support": 2
+   },
+   "cv_oof": {
+    "precision": 0.8950276243093923,
+    "recall": 0.8804347826086957,
+    "support": 184,
+    "n": 4600
+   }
+  },
+  {
+   "key": "hidden_fees",
+   "name": "Hidden / unclear fees",
+   "head": "sharia_fee_transparency",
+   "classes": [
+    "hidden_or_unclear_fees"
+   ],
+   "support": 2,
+   "ai_prefill_pos": 2,
+   "n_pred": 5,
+   "tp": 1,
+   "fp": 4,
+   "fn": 1,
+   "precision": 0.2,
+   "precision_ci": [
+    0.03622410863243014,
+    0.6244653702374747
+   ],
+   "recall": 0.5,
+   "recall_ci": [
+    0.09453120573423074,
+    0.9054687942657693
+   ],
+   "thin": true,
+   "support_w": 2.0,
+   "n_pred_w": 5.571428571428571,
+   "precision_w": 0.1794871794871795,
+   "precision_w_ci": [
+    0.0,
+    0.6666666666666666
+   ],
+   "recall_w": 0.5,
+   "recall_w_ci": [
+    0.0,
+    1.0
+   ],
+   "f1_w": 0.2641509433962264,
+   "f1_w_ci": [
+    0.0,
+    0.691358024691358
+   ],
+   "silver_test": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "support": 1
+   },
+   "cv_oof": {
+    "precision": 0.30434782608695654,
+    "recall": 0.28,
+    "support": 75,
+    "n": 4600
+   }
+  },
+  {
+   "key": "sharia_any",
+   "name": "Sharia or hidden fees (either)",
+   "head": "sharia_fee_transparency",
+   "classes": [
+    "hidden_or_unclear_fees",
+    "sharia_compliance_concern"
+   ],
+   "support": 3,
+   "ai_prefill_pos": 3,
+   "n_pred": 5,
+   "tp": 2,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.4,
+   "precision_ci": [
+    0.11762077423264783,
+    0.769275718723987
+   ],
+   "recall": 0.6666666666666666,
+   "recall_ci": [
+    0.2076596008020477,
+    0.9385080552796037
+   ],
+   "thin": true,
+   "support_w": 3.0,
+   "n_pred_w": 5.571428571428571,
+   "precision_w": 0.358974358974359,
+   "precision_w_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_w": 0.6666666666666666,
+   "recall_w_ci": [
+    0.0,
+    1.0
+   ],
+   "f1_w": 0.4666666666666667,
+   "f1_w_ci": [
+    0.0,
+    0.8571428571428571
+   ],
+   "cv_oof": {
+    "precision": 0.76,
+    "recall": 0.7335907335907336,
+    "support": 259,
+    "n": 4600
+   }
+  },
+  {
+   "key": "active_quit",
+   "name": "Active quit",
+   "head": "churn_intent",
+   "classes": [
+    "active_quit"
+   ],
+   "support": 7,
+   "ai_prefill_pos": 8,
+   "n_pred": 9,
+   "tp": 6,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.6666666666666666,
+   "precision_ci": [
+    0.3542021355803963,
+    0.879416181613089
+   ],
+   "recall": 0.8571428571428571,
+   "recall_ci": [
+    0.4868721707256811,
+    0.9743203756552565
+   ],
+   "thin": false,
+   "support_w": 8.30952380952381,
+   "n_pred_w": 11.531746031746032,
+   "precision_w": 0.633860977288369,
+   "precision_w_ci": [
+    0.28125,
+    1.0
+   ],
+   "recall_w": 0.8796561604584527,
+   "recall_w_ci": [
+    0.5703049380287233,
+    1.0
+   ],
+   "f1_w": 0.7368,
+   "f1_w_ci": [
+    0.4,
+    0.9504716981132075
+   ],
+   "cv_oof": null
+  },
+  {
+   "key": "considering",
+   "name": "Considering a switch",
+   "head": "churn_intent",
+   "classes": [
+    "considering_switch"
+   ],
+   "support": 5,
+   "ai_prefill_pos": 4,
+   "n_pred": 5,
+   "tp": 3,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.6,
+   "precision_ci": [
+    0.2307242812760128,
+    0.882379225767352
+   ],
+   "recall": 0.6,
+   "recall_ci": [
+    0.2307242812760128,
+    0.882379225767352
+   ],
+   "thin": false,
+   "support_w": 5.555555555555555,
+   "n_pred_w": 5.555555555555555,
+   "precision_w": 0.64,
+   "precision_w_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_w": 0.64,
+   "recall_w_ci": [
+    0.0,
+    1.0
+   ],
+   "f1_w": 0.64,
+   "f1_w_ci": [
+    0.0,
+    0.9174311926605505
+   ],
+   "cv_oof": {
+    "precision": 0.5362318840579711,
+    "recall": 0.4805194805194805,
+    "support": 77,
+    "n": 4600
+   }
+  },
+  {
+   "key": "exit_intent",
+   "name": "Exit intent (quit or considering)",
+   "head": "churn_intent",
+   "classes": [
+    "active_quit",
+    "considering_switch"
+   ],
+   "support": 12,
+   "ai_prefill_pos": 12,
+   "n_pred": 14,
+   "tp": 11,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.7857142857142857,
+   "precision_ci": [
+    0.524107694133997,
+    0.9242861328730683
+   ],
+   "recall": 0.9166666666666666,
+   "recall_ci": [
+    0.646120088858883,
+    0.9851349055950829
+   ],
+   "thin": false,
+   "support_w": 13.865079365079364,
+   "n_pred_w": 17.087301587301585,
+   "precision_w": 0.7529029261495588,
+   "precision_w_ci": [
+    0.48790198988765393,
+    1.0
+   ],
+   "recall_w": 0.927876359473383,
+   "recall_w_ci": [
+    0.7474246365070566,
+    1.0
+   ],
+   "f1_w": 0.8312820512820512,
+   "f1_w_ci": [
+    0.6237216573165031,
+    0.9645432045851821
+   ],
+   "silver_test": {
+    "precision": 0.9,
+    "recall": 1.0,
+    "support": 9
+   },
+   "cv_oof": {
+    "precision": 0.8554913294797688,
+    "recall": 0.8433048433048433,
+    "support": 351,
+    "n": 4600
+   }
+  },
+  {
+   "key": "praises",
+   "name": "Praises / moving to a competitor",
+   "head": "competitor",
+   "classes": [
+    "praises_or_moving_to_competitor"
+   ],
+   "support": 17,
+   "ai_prefill_pos": 17,
+   "n_pred": 18,
+   "tp": 15,
+   "fp": 3,
+   "fn": 2,
+   "precision": 0.8333333333333334,
+   "precision_ci": [
+    0.6077796189608428,
+    0.9416342319413856
+   ],
+   "recall": 0.8823529411764706,
+   "recall_ci": [
+    0.6566364940511412,
+    0.9671202262362074
+   ],
+   "thin": false,
+   "support_w": 19.666666666666668,
+   "n_pred_w": 22.650793650793652,
+   "precision_w": 0.779957953749124,
+   "precision_w_ci": [
+    0.573228911887147,
+    1.0
+   ],
+   "recall_w": 0.8983050847457628,
+   "recall_w_ci": [
+    0.7337070635310976,
+    1.0
+   ],
+   "f1_w": 0.8349587396849213,
+   "f1_w_ci": [
+    0.670292358589027,
+    0.952934332800268
+   ],
+   "cv_oof": null
+  },
+  {
+   "key": "prefers",
+   "name": "Prefers this app over a competitor",
+   "head": "competitor",
+   "classes": [
+    "prefers_this_over_competitor"
+   ],
+   "support": 3,
+   "ai_prefill_pos": 3,
+   "n_pred": 4,
+   "tp": 2,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.5,
+   "precision_ci": [
+    0.15003898915214947,
+    0.8499610108478506
+   ],
+   "recall": 0.6666666666666666,
+   "recall_ci": [
+    0.2076596008020477,
+    0.9385080552796037
+   ],
+   "thin": true,
+   "support_w": 4.380952380952381,
+   "n_pred_w": 5.2666666666666675,
+   "precision_w": 0.5063291139240506,
+   "precision_w_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_w": 0.6086956521739131,
+   "recall_w_ci": [
+    0.0,
+    1.0
+   ],
+   "f1_w": 0.5528134254689043,
+   "f1_w_ci": [
+    0.0,
+    1.0
+   ],
+   "cv_oof": {
+    "precision": 0.7352941176470589,
+    "recall": 0.704225352112676,
+    "support": 71,
+    "n": 4600
+   }
+  },
+  {
+   "key": "any_comparison",
+   "name": "Any competitor comparison",
+   "head": "competitor",
+   "classes": [
+    "praises_or_moving_to_competitor",
+    "prefers_this_over_competitor"
+   ],
+   "support": 20,
+   "ai_prefill_pos": 20,
+   "n_pred": 22,
+   "tp": 18,
+   "fp": 4,
+   "fn": 2,
+   "precision": 0.8181818181818182,
+   "precision_ci": [
+    0.6148339256287345,
+    0.9269311541657794
+   ],
+   "recall": 0.9,
+   "recall_ci": [
+    0.6989663547715128,
+    0.9721335187862319
+   ],
+   "thin": false,
+   "support_w": 24.04761904761905,
+   "n_pred_w": 27.917460317460318,
+   "precision_w": 0.76415738003184,
+   "precision_w_ci": [
+    0.5765312114705017,
+    0.9326513425861045
+   ],
+   "recall_w": 0.8871287128712871,
+   "recall_w_ci": [
+    0.721885999623963,
+    1.0
+   ],
+   "f1_w": 0.8210642067322378,
+   "f1_w_ci": [
+    0.6771139083455113,
+    0.9263542286250037
+   ],
+   "silver_test": {
+    "precision": 0.875,
+    "recall": 0.7777777777777778,
+    "support": 18
+   },
+   "cv_oof": {
+    "precision": 0.8404669260700389,
+    "recall": 0.8487229862475442,
+    "support": 509,
+    "n": 4600
+   }
+  },
+  {
+   "key": "credit",
+   "name": "Credit decision / limit",
+   "head": "friction",
+   "classes": [
+    "credit_decision_limit"
+   ],
+   "support": 1,
+   "ai_prefill_pos": 1,
+   "n_pred": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.20654931437723745,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.20654931437723745,
+    1.0
+   ],
+   "thin": true,
+   "support_w": 1.0,
+   "n_pred_w": 1.0,
+   "precision_w": 1.0,
+   "precision_w_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_w": 1.0,
+   "recall_w_ci": [
+    1.0,
+    1.0
+   ],
+   "f1_w": 1.0,
+   "f1_w_ci": [
+    1.0,
+    1.0
+   ],
+   "silver_test": {
+    "precision": 0.75,
+    "recall": 1.0,
+    "support": 6
+   },
+   "cv_oof": {
+    "precision": 0.48333333333333334,
+    "recall": 0.42028985507246375,
+    "support": 69,
+    "n": 4600
+   }
+  },
+  {
+   "key": "service",
+   "name": "Customer service unresolved",
+   "head": "friction",
+   "classes": [
+    "customer_service_unresolved"
+   ],
+   "support": 5,
+   "ai_prefill_pos": 5,
+   "n_pred": 3,
+   "tp": 3,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "precision_ci": [
+    0.4385029682449546,
+    1.0
+   ],
+   "recall": 0.6,
+   "recall_ci": [
+    0.2307242812760128,
+    0.882379225767352
+   ],
+   "thin": false,
+   "support_w": 7.5396825396825395,
+   "n_pred_w": 4.984126984126984,
+   "precision_w": 1.0,
+   "precision_w_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_w": 0.6610526315789473,
+   "recall_w_ci": [
+    0.0,
+    1.0
+   ],
+   "f1_w": 0.7959442332065907,
+   "f1_w_ci": [
+    0.0,
+    1.0
+   ],
+   "silver_test": {
+    "precision": 0.8333333333333334,
+    "recall": 0.7142857142857143,
+    "support": 7
+   },
+   "cv_oof": {
+    "precision": 0.5760869565217391,
+    "recall": 0.5353535353535354,
+    "support": 99,
+    "n": 4600
+   }
+  },
+  {
+   "key": "transfer",
+   "name": "Transfer / payment / card failed",
+   "head": "friction",
+   "classes": [
+    "transfer_payment_card_fail"
+   ],
+   "support": 10,
+   "ai_prefill_pos": 10,
+   "n_pred": 12,
+   "tp": 6,
+   "fp": 6,
+   "fn": 4,
+   "precision": 0.5,
+   "precision_ci": [
+    0.2537815976337061,
+    0.7462184023662939
+   ],
+   "recall": 0.6,
+   "recall_ci": [
+    0.31267376973365824,
+    0.8318196702937638
+   ],
+   "thin": false,
+   "support_w": 12.53452380952381,
+   "n_pred_w": 14.49484126984127,
+   "precision_w": 0.49845319900347684,
+   "precision_w_ci": [
+    0.20021186440677965,
+    0.7980685570013591
+   ],
+   "recall_w": 0.5764080159559312,
+   "recall_w_ci": [
+    0.24,
+    0.8939610721158971
+   ],
+   "f1_w": 0.534603752532519,
+   "f1_w_ci": [
+    0.2295339933975324,
+    0.7712084955561255
+   ],
+   "silver_test": {
+    "precision": 0.8125,
+    "recall": 0.7222222222222222,
+    "support": 18
+   },
+   "cv_oof": {
+    "precision": 0.6977225672877847,
+    "recall": 0.7764976958525346,
+    "support": 434,
+    "n": 4600
+   }
+  },
+  {
+   "key": "fees",
+   "name": "Fees / charges / refund",
+   "head": "friction",
+   "classes": [
+    "fees_charges_refund"
+   ],
+   "support": 15,
+   "ai_prefill_pos": 15,
+   "n_pred": 15,
+   "tp": 12,
+   "fp": 3,
+   "fn": 3,
+   "precision": 0.8,
+   "precision_ci": [
+    0.5481455128483065,
+    0.9295245065301844
+   ],
+   "recall": 0.8,
+   "recall_ci": [
+    0.5481455128483065,
+    0.9295245065301844
+   ],
+   "thin": false,
+   "support_w": 17.365079365079364,
+   "n_pred_w": 18.539682539682538,
+   "precision_w": 0.7388698630136986,
+   "precision_w_ci": [
+    0.5084614400043115,
+    1.0
+   ],
+   "recall_w": 0.7888482632541134,
+   "recall_w_ci": [
+    0.5590131663869885,
+    1.0
+   ],
+   "f1_w": 0.7630415561450046,
+   "f1_w_ci": [
+    0.5730599047342807,
+    0.921371228622571
+   ],
+   "silver_test": {
+    "precision": 0.8571428571428571,
+    "recall": 0.6666666666666666,
+    "support": 9
+   },
+   "cv_oof": {
+    "precision": 0.7765486725663717,
+    "recall": 0.78,
+    "support": 450,
+    "n": 4600
+   }
+  },
+  {
+   "key": "any_need",
+   "name": "Any unmet need (not none)",
+   "head": "unmet_need",
+   "classes": [
+    "cards_cashback_rewards",
+    "cheaper_fx_international_transfer",
+    "instant_finance_bnpl",
+    "limits_bills_autopay_controls",
+    "other_need"
+   ],
+   "support": 28,
+   "ai_prefill_pos": 28,
+   "n_pred": 33,
+   "tp": 22,
+   "fp": 11,
+   "fn": 6,
+   "precision": 0.6666666666666666,
+   "precision_ci": [
+    0.4960789442780561,
+    0.8024977232077931
+   ],
+   "recall": 0.7857142857142857,
+   "recall_ci": [
+    0.6046141434627812,
+    0.8978753966710211
+   ],
+   "thin": false,
+   "support_w": 38.972727272727276,
+   "n_pred_w": 46.770995670995674,
+   "precision_w": 0.6528540091261651,
+   "precision_w_ci": [
+    0.4798588217665222,
+    0.8048966660775697
+   ],
+   "recall_w": 0.7834871760694014,
+   "recall_w_ci": [
+    0.6323961281820059,
+    0.9273206628316251
+   ],
+   "f1_w": 0.7122301431831493,
+   "f1_w_ci": [
+    0.5629603982693107,
+    0.8282731939666131
+   ],
+   "cv_oof": null
+  }
+ ],
+ "label_space": {
+  "eval_merge": {
+   "unmet_need": {
+    "sme_merchant_tools": "other_need"
+   },
+   "competitor": {
+    "praises_or_moving_to_competitor": "any_comparison",
+    "prefers_this_over_competitor": "any_comparison"
+   },
+   "churn_intent": {
+    "active_quit": "exit_intent",
+    "considering_switch": "exit_intent"
+   }
+  },
+  "thin": [
+   [
+    "escalation",
+    "mentions_sama_or_formal_complaint"
+   ],
+   [
+    "sharia_fee_transparency",
+    "sharia_compliance_concern"
+   ],
+   [
+    "churn_intent",
+    "considering_switch"
+   ],
+   [
+    "competitor",
+    "prefers_this_over_competitor"
+   ]
+  ],
+  "headline_heads": [
+   "friction",
+   "churn_intent",
+   "competitor",
+   "unmet_need",
+   "sharia_fee_transparency"
+  ],
+  "four_head": [
+   "friction",
+   "churn_intent",
+   "competitor",
+   "unmet_need"
+  ]
+ }
+}

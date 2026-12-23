@@ -1,0 +1,2 @@
+86436b83ed2cf2fc71b136f47b2431695238424b34bd160e87e6bea67f2dcbc8 *finpulse.duckdb.pre-A8b
+46daccb94b6b5230e8a874bf8f8ef5e458e3957756215c18fa7ce43cc4b48bee *SCHEMA.md.pre-A8b
