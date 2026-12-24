@@ -103,8 +103,8 @@ It did best on whether the writer is leaving (0.903) and worst on unmet needs (0
 
 I published aggregate tables, with no review text or user names. Each chart in the app shows its sample size and opens the query and table behind it.
 
-- The app: [SPACE_LINK]
-- The aggregate tables: [DATASET_LINK]
-- Code, methods and audit logs: [REPO_LINK]
+- The app: [Hugging Face](https://huggingface.co/spaces/IJyad/saudi-finpulse) · [ModelScope](https://modelscope.ai/studios/imjyad/saudi-finpulse)
+- The aggregate tables: [Hugging Face](https://huggingface.co/datasets/IJyad/saudi-finpulse-stats) · [ModelScope](https://modelscope.ai/datasets/imjyad/saudi-finpulse-stats)
+- Code, methods and audit logs: [GitHub](https://github.com/MrJYAD/saudi-finpulse)
 
 Nothing here is legal or investment advice.
