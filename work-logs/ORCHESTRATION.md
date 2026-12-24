@@ -63,3 +63,4 @@ Orchestrator: Claude (Opus). Workers: Sonnet agents. Plan: ../20-EXECUTION-PLAN.
 - 2026-12-24: Naming scrub in exec memo + dataset card (agentic system), Arabic term → نظام ذكاء توكيلي, MIT + CC BY 4.0. Article preview (with 7 app screenshots) in PRIVATE repo IJyad/finpulse-article-preview.
 - 2026-12-24: PUBLIC: HF Space + HF dataset. Article live at https://www.jyad.me/finpulse/ (HF Articles 403 for IJyad despite PRO). ModelScope (.ai, user imjyad): dataset + Streamlit studio public, LFS-pointer bootstrap. GitHub still private pending email decision (A/B).
 - 2026-12-24: GitHub repo PUBLIC (Jyad kept commit email, option B). Code links added to jyad.me. HF preview repo deleted.
+- 2026-12-24: Article published on ModelScope: https://modelscope.ai/posts/434427 (7 charts uploaded inline, cover = two clocks, topic Best Practices).
